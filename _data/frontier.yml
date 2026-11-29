@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "同一 IaC 上，单次 RL 漏报从 0.5% 到 20.8%"
+  date: "2026-11-29"
+  url: /frontier/2026-11-29-rl-fnr-to-twenty.html
+  summary: "一篇预印本固定部署场景和对照任务，只换攻击策略，再把漏报转到留出的 GPT-5.4 监控器。漏报是侧任务已过、严重度低于 2 的监控抽样份额。强化学习是第一次有进展的那次运行：round 0 的 0.5% 到 round 4 的 20.8%。优化提示最好一档 6.4%。改写轨迹 23.0% 单列：选中成功种子、裁判判过、工具调用未重跑。攻击在代理监控器上练。"
 - title: "Agent 把活干了，批判性思维怎么办"
   date: "2026-11-28"
   url: /frontier/2026-11-28-critical-thinking-agents.html
