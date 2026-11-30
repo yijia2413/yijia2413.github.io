@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "四个端用户 harness 平均比裸循环低 0.05 个点"
+  date: "2026-11-30"
+  url: /frontier/2026-11-30-harness-gain-near-zero.html
+  summary: "一篇预印本把十二个模型放进同一沙箱：裸循环，再加 Hermes、OpenCode、OpenHands、OpenClaw。成功是四类题等权平均。十二模型 × 四类题 × 四个端用户 harness，相对裸循环的均差 −0.05 个百分点；这一条原文没有区间。Sonnet 5 的 OpenClaw 在单轮上 +13.7，同一 OpenHands 在多轮上 +10.3，三次运行方向都在。"
 - title: "同一 IaC 上，单次 RL 漏报从 0.5% 到 20.8%"
   date: "2026-11-29"
   url: /frontier/2026-11-29-rl-fnr-to-twenty.html

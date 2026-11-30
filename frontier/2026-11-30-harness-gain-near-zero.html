@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四个端用户 harness 平均比裸循环低 0.05 个点 · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-11-30 · Agent Harness</span>
+    <h1>四个端用户 harness 平均比裸循环低 0.05 个点</h1>
+    <p>一篇预印本把十二个模型放进同一个沙箱：裸循环，再加 Hermes、OpenCode、OpenHands、OpenClaw。成功是四类题等权平均。十二模型 × 四类题 × 四个端用户 harness，相对裸循环的均差 −0.05 个百分点；这一条原文没有区间。格子里能差十几分：Sonnet 5 的 OpenClaw 在单轮上 +13.7，同一 OpenHands 在多轮上 +10.3，三次运行方向都在。平均接近 0 读不成「换哪套都一样」。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 平均差 −0.05</a>
+<a href="#setup">2 题、循环和分母</a>
+<a href="#cells">3 格子里能差十几分</a>
+<a href="#yours">4 你的运行位</a>
+<a href="#limit">5 这篇没测到的</a>
+<a href="#src">6 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+<section id="claim">
+  <h2><span>1</span>平均差 −0.05</h2>
+  <p>预印本 <a href="https://arxiv.org/abs/2611.37957">MultiVerse</a>（Yang 等，HTML 页眉 27 Nov 2026）测跨服务委派。同一批题、同一套服务工具、同一个 320 次模型调用上限，换模型外面那一层。作者把裸循环叫 Bare，四个端用户产品叫 Hermes、OpenCode、OpenHands、OpenClaw。成功按四类题等权。第 5.5 节：十二个模型、四类题、四个端用户 harness 等权，相对 Bare 的均差 −0.05 个百分点。作者写没有一套 harness 在所有模型和题型上最好。</p>
+  <div class="note">
+    <p style="margin:0">−0.05 的分母是模型 × 题型 × 端用户 harness 格子，不是题条数。十二模型这一条原文没有区间。去掉任务构造用过的 GPT 5.4、Claude Opus 4.6、Gemini 3.1 Pro 之后，剩下九个模型的均差 −0.10，任务自助区间 −0.98 到 +0.82（附录 F.3.3）。Harness–题型均值从 OpenClaw 在指令跟随（IF）上的 −3.0 到 OpenClaw 在单轮（ST）上的 +3.3。配对另算：Bare 失败而某个端用户成功 7,037 次，反过来 7,065 次，净差 28 次偏向 Bare；28 / 57,024 也是 −0.05 个百分点，分母是配对次数，和格子等权那条不是同一条（附录图 21 脚注）。不要把 −0.05 读成每个模型都几乎不动。</p>
+  </div>
+  <p>最高一对是 GPT 6 Astra + OpenHands，四类等权 70.0%。Astra 在 Bare 上同样 70.0%；四个端用户等权是 68.2%。开源权重最高是 Kimi K3 + OpenClaw 的 52.4%。全体 49.2%；三次都过 32.9%；至少过一次 65.6%（附录表 16）。这些是成绩单，主判断仍是均差接近 0；格子差用 Sonnet 5 那两格撑。</p>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>题、循环和分母</h2>
+  <p>沙箱模拟 35 个服务、809 个工具，接口按文档实现，不打线上 API。验证集 396 道：单轮（ST）100、指令跟随（IF）97、多轮澄清（MT）100、多轮加指令（MTIF）99。另有 400 道隐藏测试，正文数字都在验证集。中位每题 148.5 个候选工具（最多 324）、六个服务（最多九个）。金牌路径中位 17 次工具调用，至少三个工具、两个服务。十二个模型 × 五个循环 × 396 道 × 三次 = 71,280 次计分尝试。</p>
+  <p>计分要过确定性断言，再过数据库差分、最终回复、指令三类裁判的多数票。IF / MTIF 的总成功要求状态和指令都过。作者把瞬时的供应商、容器、裁判故障标成基础设施问题，不计分、重跑；畸形输出、拒答、窗口溢出、用尽 320 次调用算执行失败。</p>
+  <p>Bare 是简单循环。端用户四套保留各自的系统提示、工具呈现和压缩，但拿掉终端、写 Python、翻文件系统、上网这些部署时会有的原生能力；Hermes 的自动工具检索也关了。任务专用指令：Bare 放系统提示，端用户放第一条用户消息。OpenClaw 用技能加沙箱壳，schema 靠发现调用，不是直接 MCP。版本钉死：Hermes commit 023149f6，OpenCode 1.14.48，OpenHands SDK 1.40.1，OpenClaw 是上游 v2026.4.20 的 fork（commit 115f05d5）。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>口径</th><th>数字</th><th>分母</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>端用户相对 Bare 均差</td><td>−0.05 个百分点</td><td>12 模型 × 4 题型 × 4 端用户，三次运行均值</td></tr>
+        <tr><td>去掉构造参考模型</td><td>−0.10［−0.98, +0.82］</td><td>剩下 9 个模型，任务自助</td></tr>
+        <tr><td>Harness–题型均值两端</td><td>OpenClaw IF −3.0；OpenClaw ST +3.3</td><td>十二模型等权</td></tr>
+        <tr><td>最高一对</td><td>Astra + OpenHands 70.0%</td><td>四类题等权，三次均值</td></tr>
+        <tr><td>开源权重最高</td><td>Kimi K3 + OpenClaw 52.4%</td><td>同上</td></tr>
+        <tr><td>全体均值 / 三次都过</td><td>49.2% / 32.9%</td><td>12 模型 × 5 循环 × 4 题型</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cells">
+  <h2><span>3</span>格子里能差十几分</h2>
+  <p>作者标成探索性比较：任务自助区间不做多重比较校正，也不覆盖同一次运行里跨题的共同波动。正文写尽管个别组合有大涨和大跌，等权均差仍接近 0。涨跌对冲是本文作者的读法。三次方向都在的格子里，去掉构造参考模型之后复核过的是 Sonnet 5。</p>
+  <p>OpenClaw 把 Claude Sonnet 5 的 ST 抬 13.7 个百分点，三次都涨，幅度 16、9、16（附录 F.3.3）。Sonnet 那组：语言模型辅助审阅，没有对 harness 身份致盲；三轮跟进审了八题、48 条轨迹，Bare 和 OpenClaw 三次方向相反；七题只在 OpenClaw 上三次都过，六题被标成找到了 Bare 没搜到的证据。例子：Bare 只搜主日历改错了会，OpenClaw 在共享日历里找到指定的那场。同一套 OpenHands，MT 上对 Sonnet 5 是 +10.3，三次方向都在。</p>
+  <p>构造参考模型是 GPT 5.4、Claude Opus 4.6、Gemini 3.1 Pro（附录 F.3.3）。同一套 OpenHands，MT 上对 Opus 4.6 是 −10.7，三次方向都在；OpenClaw 把 Opus 的 ST 抬 13.3。Opus 在 OpenHands 上不问用户的尝试从 30.3% 升到 42.7%。三次都只在 Bare 上过的三题里，两题被标成没拿到该问的信息：一道用了别的客户案例里的 100 美元额度，没问当前用户的 300；一道问了一次档期，没把时长问完。OpenClaw 把 GPT 5.4 的 MTIF 拉低 15.2 个百分点。Bare 过、OpenClaw 不过的 76 次里，72 次已经拿到用户回复。审阅写的是执行错和漏要求，比如把辅币单位记成主币、漏年份、违反汇报指令。同一幻灯片更新任务的两次运行里，数据库差分在 Bare 上收下改对的文本，在 OpenClaw 上拒了。这几格没有放进去掉参考模型后的复核。</p>
+  <figure>
+    <svg viewBox="0 0 920 400" role="img" aria-label="均差接近零，个别格子差十几分">
+      <rect width="920" height="400" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="36" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · 等权均差，和 Sonnet 5 的两格</text>
+      <text x="36" y="62" font-size="14" fill="#475569">0 点在 x=480。+13.7 个点 = 216px。−0.05 画成最小可见宽度。未画区间。</text>
+      <line x1="480" y1="84" x2="480" y2="330" stroke="#94a3b8" stroke-width="2"/>
+      <text x="488" y="100" font-size="14" fill="#64748b">0</text>
+      <rect x="478" y="112" width="2" height="36" fill="#0f172a"/>
+      <text x="36" y="136" font-size="15" fill="#0f172a">十二模型等权均差</text>
+      <text x="500" y="136" font-size="15" fill="#0f172a">−0.05</text>
+      <rect x="480" y="160" width="52" height="36" fill="#047857"/>
+      <text x="36" y="184" font-size="15" fill="#0f172a">OpenClaw · ST 全体</text>
+      <text x="542" y="184" font-size="15" fill="#047857">+3.3</text>
+      <rect x="433" y="208" width="47" height="36" fill="#be123c"/>
+      <text x="36" y="232" font-size="15" fill="#0f172a">OpenClaw · IF 全体</text>
+      <text x="400" y="232" font-size="15" fill="#be123c">−3.0</text>
+      <rect x="480" y="256" width="216" height="36" fill="#1d4ed8"/>
+      <text x="36" y="280" font-size="15" fill="#0f172a">Sonnet 5 · OpenClaw · ST</text>
+      <text x="706" y="280" font-size="15" fill="#1d4ed8">+13.7</text>
+      <rect x="480" y="304" width="163" height="36" fill="#7c3aed"/>
+      <text x="36" y="328" font-size="15" fill="#0f172a">Sonnet 5 · OpenHands · MT</text>
+      <text x="653" y="328" font-size="15" fill="#7c3aed">+10.3</text>
+      <rect x="36" y="360" width="16" height="12" fill="#1d4ed8"/><text x="58" y="371" font-size="14" fill="#475569">Sonnet 5 单格（去参考模型后仍报）</text>
+      <rect x="360" y="360" width="16" height="12" fill="#047857"/><text x="382" y="371" font-size="14" fill="#475569">十二模型等权的题型均值</text>
+      <rect x="620" y="360" width="16" height="12" fill="#be123c"/><text x="642" y="371" font-size="14" fill="#475569">OpenClaw IF</text>
+      <rect x="760" y="360" width="16" height="12" fill="#7c3aed"/><text x="782" y="371" font-size="14" fill="#475569">Sonnet MT</text>
+    </svg>
+    <figcaption>图 1。Opus 4.6 和 GPT 5.4 的格子未画进柱。数据：第 5.5 节、附录 F.3.1、F.3.3。</figcaption>
+  </figure>
+  <p>同一模型、同一题、同一轮，Bare 和某个端用户结果不同的比例是 24.7%（57,024 对）。同一模型、同一循环、同一题，换一次运行是 21.7%。跨循环比重大约 3 个点；附录把超额写成 3.11［2.65, 3.57］。原文：这是两个不一致率的差，不是由换循环造成的结果份额；区间是这三次运行条件下的任务抽样不确定度。Bare 失败且至少一个端用户成功的 3,544 个 run–model–task 案例里，42.7% 只过一套端用户，11.5% 四套都过。作者写这些翻转本身不能证明某一套循环稳定解开别的循环解不开的题。389 道题在比较网格里两个方向都出现过；原文写即使底层成功率相同，两个方向也可以同时出现。</p>
+  <figure>
+    <svg viewBox="0 0 920 360" role="img" aria-label="跨循环结果差和重跑结果差">
+      <rect width="920" height="360" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="36" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 两个不一致率相差约 3 个点</text>
+      <text x="36" y="62" font-size="14" fill="#475569">同一模型同一题。24.7% 的分母是 57,024 对同轮比较。差不是由 harness 造成的比例。</text>
+      <rect x="200" y="100" width="434" height="48" fill="#1d4ed8"/>
+      <text x="36" y="132" font-size="16" fill="#0f172a">Bare 对端用户，同轮</text>
+      <text x="648" y="132" font-size="16" fill="#1d4ed8">24.7%</text>
+      <rect x="200" y="168" width="381" height="48" fill="#7c3aed"/>
+      <text x="36" y="200" font-size="16" fill="#0f172a">同一循环，换一次运行</text>
+      <text x="595" y="200" font-size="16" fill="#7c3aed">21.7%</text>
+      <rect x="200" y="236" width="53" height="48" fill="#b45309"/>
+      <text x="36" y="268" font-size="16" fill="#0f172a">两者之差</text>
+      <text x="268" y="268" font-size="16" fill="#b45309">3.0</text>
+      <text x="36" y="328" font-size="14" fill="#64748b">横轴 24.7%＝434px。附录超额 3.11［2.65, 3.57］未画成柱。</text>
+    </svg>
+    <figcaption>图 2。数据：第 5.5 节、附录表 15。Bare 对 OpenClaw 同轮是 26.5%，四套里最高。</figcaption>
+  </figure>
+</section>
+
+<section id="yours">
+  <h2><span>4</span>你的运行位</h2>
+  <p>如果已经把同一个模型接进 Hermes / OpenCode / OpenHands / OpenClaw，并且用「四套一平均」决定留哪套：这篇在 396 道验证题、71,280 次尝试上，四个端用户相对裸循环的等权均差是 −0.05 个百分点。如果记录里写着「换产品级 harness 能涨分」，对一下分母是不是模型 × 题型 × harness 的等权平均。平均接近 0 的时候，Sonnet 5 在 OpenClaw 单轮上仍可以 +13.7，同一 OpenHands 多轮上仍可以 +10.3。</p>
+  <p>如果想先上 OpenClaw，理由是工具调用更多：OpenClaw 在 MT 的上四分位是 58 次调用，其余 37–43；中位差更小。作者写搜索指引和壳接口可能都有份，这篇分不开。GPT 5.6 Sol 有一道 MT：OpenClaw 三次跑了 151–159 次调用，在服务里找只有用户才有的信息；Bare 问了用户就拿到了。</p>
+  <p>如果评测只报一套循环的总榜：十二模型两两比较 66 对，Bare 的名次在四个端用户上保住 251 / 264，没有任何模型在十二名里移动超过两名。题型内部可以移动最多四名。总榜稳，不等于你那一格稳。</p>
+</section>
+
+<section id="limit">
+  <h2><span>5</span>这篇没测到的</h2>
+  <ul>
+    <li>端用户循环拿掉了终端、脚本、文件系统和网页。作者写这测不到部署时的完整能力；放开之后有模型会去跑 SQL 找真邮件，也有过 Hermes 把图传到临时图床还被裁判判过。</li>
+    <li>循环做过修补：冲突的运行时日期改成任务时间戳，去掉 OpenHands 的「Written by OpenHands」，Hermes 身份提示换成「只能调列表里的工具」。钉死版本。比较的是改过的循环。</li>
+    <li>系统提示会和任务抢话。单轮指令写自主、不要问；OpenClaw 写对外动作先问；OpenHands 写大改先确认。表 12 列出这些条款。</li>
+    <li>服务是文档级模拟。除 Google Calendar 对照过实账户抓取，没有和服务端到端对齐。Google Docs 的 batchUpdate 只实现 40 种里的 5 种。题只建在已实现的操作上。</li>
+    <li>验证集 396 道里，除两道外都至少被一次尝试解过。用户模拟器抽查 97 / 100 次对话没有违规；200 条被审计尝试上，用人工标签替换多数票会改 8 条结果，样本成功率 44% 对 42%（附录 E.2）。</li>
+    <li>IF / MTIF 的构造是：参考模型能过原题，加上指令后失败。去掉三个参考模型，均差仍接近 0。作者写换一套构造标准，相对名次和 harness 收益可能变。</li>
+    <li>LLM 裁判和用户模拟器是 Gemini，评测的十二家里有三家也是 Gemini。作者主要单位写 Google DeepMind，附录 A 记了自偏好检查。</li>
+    <li>正文数字在验证集。400 道隐藏测试没有写进这些表。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>6</span>出处</h2>
+  <p>Yang 等. MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses. 预印本，<a href="https://arxiv.org/abs/2611.37957">arXiv:2611.37957</a>，<a href="https://arxiv.org/html/2611.37957v1">HTML 全文</a>。页眉 arXiv:2611.37957v1 [cs.AI] 27 Nov 2026。文中数字从 HTML 全文的摘要、第 1 节、第 4.2 节、第 4.5 节、第 5.1–5.5 节、附录 A、附录表 10 / 12 / 15 / 16、附录 E.1、附录 E.2、附录 F.1.2、附录 F.3.1–F.3.5 抄。预印本写成预印本。第一作者单位写 Google DeepMind 和 UCL。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/">GPT-6 蛋白设计</a>（11-24）、<a href="https://openai.com/index/searching-for-distant-planets-with-astra/">Astra 寻行星</a>（11-24），未进判断。Anthropic 新闻打开了：<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable 5.2 / Mythos 5.2</a> 仍挂在 11-09，未进判断。Anthropic 研究页打开了，未进判断。arXiv export API 最近批次停在 2026-11-27 18:59 UTC。Hacker News 首页打开了，未进判断。GitHub：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.332">Claude Code v2.1.332</a>（11-25）、<a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.9">Codex rust-v0.174.0-alpha.9</a>（11-27），未进判断。GitHub Trending 落到登录页。X / Reddit 今日未覆盖。Product Hunt 首页打开了，未进判断。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-11-05-harness-spreads-eleven.html">11-05</a> 写四个开源权重模型换五种脚手架，qwen3.8-flash-next 正确率从 82.1% 到 93.6%，差 11.5 个百分点。本文写十二条模型线、四个端用户产品，等权均差 −0.05，格子仍能差十几分。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>
