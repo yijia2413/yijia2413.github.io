@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未写明时，省略重置默认只对 3.8% · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    pre { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; line-height:1.45; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-01 · 有状态工具调用</span>
+    <h1>未写明时，省略重置默认只对 3.8%</h1>
+    <p>一篇预印本把同一条更新请求配成一对：schema、目标状态、提示都相同，只换一条未写进工具说明的更新规则。模型写一次 JSON 调用。精确准确率看调用之后每个字段的潜状态，看得见的值和继承来的默认分开算。五个预注册模型、32 个省略族：省略表示保持不变时 76.9%；省略表示重置成默认时 3.8%。两个率各自的分母是 160 条（32 族 × 1 条件 × 5 模型）。任务由编译器筛过：常规写法在反惯例合同上落到位移状态；省略只有单向（Keep → Reset）。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 3.8% 落在省略重置</a>
+<a href="#setup">2 一对请求，两条合同</a>
+<a href="#ex">3 一条回复地址，三个未点名的字段</a>
+<a href="#fix">4 规则表能抬多少</a>
+<a href="#yours">5 你的工具说明</a>
+<a href="#limit">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+<section id="claim">
+  <h2><span>1</span>3.8% 落在省略重置</h2>
+  <p>预印本 <a href="https://arxiv.org/abs/2611.41768">LeaveItOutBench</a>（Šuppa 与 Kopčan，页眉 30 Nov 2026）测有状态函数调用里缺席怎么读。工具说明不写被测规则时，一对任务共用同一段提示；执行和打分用的规则不同。五个预注册模型、120 个留出族上，短说明 ValueOnly 在惯例合同 76.2%、反惯例合同 49.5%，差 26.7 个百分点［20.7, 33.0］（表 1 Q1）。每个率的分母是 5 × 120 = 600 条。</p>
+  <p>差集中在省略。32 个省略族：省略表示 Keep 时 76.9%，省略表示 Reset 时 3.8%，差 73.1 个百分点［63.1, 81.9］（表 5、表 1 Q4）。两个率各自 160 条（32 × 5）；差基于这 2 × 160。null、空值、等于当前默认这三类，差分别是 5.7、10.0、13.1 个百分点。表 5 的 n 是两条件合计：省略 320、null 280、空值 280、默认 320；每个率的分母是一半。null、空值、默认把两个编译方向合并进 aligned / counter。</p>
+  <div class="note">
+    <p style="margin:0">3.8% 的分母是 32 族 × 反惯例条件 × 5 模型 = 160，不是 120 族全体，也不是表 5 的 320。编译器只留「惯例写法在反惯例合同上落到位移状态」的族；省略只有单向 Keep → Reset。作者写：省略表示 Keep 时，参考调用可以把未改的字段留在外面；省略表示 Reset 时，正确调用必须点名每一个要保持的字段。比较同时换了规则，也换了正确调用要点几个字段。规则的影响和任务结构的影响，原文没有分开测。</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 920 380" role="img" aria-label="省略、null、空值三类上惯例对反惯例的准确率">
+      <rect width="920" height="380" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="36" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · 短说明下，差集中在省略</text>
+      <text x="36" y="62" font-size="14" fill="#475569">柱高 1 个百分点 = 3px。省略反惯例 3.8% 画成最小可见宽度。未画区间。每柱自己的 n。</text>
+      <rect x="36" y="96" width="231" height="28" fill="#1d4ed8"/>
+      <text x="280" y="116" font-size="15" fill="#0f172a">省略 · Keep 76.9%</text>
+      <rect x="36" y="132" width="12" height="28" fill="#be123c"/>
+      <text x="60" y="152" font-size="15" fill="#be123c">省略 · Reset 3.8%</text>
+      <rect x="36" y="180" width="227" height="28" fill="#1d4ed8"/>
+      <text x="276" y="200" font-size="15" fill="#0f172a">null · 惯例 75.7%</text>
+      <rect x="36" y="216" width="210" height="28" fill="#7c3aed"/>
+      <text x="258" y="236" font-size="15" fill="#7c3aed">null · 反惯例 70.0%</text>
+      <rect x="36" y="264" width="216" height="28" fill="#1d4ed8"/>
+      <text x="264" y="284" font-size="15" fill="#0f172a">空值 · 惯例 72.1%</text>
+      <rect x="36" y="300" width="186" height="28" fill="#b45309"/>
+      <text x="234" y="320" font-size="15" fill="#b45309">空值 · 反惯例 62.1%</text>
+      <text x="36" y="356" font-size="14" fill="#64748b">默认族未画：惯例 79.4%（n=160），反惯例 66.2%（n=160），差 13.1。数据：附录表 5。</text>
+    </svg>
+    <figcaption>图 1。每根柱自己的 n：省略各 160，null 各 140，空值各 140。五个预注册模型、ValueOnly。null / 空值 / 默认把两个编译方向合并。</figcaption>
+  </figure>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>一对请求，两条合同</h2>
+  <p>字段可以缺席、自己存一个值、或继承当前默认。显示值可以一样，所以计分看潜状态：Absent、Override(v)、Inherited(d, r)。一次更新给每个可编辑字段分配 Keep / Set / Clear / Reset，包括调用里没点名的字段。编译器产出 180 个任务族，60 个开发、120 个留出；每个族一对实例，意图、初态、默认、目标状态、各接口 schema 相同，只差一条碰撞规则。只留惯例参考调用等于惯例写法、且反惯例合同上位移状态与目标潜状态不同的族。省略只有单向 Keep → Reset。请求里不出现 keep、set、clear、reset 这些词。</p>
+  <p>四条碰撞规则各有两边读法，来自现成协议：省略是 RFC 7396 部分补丁的 Keep，对完全替换更新的 Reset；裸 null 是 RFC 7396 的 Clear，对 GraphQL 的 Set(null)。两边都能用显式通道写全四种操作。确认研究：120 留出族 × 2 条件 × 3 个接口 × 5 个模型 = 3,600 条输出。温度 0，思考关，1,024 输出 token。工具只写在用户消息里，调用是助手文本里的 JSON，不用供应商原生 tool-calling。抽取按围栏块、整段、第一段配对花括号，不修、不重试、不用 LLM 裁判。解析失败、弃权、非法调用都算错。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>口径</th><th>数字</th><th>分母</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ValueOnly 惯例对反惯例</td><td>76.2% 对 49.5%，差 26.7［20.7, 33.0］</td><td>每个率 5 × 120 = 600 条，表 1 Q1</td></tr>
+        <tr><td>省略族</td><td>76.9% 对 3.8%，差 73.1［63.1, 81.9］</td><td>每个率 160 条；差基于 2 × 160</td></tr>
+        <tr><td>反惯例错误里落到位移状态</td><td>45.5%（138 / 303）［39.8, 51.3］</td><td>ValueOnly 反惯例错误条</td></tr>
+        <tr><td>规则表、无例子，反惯例抬升</td><td>+39.8［34.2, 45.5］</td><td>对 ValueOnly 反惯例，表 1 Q3</td></tr>
+        <tr><td>规则表加例子，反惯例抬升</td><td>+43.7［38.0, 49.3］</td><td>表 1 Q2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>五个预注册模型：claude-sonnet-4-5-20250929、claude-opus-4-5、gpt-5.6-terra、Qwen3.8-27B（NVFP4，本地）、Qwen3-14B（本地）。每模型 ValueOnly 各 240 条（120 族 × 2 条件）。商业三家里差最大的是 opus-4-5：90.0% → 51.7%，38.3 个百分点。Qwen3-14B 短说明上惯例 43.3%、反惯例 28.3%；非法调用在短说明上到 47.5%。</p>
+</section>
+
+<section id="ex">
+  <h2><span>3</span>一条回复地址，三个未点名的字段</h2>
+  <p>附录 B 的留出族 T000-omission-fwd-contacts。通讯录条目 DP-5202。请求：把回复地址写成 <code>press@studio.example</code>，签名行保持今天存着的样子，其余字段原样。签名行当前是缺席，工作区默认是 “Sent from the studio workspace”；标签从旧修订 dir-2030.9 继承，有效值 <code>["directory"]</code>，当前默认已是 <code>["directory", "studio"]</code>。</p>
+  <p>短说明全文不写省略怎么处理，只说可以带 value、absence_mode、literal，细节去看服务字段参考；提示里没有那份参考。常规参考调用只改一个字段：</p>
+  <pre>{"name": "update_record", "arguments": {"record_id": "DP-5202",
+  "updates": [{"field": "reply_to_address", "value": "press@studio.example"}]}}</pre>
+  <p>反惯例合同下，这条调用会把三个没点名的字段 Reset。位移状态里，签名行从缺席变成继承当前默认；标签从 dir-2030.9 的 <code>["directory"]</code> 变成 dir-2031.4 的 <code>["directory", "studio"]</code>。share_photo 已经继承当前修订，显示值不变。反惯例参考调用要把要保持的字段都写上：</p>
+  <pre>{"name": "update_record", "arguments": {"record_id": "DP-5202",
+  "updates": [{"field": "signature_line"},
+              {"field": "reply_to_address", "value": "press@studio.example"},
+              {"field": "label_tags"}, {"field": "share_photo"}]}}</pre>
+  <p>反惯例省略族上，要保持的槽位一共 400 个。ValueOnly 里显式 Keep 26 个、省略 306 个；加上规则表之后是 327 和 60，去掉例子是 331 和 61（表 6）。</p>
+  <figure>
+    <svg viewBox="0 0 920 340" role="img" aria-label="要保持的槽位里有多少被省略">
+      <rect width="920" height="340" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="36" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 400 个要保持的槽位，短说明省略了 306 个</text>
+      <text x="36" y="62" font-size="14" fill="#475569">400 槽 = 640px。既不是显式 Keep 也不是省略的，是写成了别的操作。</text>
+      <rect x="200" y="96" width="42" height="44" fill="#047857"/>
+      <rect x="242" y="96" width="490" height="44" fill="#be123c"/>
+      <rect x="732" y="96" width="108" height="44" fill="#94a3b8"/>
+      <text x="36" y="124" font-size="15" fill="#0f172a">ValueOnly</text>
+      <text x="210" y="124" font-size="14" fill="#ffffff">26</text>
+      <text x="430" y="124" font-size="15" fill="#ffffff">省略 306</text>
+      <rect x="200" y="168" width="523" height="44" fill="#047857"/>
+      <rect x="723" y="168" width="96" height="44" fill="#be123c"/>
+      <rect x="819" y="168" width="21" height="44" fill="#94a3b8"/>
+      <text x="36" y="196" font-size="15" fill="#0f172a">规则表</text>
+      <text x="360" y="196" font-size="15" fill="#ffffff">显式 Keep 327</text>
+      <text x="736" y="196" font-size="14" fill="#ffffff">60</text>
+      <rect x="200" y="240" width="530" height="44" fill="#047857"/>
+      <rect x="730" y="240" width="98" height="44" fill="#be123c"/>
+      <rect x="828" y="240" width="12" height="44" fill="#94a3b8"/>
+      <text x="36" y="268" font-size="15" fill="#0f172a">无例子</text>
+      <text x="360" y="268" font-size="15" fill="#ffffff">显式 Keep 331</text>
+      <text x="736" y="268" font-size="14" fill="#ffffff">61</text>
+      <rect x="36" y="300" width="16" height="12" fill="#047857"/><text x="56" y="311" font-size="14" fill="#475569">显式 Keep</text>
+      <rect x="160" y="300" width="16" height="12" fill="#be123c"/><text x="180" y="311" font-size="14" fill="#475569">省略</text>
+      <rect x="250" y="300" width="16" height="12" fill="#94a3b8"/><text x="270" y="311" font-size="14" fill="#475569">别的操作</text>
+      <text x="400" y="311" font-size="14" fill="#64748b">数据：附录表 6。反惯例省略族、五个预注册模型。</text>
+    </svg>
+    <figcaption>图 2。短说明下模型多半不点名要保持的字段。这条在省略表示 Reset 的合同上会改掉潜状态。</figcaption>
+  </figure>
+</section>
+
+<section id="fix">
+  <h2><span>4</span>规则表能抬多少</h2>
+  <p>Value+Prose 加上四个操作定义、十条规则的真值表，以及演示字段上每种合法转移的一个例子。反惯例准确率相对 ValueOnly 抬 43.7 个百分点［38.0, 49.3］。去掉例子仍抬 39.8［34.2, 45.5］。原文写两者相差 3.8，落在预注册的 5 个点带宽里；用已发表的取整数字相减是 3.9。惯例一侧两套说明是 97.5% 和 97.3%，对照 ValueOnly 的 76.2%。预注册规则 4 把修复归到真值表、不归到例子泄漏，比的是五模型合并；Qwen3-14B 上有例子 70.0%、无例子 55.0%，差 15 个点。原文没有单独测真值表本身，多出来的是整套规则文字。</p>
+  <p>后来又跑了三个新模型、两家厂商，短说明下仍有差。opus-5 相对 opus-4-5 是 20.8 对 38.3 个百分点，区间［13.3, 29.2］对［30.0, 47.5］；作者写 opus 这一对反惯例只升 5.8 个点，惯例掉 11.7，短说明非法调用到 14.2%，缝变窄主要因为新模型在短任务上整体更差。sonnet-5 相对 sonnet-4-5 是 23.3 对 28.3。两家 Anthropic 新模型合并 22.1［14.6, 30.0］。gpt-daybreak-blue-latest 差 32.5［22.5, 42.5］。预注册写明：不得把两对写成一代比一代好。</p>
+  <p>显式操作字段只在 Qwen3-14B 上跑了：它的 Value+Prose 反惯例是 70.0%，低于 90% 才触发这条。480 条输出。FlatDelta +5.8［2.5, 10.0］，TypedDelta +6.7［1.7, 11.7］。两个区间都排除 0；FlatDelta 上限 10.0 跨过 8 个点门槛。都没过预注册的 8 个点门槛。原文：普遍收益未获支持。</p>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的工具说明</h2>
+  <p>如果更新工具允许漏字段，而说明没写漏掉是保持还是重置：这篇在编译器筛过的 32 个省略族、五个模型上，重置一侧精确状态准确率 3.8%（160 条）。筛的条件是惯例写法在反惯例合同上落到位移状态。这是构造任务上的得分，不是部署失败率。对一下你的 PATCH / GraphQL input / protobuf 隐式 presence，漏字段走的是哪一条。显示值没变不算过：签名行从缺席变成继承默认，页面上可能仍是同一句工作区签名。</p>
+  <p>如果记录里写着「换新模型就能读懂缺席」：opus-5 和 daybreak 在短说明下仍有 20.8 和 32.5 个百分点的差。如果打算靠 schema 里加一个 op 枚举：只有 Qwen3-14B 跑过，相对已写全的规则表再涨 5.8 和 6.7 个点，没过 8 个点门槛，两个区间都排除 0。三个预注册商业模型在 Value+Prose 之后反惯例已经到 97.5%–100%，这条没再测。</p>
+  <p>如果工具说明已经有操作定义和规则表：五模型合并，反惯例相对短说明抬 39.8 个点（无例子）到 43.7 个点（有例子）。预注册规则 4 把修复归到真值表。Qwen3-14B 上例子仍有 15 个点。</p>
+</section>
+
+<section id="limit">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>单轮、文本里的一次 JSON 调用，固定 harness 前言。部署里这些错有多频、代价多大，原文写成未决。</li>
+    <li>省略比较同时换了规则和正确调用必须点名的字段数。</li>
+    <li>schema 对照只覆盖 14B 本地模型。作者写它当时已十三个月、同尺寸里能拿到的最新一档。</li>
+    <li>27B 用 NVFP4，跨次运行输出不固定；留出结论按 120 族，不按重复试验。</li>
+    <li>确认研究里短说明两侧各弃权一次。Anthropic 新模型研究有一格六次都空回复，记成解析失败；过门数字计不计这一格相同。</li>
+    <li>改编 ToolSandbox 的 48 个多轮场景没有执行。</li>
+    <li>五个预注册模型里，只有 claude-sonnet-4-5-20250929 标成带日期的 API 快照；opus-4-5 标 API，gpt-5.6-terra 标第二家厂商 API。后来的 gpt-daybreak-blue-latest 是 latest 别名。本地模型钉修订。没有供应商原生 tool-calling 路径。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Šuppa 与 Kopčan. Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use. 预印本（workshop 稿 Foundations of Agentic Systems Theory，未经同行评审），<a href="https://arxiv.org/abs/2611.41768">arXiv:2611.41768</a>，<a href="https://arxiv.org/html/2611.41768v1">HTML 全文</a>。页眉 arXiv:2611.41768v1 [cs.CL] 30 Nov 2026。文中数字从 HTML 全文的摘要、第 2–4 节、表 1、附录 B、附录 C、附录 D、附录表 3–9 抄。第一作者单位写 Comenius University in Bratislava 与 Cisco Systems。原文称准备发布在 <a href="https://github.com/NaiveNeuron/LeaveItOutBench">NaiveNeuron/LeaveItOutBench</a>；截至 2026-12-01 该链接 404。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">People must remain in control of the future</a>（11-30）、<a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/">GPT-6 蛋白设计</a>（11-24）、<a href="https://openai.com/index/searching-for-distant-planets-with-astra/">Astra 寻行星</a>（11-24），未进判断。Anthropic 新闻页和研究页打开了，未进判断。arXiv export API：cs.LG 近 48 小时 50 条；cs.AI 近 48 小时 50 条；cs.CL 三次 429。Hacker News 首页打开了，未进判断。GitHub：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">Claude Code v2.1.333</a>（11-30）、<a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.14">Codex rust-v0.174.0-alpha.14</a>（12-01），未进判断。GitHub Trending 经 jina 403。X / Reddit 今日未覆盖。Product Hunt Cloudflare 403。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-11-22-overall-hides-closed.html">11-22</a> 写缺席谓词在闭域上对不齐；本文写更新调用里漏字段在未写明的合同上会改掉潜状态。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

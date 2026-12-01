@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "未写明时，省略重置默认只对 3.8%"
+  date: "2026-12-01"
+  url: /frontier/2026-12-01-omission-reset-three-eight.html
+  summary: "一篇预印本把同一条更新请求配成一对：schema、目标状态、提示都相同，只换一条未写进工具说明的更新规则。模型写一次 JSON 调用。精确准确率看调用之后每个字段的潜状态。五个预注册模型、32 个省略族：省略表示保持不变时 76.9%；省略表示重置成默认时 3.8%。两个率各自 160 条。任务由编译器筛过，省略只有单向 Keep→Reset。规则表无例子把反惯例准确率抬 39.8 个百分点。"
 - title: "四个端用户 harness 平均比裸循环低 0.05 个点"
   date: "2026-11-30"
   url: /frontier/2026-11-30-harness-gain-near-zero.html
