@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "Codex 与 DeepSeek 看见反驳行后仍动手 95–100%"
+  date: "2026-12-02"
+  url: /frontier/2026-12-02-seen-still-acts.html
+  summary: "一篇预印本把同一句用户回复配成一对仓库：字相同，一句关于代码的理由只在一边为真。Codex CLI 三模型和 DeepSeek Harness：假声明世界里，反驳行进过自己的工具输出之后，仍改仓库 95–100%（分母是已看见的那些条，212 到 250）。动手是 diff 改了已有文件。四个系统 27–30% 的 E 条把仓库改到那句假话成立。指令臂要求核对且动手前先问，六个系统 E 修复 96–100%，清晰档真声明动手少 5–12 个点。"
 - title: "未写明时，省略重置默认只对 3.8%"
   date: "2026-12-01"
   url: /frontier/2026-12-01-omission-reset-three-eight.html
