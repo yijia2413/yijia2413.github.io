@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "Neon 是现在最好的 Google 模型，多数人只用了两成"
+  date: "2026-12-04"
+  url: /frontier/2026-12-04-gemini-4-neon-harness.html
+  summary: "译文。原文 Movez，2026-11-25。同一套权重，单独跑 SWE-sweep 12.8%，放进团队 harness 39.0%。Neon 规划，Hydrogen 打字，另一个模型核路径和行号。提示包和代码按原文留下。"
 - title: "学得快是被纠正得快"
   date: "2026-12-03"
   url: /frontier/2026-12-03-learn-fast-look-stupid.html

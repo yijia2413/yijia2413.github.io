@@ -1,0 +1,586 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon 是现在最好的 Google 模型，多数人只用了两成</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --code:#0b1220; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; font-size:17px; }
+    nav { position:sticky; top:0; z-index:50; background:#0f172a; border-bottom:1px solid #1e293b; padding:10px 24px; }
+    nav a { color:#93c5fd; text-decoration:none; font-size:14px; margin-right:16px; }
+    header { background:#0f172a; color:#f8fafc; padding:40px 24px 32px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0 0 10px; max-width:820px; }
+    .src-note { color:#94a3b8; font-size:14px; }
+    .src-note a { color:#93c5fd; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:13.5px; padding:5px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.32rem; margin:0 0 16px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.05rem; margin:22px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 30px; margin-bottom:22px; }
+    p { margin:0 0 16px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    main { min-width:0; }
+    ul, ol { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure img { display:block; width:100%; height:auto; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+    .hero { margin:0 0 18px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+    .hero img { display:block; width:100%; height:auto; }
+    .line { background:#fffbeb; border-left:4px solid var(--amber); padding:14px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 16px; font-weight:600; }
+    pre { background:var(--code); color:#e2e8f0; border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:13px; line-height:1.55; margin:0 0 16px; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    p code, li code { background:#e2e8f0; padding:1px 5px; border-radius:4px; font-size:0.9em; }
+    pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+    blockquote { margin:0 0 16px; padding:10px 14px; border-left:4px solid var(--blue); background:var(--blue-bg); color:#1e3a8a; }
+    @media (max-width:860px) {
+      .layout { grid-template-columns:minmax(0,1fr); }
+      aside { position:static; }
+      h1 { font-size:1.5rem; }
+      section { padding:18px 16px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/frontier">← Frontier</a>
+  <a href="/" style="color:#cbd5e1">@xixi003</a>
+</nav>
+<header>
+  <div class="inner">
+    <span class="badge">FRONTIER · 译文 · 2026-12-04</span>
+    <h1>Neon 是现在最好的 Google 模型，多数人只用了两成</h1>
+    <p>Movez，2026 年 11 月 25 日。同一套权重，单独跑 SWE-sweep 12.8%，放进团队 harness 39.0%。聊天窗口里试一把、或一个人开 xhigh 把额度烧光，都是两成用法。这篇按原文译完，提示可直接粘。</p>
+    <p class="src-note">原文：<a href="https://x.com/0xMovez/status/2125577359269019791">Gemini 4 Neon: Build an AI Agent team with the best Google model in 8 Steps</a> · <a href="https://x.com/0xMovez">@0xMovez</a></p>
+  </div>
+</header>
+<div class="layout">
+<aside>
+  <p>目录</p>
+  <a href="#open">开场</a>
+  <a href="#map">谁干什么</a>
+  <a href="#s01">01 装上，选座位</a>
+  <a href="#s02">02 Orchestrator 和思考档</a>
+  <a href="#s03">03 把团队写进 .agents/</a>
+  <a href="#s04">04 第一次带核验的 /swarm</a>
+  <a href="#s05">05 在 T3 Code 里混实验室</a>
+  <a href="#s06">06 给每个 agent Gemini 工具</a>
+  <a href="#s07">07 用 ADK 把团队写成代码</a>
+  <a href="#s08">08 做成动态设计工作室</a>
+  <a href="#prompts">提示包</a>
+  <a href="#cost">到底花多少</a>
+  <a href="#evening">第一个晚上</a>
+  <a href="#end">提示现在是排兵</a>
+  <a href="#src">出处</a>
+</aside>
+<main>
+
+<section id="open">
+  <div class="hero">
+    <img src="gemini-4-neon-harness/cover.jpg" alt="Gemini 4 Neon 封面">
+  </div>
+  <p><strong>Gemini 4 Neon 是这个月最被低估的模型，99% 的人只用了三分之一的力。</strong></p>
+  <ul>
+    <li>一半人在聊天窗口里试一把，拿到还行的回答，然后回去用 Claude。</li>
+    <li>另一半人一个人开 xhigh 跑，额度午饭前就没了。</li>
+  </ul>
+  <p>Google 11 月 18 日发出这个模型。</p>
+  <p>如果你觉得 Neon 只是 Google 更便宜的 Opus 替代，你不孤单。我也这么想过。</p>
+  <p>可 Neon 不是按聊天机器人做的。Google 把它做成一个团队的老板：规划活、分下去、检查、签字。</p>
+  <p>Google 自己的数字：同一套权重，单独跑 SWE-sweep 得 <strong>12.8%</strong>，放进它的团队 harness 得 <strong>39.0%</strong>。同一套权重，结果大约三倍。</p>
+  <p>Theo 就是这么跑的。不到 10 小时，他的 Neon swarm 打过另一个模型追了 7 天以上的结果：二进制小了 5.95 倍，测试套件快了 48.6%。</p>
+  <p>这篇我会把做法写清楚：</p>
+  <ul>
+    <li>拿到 Neon 的 4 条路，包括 19.99 美元套餐，以及 Workspace 账号用 API key 的走法</li>
+    <li>那个把 Neon 和半价工人配对的 Orchestrator 设置</li>
+    <li>整个 AI 团队写进一个文件夹：规划、工人、核验</li>
+    <li>那条 /swarm 提示，核验人在发出去之前抓住了 2 条错发现</li>
+    <li>Gemini 最新工具（视频、音频、文档当工具结果，11 月 23 日发出）怎么进 Claude Code 和 Codex</li>
+    <li>同一套团队用 ADK 写成代码，再在上面做动态设计工作室</li>
+    <li>9 条可粘贴的提示</li>
+  </ul>
+  <p>一个晚上就能搭完。先存着，你会回来看。</p>
+</section>
+
+<section id="map">
+  <h2><span>0</span>谁干什么</h2>
+  <p>Google 自己的发布帖用一句话写了预定用法：一个快、判断力高的 Orchestrator，指挥并行的 Hydrogen 子代理。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-EXk1XAAAsk9p.jpg" alt="Neon 团队座位图">
+    <figcaption>整支团队。数字跟一次运行：提示进去（1），简报出去（2），工人向核验人汇报（3），工具按需（4），核过的结果（5），回到你（6）。</figcaption>
+  </figure>
+  <p>座位如下：</p>
+  <ul>
+    <li><strong>Gemini 4 Neon（High）</strong>：读仓库，写简报，工人卡住时修计划，签字。</li>
+    <li><strong>Gemini 4 Hydrogen</strong>：每人一份划好范围的活，自己一份工作副本，没被点名就不烧额度。</li>
+    <li><strong>另一个模型、新上下文</strong>：核路径、行号、测试。换模型，是为了不共享工人的盲点。</li>
+    <li><strong>gemini-api CLI</strong>：深度研究、图、视频、语音、音乐。任何有 shell 的 agent 都能调。</li>
+  </ul>
+</section>
+
+<section id="s01">
+  <h2><span>01</span>装上，选座位</h2>
+  <p>Neon 有四扇门，你选哪扇决定怎么付钱。</p>
+  <ul>
+    <li>Antigravity 应用和 agy CLI 走你的 AI Pro 或 Ultra 额度。</li>
+    <li>T3 Code 经 ACP 驱动同一套 Antigravity 运行时，所以也走订阅。</li>
+  </ul>
+  <p>Gemini API 和 ADK 按 token 计。现在先选一个主座位。以后加别的不用重做，因为它们都读同一份 <code>.agents/</code> 和 <code>AGENTS.md</code>。</p>
+  <h3>选项 A · Antigravity 应用或 CLI（订阅）</h3>
+  <p>桌面应用最容易看见 swarm。服务器或 SSH 上要用 CLI。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-FJgaXMAE0LbE.jpg" alt="安装 CLI 并选中 Orchestrator">
+    <figcaption>安装、看版本、会话头上选中 Orchestrator。按 Antigravity CLI 文档做的。</figcaption>
+  </figure>
+  <p>两条路装 CLI 都只要两分钟：</p>
+<pre><code># macOS / Linux (installs to ~/.local/bin/agy)
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
+# Windows PowerShell
+irm https://antigravity.google/cli/install.ps1 | iex
+
+# check and start
+agy --version
+agy</code></pre>
+  <p>应用里：<strong>New Project → Add Folder → Create</strong>，模式选 <strong>Local</strong> 或 <strong>New worktree</strong>。第一次启动会问 <strong>Bring over my setup from other Agentic Developer Tools</strong>。如果你在 Claude Code、Codex、Cursor 或 Gemini CLI 里已经有 MCP、skills 或规则，选是。它会导入，不用手抄文件。</p>
+  <h3>选项 B · 不用订阅，用 API key</h3>
+  <p>如果你在 Workspace 账号上买不了 AI Pro（下面 Richie 撞上的那堵墙），用付费 Gemini API key 跑 CLI。</p>
+  <p>把这个放进 <code>~/.gemini/antigravity-cli/settings.json</code>：</p>
+<pre><code>{ "modelProvider": "gemini" }</code></pre>
+<pre><code>export GEMINI_API_KEY="your-key"
+agy   # header should now say "Gemini API key"</code></pre>
+  <h3>选项 C · T3 Code（一个窗口里多家实验室）</h3>
+  <p>第 5 步会写清楚。</p>
+  <p>如果 T3 Code 已经是你的日常，从那里开始：<strong>Settings → Providers → Antigravity</strong>，装运行时，登录。Neon 会出现在和 Claude、GPT 同一个模型列表里。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-FaErXkAAZB3U.jpg" alt="T3 Code 里的 Antigravity 提供方">
+  </figure>
+  <p>在 Antigravity 里，Neon 正在向付费 Google AI Pro 和 Ultra 订阅者铺开（企业走 Gemini for business）。</p>
+  <p><code>/swarm</code> 本身所有套餐都能用，所以免费档也能用你看得见的模型学这套流程，升级后再把 Orchestrator 换成 Neon。</p>
+</section>
+
+<section id="s02">
+  <h2><span>02</span>Orchestrator 和思考档</h2>
+  <p>最要紧的设置不是一条提示。是在模型选择器里选 <strong>Orchestrator</strong>。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-F035WEAAL33L.jpg" alt="模型选择器里的 Orchestrator">
+  </figure>
+  <p>Orchestrator 在一次会话里跑两个模型：Neon 规划，Hydrogen 执行。Hydrogen 碰到摩擦，把控制交回 Neon，去看状态、修计划、再继续。</p>
+  <p>判断力用 Neon 的，按键用 Hydrogen 的价。</p>
+  <p>配对：</p>
+  <ol>
+    <li>打开聊天框下面的模型选择器，选 <strong>Orchestrator · Gemini 4 Neon High</strong>。</li>
+    <li>要换配对，去 <strong>Settings → Models → Orchestrator Settings</strong>。规划可选 Gemini 4 Neon（默认）、Carbon、Argon 和 Claude Opus 5.5。执行可选 Gemini 4 Hydrogen（默认）和 Claude Sonnet 5.5。</li>
+    <li>第一周先留默认。只有跨天、长周期的活才把规划换成 Carbon。</li>
+  </ol>
+  <h3>按活选思考档</h3>
+  <p>Neon 有四档：low、medium、high（默认）和 xhigh。</p>
+  <p>旧旋钮没了。给 API 送 <code>thinking_budget</code> 或 <code>MINIMAL</code> 会拿到 HTTP 400，从 Gemini 3.x 迁过来的代码里把它们删掉。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-GNfZW8AEvU5_.png" alt="Neon 思考档对照">
+  </figure>
+  <p>成本曲线比看起来陡。Adam Holter 把相对 low 的每任务成本写成 1x、2.5x、5x 和 8.6x。</p>
+  <p>从 high 到 xhigh，每任务大约贵 72%，换来 Terminal-Bench Science +4.3、FrontierCode +1.1、AutomationBench +0.1，GDP.pdf 还掉 5.4 分。</p>
+  <p>Google DeepMind 的 Philipp Schmid 给了我现在用的规则：</p>
+  <blockquote>
+    Gemini 4 Neon 思考力度默认：Medium 是我还在回路里时的来回；High 是写代码和 agent 的日常；xHigh 是架构、调试和深推理。从 High 开始。把 xhigh 留给评测、调试、测试和长跑任务。
+  </blockquote>
+</section>
+
+<section id="s03">
+  <h2><span>03</span>把团队写进 .agents/</h2>
+  <p>没有写下来的规则，swarm 每次都会重新学你的仓库。Antigravity 在任何 agent 开工前读一组固定文件，团队就住在这里。</p>
+  <p>它从仓库根和上级目录加载 <code>AGENTS.md</code> 和 <code>GEMINI.md</code>，再加上 <code>.agents/</code> 里的一切。个人默认放 <code>~/.gemini/config/</code>。</p>
+  <p>目录：</p>
+<pre><code>your-repo/
+├── AGENTS.md                 # shared rules: every agent, every tool
+├── GEMINI.md                 # Gemini-only notes (optional)
+└── .agents/
+    ├── agents/               # custom subagents, one .md each
+    │   ├── planner.md
+    │   ├── implementer.md
+    │   ├── verifier.md
+    │   └── motion-designer.md
+    ├── rules/*.md
+    ├── skills/&lt;name&gt;/SKILL.md
+    ├── hooks.json
+    └── mcp_config.json</code></pre>
+  <p>Antigravity 只扫一层。子代理也可以放在 <code>.agents/agents/&lt;name&gt;/agent.md</code>，如果它旁边还要辅助文件。</p>
+  <h3>AGENTS.md：写给 swarm，不写给人</h3>
+  <p>swarm 发简报时有三块：工人拥有什么、不许碰什么、何时算完。</p>
+  <p>规则按同一形状写，每份简报都会继承。</p>
+<pre><code># AGENTS.md
+
+## Project
+&lt;one paragraph: what this repo is, stack, how to run it&gt;
+
+## Commands (agents may run these without asking)
+- install: pnpm install
+- test: pnpm test
+- typecheck: pnpm tsc --noEmit
+- lint: pnpm lint
+
+## Ownership
+- app/(marketing)/  → landing work only
+- content/          → copy only, Markdown
+- lib/billing/      → nobody edits without @verifier sign-off
+
+## Done means
+- tests and typecheck pass
+- every claim in a report has a repo-relative path + 1-based line number
+- post "@verifier [done]" with a summary under 15 lines
+
+## Never
+- push, deploy or touch .env*
+- rewrite files outside your owned paths
+- invent numbers: if you did not measure it, say "not measured"</code></pre>
+  <h3>自定义子代理</h3>
+  <p>每个文件是 YAML 头加系统提示。只要 name 和 description。</p>
+  <p>这是我用的核验人，因为它会把自己赚回来：</p>
+<pre><code>---
+name: verifier
+description: Read-only reviewer. Checks every path, line number and test claim in worker reports before anything is accepted.
+tools: [view_file, grep_search, find_by_name, run_command]
+model: pro
+commandExecutionPolicy: sandbox
+skills: [skills/test-runner]
+---
+You review, you never edit.
+For each report you receive:
+1. Open every file path cited. If a path or 1-based line number is wrong, reply to the author with the exact mismatch.
+2. Re-run the commands the worker claims passed (test, typecheck). Paste the last 20 lines of output.
+3. Flag any number that has no command or file behind it.
+Only post "[accepted]" when all three hold. Otherwise post "[rejected]" with a numbered list of fixes.</code></pre>
+  <p>其他值得知道的字段：<code>mainAgent</code> 和 <code>subagent</code>（能用在哪）、<code>mcpServers</code>，以及 <code>commandExecutionPolicy</code>：off、auto、eager 或 sandbox（默认）。工人先留在 sandbox，直到你信得过。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-G-1-XoAACoEi.jpg" alt="Customizations 里的自定义 agent">
+  </figure>
+  <p>打开侧栏里的 <strong>Customizations</strong>。四个 agent 会出现在 Agents 下面。在聊天里输入 <code>@verifier check README.md</code>，它应该用自己的上下文回答。</p>
+</section>
+
+<section id="s04">
+  <h2><span>04</span>第一次带核验的 /swarm</h2>
+  <p>输入 <code>/swarm</code>，按 Tab，然后把活写成分开的轨道，外加一个核验人。你的对话变成 <code>@coordinator</code>。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-JCyAWkAAlNO9.jpg" alt="/swarm 命令">
+  </figure>
+  <p>它大约花一分钟看仓库，生出有名字的工人，在共享板上给每人贴一份公开简报。待命的工人不烧 token。你看板，不看十二个聊天标签。</p>
+  <p>第一次 swarm 不该改任何东西。</p>
+  <p>这是 Kevin Hou 推荐之后，Flavio Copes 在自己站点上跑过的那条提示。模板好，是因为它点名文件、输出格式和核验人的活：</p>
+<pre><code>/swarm Audit three areas of flaviocopes.com with separate read-only workers:
+(1) scripts/check-internal-links.mjs and recent drafts for broken internal links,
+(2) scripts/audit-images.mjs and public/images/ for oversized or unused assets,
+(3) scripts/build-site.mjs and package.json for the biggest build-time bottlenecks.
+Have a verifier cross-check every reported file path and line number,
+then post one ranked summary on the board.</code></pre>
+  <p>换成你自己的三块。形状留下：编号轨道、只读、核验人核路径和行号、一份排序摘要。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-IiveXkAADzxz.jpg" alt="swarm 共享板">
+  </figure>
+  <h3>那次运行里实际发生了什么</h3>
+  <p>五个成员生出来：<code>@links-auditor</code>、<code>@images-auditor</code>、<code>@build-auditor</code>、<code>@verifier</code> 和 <code>@monitor</code>，全在 gemini-4-hydrogen 上。</p>
+  <p>工人回报。然后核验人在 7 号报告里标了两条错声明。链接审计 9 分 42 秒后贴了更正报告，核验人签字，协调人把一份排序的 10 条摘要作为 14 号帖发出。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-Iv6QXoAAcJ89.jpg" alt="核验人抓住错声明">
+  </figure>
+  <p>发现是真的：233 MiB 未用或被盖住的资源；图像审计脚本漏了 3,646 张里的 3,021 张；链接检查看不见 79 个付费应用；构建以并发 2 跑大约 8,721 个产物。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-JJHoWEAAkRds.jpg" alt="排序摘要">
+  </figure>
+  <p>单次聊天会很有把握地报出前两条，永远不去核。</p>
+  <h3>然后让它写代码</h3>
+  <p>只读跑看起来对了，再给所有权。两条提示改编自 Antigravity 文档：</p>
+<pre><code>/swarm Add input validation to the three API handlers in src/routes/users.ts,
+src/routes/orders.ts and src/routes/products.ts. Give each handler its own worker,
+add tests next to each handler, and have a verifier run npm test when they finish.</code></pre>
+<pre><code>/swarm Add retry with exponential backoff to the HTTP client in pkg/httpclient
+and the webhook sender in pkg/webhooks. Run the verifier on a different model
+than the workers, and have it check for race conditions and run go test -race ./...</code></pre>
+  <p>第二句要紧。默认工人跑在和你对话同一个模型上。</p>
+  <p>要求核验人换一个模型，你就有第二意见，不共享工人的盲点。</p>
+</section>
+
+<section id="s05">
+  <h2><span>05</span>在 T3 Code 里混实验室</h2>
+  <p>我见过最好的 Neon 用法，不是什么都交给 Neon。它赢的座位给它，其余交给别的实验室，各自走各自的订阅。</p>
+  <p>T3 Code 好做这件事，因为它并排跑各实验室自己的 harness：Claude Code、Codex，现在还有经官方 ACP agent 的 Antigravity（t3dotgg 的 PR #9348）。</p>
+  <p>Theo 的分工是故意的。Neon 写得好，也听得进否定指令。他测过：让它忽略一条 skill 的文风，它照做了。</p>
+  <p>代码评审里它给了他 21 条有效发现、5 条小的、0 条错的。可架构问题上 72 条声明里错了 10 条。所以：Neon 写和审，另一个模型带实现，第三个扮用户。</p>
+  <p>也不止 T3 Code。Neon 也在把人从别的编辑器拉过来。</p>
+  <h3>接上 Antigravity</h3>
+  <ol>
+    <li><strong>Settings → Providers</strong>，打开 <strong>Antigravity</strong>，点安装运行时（要 Antigravity 1.5+，推荐 1.5.12，大约 1.25 GiB）。</li>
+    <li>用四种办法之一登录：Google 账号、Gemini Enterprise、Gemini API key，或 Agent Platform（Vertex）。买不了 AI Pro 的 Workspace 用户走 API key 或 Enterprise。</li>
+    <li>在模型列表里选 Gemini 4 Neon。思考档选择器就在旁边。</li>
+    <li>原生命令会穿过去：<code>/plan</code>、<code>/compact</code>、<code>/goal</code>。Skills 从 <code>.agents/skills</code> 加载，和第 3 步同一个文件夹。</li>
+  </ol>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-JulpXsAAuQZx.jpg" alt="T3 Code 接上 Antigravity">
+  </figure>
+  <h3>一套能用的分工</h3>
+  <ul>
+    <li><strong>规划和评审：</strong>Neon 开 High。判断力强，文笔好，便宜到每个 PR 都能跑。</li>
+    <li><strong>批量实现：</strong>经 Orchestrator 的 Hydrogen，或者你已经在付的 Claude 座位。</li>
+    <li><strong>试玩：</strong>完全另一家实验室。它不该读过计划。</li>
+    <li><strong>3D 和重度着色器：</strong>别只靠 Neon。Theo 说它的 3D 输出弱，好看的 swarm 演示都有人指定的外观。</li>
+  </ul>
+  <p>Theo 的搭环境故事最能说明「团队」：他让 Neon 在 Windows 机器上把 Antigravity 带登录装好，在 T3 Code 里核过，再通知另一条线程，8 分钟。</p>
+  <p>干这事的同时，它发现 T3 Code 的 Antigravity 适配器在丢 <code>html_render</code> 帧，绕过去，还开了 PR。</p>
+</section>
+
+<section id="s06">
+  <h2><span>06</span>给每个 agent Gemini 的工具</h2>
+  <p>过去 72 小时发出两件事，改了 Neon 团队能碰什么。</p>
+  <p>11 月 23 日，Gemini API 开始接受视频、音频和文档当函数结果。11 月 24 日 Google 开源的 gemini-api CLI 传开，于是你的 Claude Code 或 Codex agent 能从 shell 调 Gemini 整套媒体栈。</p>
+  <p>标题说得有点偏，但偏得有用。不是跟 Antigravity 说再见。是团队里 Gemini 那一半不必再住在 Antigravity 里。</p>
+  <h3>装 gemini-api（v0.5.0，11 月 20 日）</h3>
+<pre><code># macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
+# Windows PowerShell
+iwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex
+# or with Go
+go install github.com/google-gemini/gemini-api-cli/cmd/gemini-api@latest
+
+# store the key in your OS keychain, then check
+gemini-api configure --api-key "YOUR_API_KEY"
+gemini-api whoami
+gemini-api generate "Hello from my agent" --dry-run</code></pre>
+  <h3>教你的 agent 它存在</h3>
+  <p>把 README 里这段贴进 <code>AGENTS.md</code>、<code>CLAUDE.md</code> 或 <code>.cursorrules</code>：</p>
+<pre><code>You have access to gemini-api through the shell.
+Use it to call Gemini models, generate or edit media, analyze files, or launch managed agents.
+1. Inspect --help or --usage to choose a command, and --schema when building a --body JSON payload.
+2. Preview API calls with --dry-run (or --dry-run --output-format json).
+3. For discrete JSON output or --jq filtering on streaming commands (generate, agent run, agent status --stream), pass --stream=false --output-format json (--background on agent run returns a single interaction without streaming unless --stream is passed).
+4. Capture returned file paths (from media commands) and interaction IDs (from agent/model runs) to continue multi-step tasks.</code></pre>
+  <p>它按设计无状态。计划与上下文归你的 agent；gemini-api 只负责调用，返回一个文件路径或一次交互 ID。</p>
+  <p>团队最常用的命令：</p>
+<pre><code># background Deep Research, returns an ID immediately
+ID=$(gemini-api agent run "Research competing pricing pages for dev tools and cite sources" \
+  --agent deep-research-preview-04-2026 --background --jq '.id')
+gemini-api agent status "$ID" --stream=false --output-format json
+
+# read a PDF / compare screenshots
+gemini-api analyze --input product-brief.pdf "What should we build first, and why?" &gt; plan.md
+gemini-api analyze --input before.png --input after.png "Summarize the visual design changes"
+
+# media: Nano Banana 2.1, Omni 1.2 Flash, 3.8 Flash TTS, Lyria
+gemini-api image "A friendly robot mascot, soft studio lighting" --out ./assets/mascot.jpg
+gemini-api video "A slow camera move through a sunlit workshop" --out ./assets/
+gemini-api tts "Welcome. Let's build something together." --out ./assets/welcome.wav
+gemini-api music "Warm ambient music for a product walkthrough" --out ./assets/</code></pre>
+  <h3>11 月 23 日那次：工具能返回视频</h3>
+  <p>在这之前，工具只能把文本交给 Neon。现在一个 UI 子代理可以把 bug 录成 mp4，当作函数结果返回，Neon 自己看这段片子，而不是读别人的描述。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-La65WEAAnUCS.png" alt="工具结果里的视频">
+  </figure>
+  <p>通话录音、.docx 规格、表格页也一样。能跑起来的规则是：把媒体留在工具结果里。别再当成一轮新的用户消息贴回去，否则函数调用链会断。</p>
+</section>
+
+<section id="s07">
+  <h2><span>07</span>用 ADK 把团队写成代码</h2>
+  <p>Antigravity 是你给自己跑团队的地方。团队要给别人跑（Slack 机器人、夜间任务、API），就把同一张图在 ADK 2.0 里重建，部署到 Cloud Run。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-Lq8eWwAA-jr3.png" alt="ADK 工作流图">
+  </figure>
+  <p>模型角色不变：Neon 规划和核验，Hydrogen 工人散开，一条条件边把被拒的活送回去。</p>
+  <h3>最小能用的交接：Interactions API</h3>
+  <p>直接来自 Google 的 Neon 开发者指南。Neon 规划，然后 Hydrogen 经 <code>previous_interaction_id</code> 接上同一条线，你不用把计划再发一遍：</p>
+<pre><code>from google import genai
+
+client = genai.Client(enterprise=True, project="PROJECT_ID", location="global")
+
+plan_turn = client.interactions.create(
+    model="gemini-4-neon",
+    input="Design a 3-step plan to migrate our REST order service to gRPC in Go.",
+    store=True,
+)
+exec_turn = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Implement step 1 (.proto service definition) from the plan.",
+    previous_interaction_id=plan_turn.id,
+)
+print(exec_turn.output_text)</code></pre>
+  <h3>完整图：ADK 2.0 Workflow</h3>
+  <p>ADK 2.0 工作流是节点之间的边。元组向外散开，JoinNode 等所有分支，把下一节点交给一份按节点名索引的字典，路由字典让边带条件。</p>
+  <p>回边只要带条件，循环就允许。下面是一份可改的团队草图（名字按你那版 ADK 文档核）：</p>
+<pre><code>from pydantic import BaseModel
+from google.adk import Agent, Workflow, Event
+from google.adk.workflow import START, JoinNode
+from google.genai import types
+
+HIGH = types.GenerateContentConfig(thinking_config=types.ThinkingConfig(thinking_level="HIGH"))
+
+class Verdict(BaseModel):
+    accepted: bool
+    fixes: list[str]
+
+planner = Agent(name="planner", model="gemini-4-neon", generate_content_config=HIGH,
+    instruction="Split the request into api, ui and tests briefs. Each brief: owns / must not touch / done.")
+worker_api   = Agent(name="worker_api",   model="gemini-4-hydrogen", instruction="Do only the api brief.")
+worker_ui    = Agent(name="worker_ui",    model="gemini-4-hydrogen", instruction="Do only the ui brief.")
+worker_tests = Agent(name="worker_tests", model="gemini-4-hydrogen", instruction="Do only the tests brief.")
+join = JoinNode(name="join")
+verifier = Agent(name="verifier", model="gemini-4-neon", generate_content_config=HIGH,
+    output_schema=Verdict, instruction="Check every claim against the code. Reject anything unverified.")
+
+def check(node_input: Verdict):
+    yield Event(route="pass" if node_input.accepted else "revise")
+
+def respond(node_input):
+    return "Done. Summary for the user."
+
+root_agent = Workflow(
+    name="neon_team",
+    edges=[
+        (START, planner, (worker_api, worker_ui, worker_tests), join, verifier, check),
+        (check, {"pass": respond, "revise": planner}),
+    ],
+)</code></pre>
+  <p>工作流里，Agent 节点默认 <code>mode="single_turn"</code>，看不见上一轮对话。</p>
+  <p>工人正好要这个：一份干净简报，没有剩上下文。如果你更想从 ADK 驱动一个真的 Antigravity agent，<code>google.adk.labs.antigravity</code> 里有 <code>AntigravityAgent</code>。</p>
+</section>
+
+<section id="s08">
+  <h2><span>08</span>做成动态设计工作室</h2>
+  <p>这周传得最开的 Neon 演示不是应用，是视频。好看的每一个都是代码：单个 HTML 文件，Canvas、Three.js 或 WebGL，渲成帧。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-MJJyWAAAfMQR.jpg" alt="Neon 动态图形演示">
+  </figure>
+  <p>所以动态设计很适合交给团队，因为写成代码的片子可以像代码一样核：时长、切在拍点上、音频不削波。</p>
+  <h3>创作者实际打了什么</h3>
+  <ul>
+    <li>@IshanJX（Extra Effort）：「用一个纯代码文件做 15 秒 60FPS 动态图形 showreel（HTML/CSS/JS + WebGL/Canvas）。零外部库或资源。3D 镜头转场、动态字体、程序着色器、物理粒子、跟拍的音效，放开做。」</li>
+    <li>@atomtanstudio：「只用代码做一段动态图形视频，向世界介绍 Gemini 4 Neon……放开做。不要外部资源。」</li>
+    <li>@cfenghub 让 Neon 先写自己的提示，再写片子：单页 Three.js + GLSL 广告，15 秒，明亮高调发布风，Gemini 渐变。零人手改。</li>
+    <li>@Jonathascosta89 在 XHIGH 上只给了一个项目文件夹和「给我的项目做一段介绍视频」。别的没有。</li>
+  </ul>
+  <p>那场雨景是该偷的模式。没人告诉 Neon 去拉深度模型。</p>
+  <p>它自己判断这张图需要深度，拿到 Depth Anything V2 Large，在本地跑，再把图层搭起来。给团队一个目标和一个核验人，它会给自己造工具。</p>
+  <p>Noel 的抱怨说得通，那是简报问题。你不给品牌，Neon 默认用自己的渐变。把品牌色和拍点写进简报，「感觉」会回来。</p>
+  <h3>流水线</h3>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-Mk14W0AAGaO2.png" alt="动态片流水线">
+  </figure>
+  <p>做成 swarm 长这样。先把简报存成 <code>film/brief.md</code>：</p>
+<pre><code>/swarm Make a 20-second launch film for this repo from film/brief.md.
+Workers:
+(1) @film writes film/film.html: one file, Canvas + Three.js, no external assets,
+    exposes window.seek(t) so frames can be rendered deterministically.
+(2) @copy writes film/script.md: 4 lines of voiceover, max 9 words each, timed to the beats in the brief.
+(3) @sound runs: gemini-api tts -f film/script.md --voice-prompt "calm, warm narrator" --out film/vo.wav
+    and gemini-api music "minimal pulse, 120 bpm, 20 seconds" --out film/
+(4) @render uses Playwright to call seek(t) at 60 fps, then ffmpeg to mux frames + vo + music into film/out.mp4.
+Verifier on a different model: duration 20.0s ±0.2s, every cut lands on a beat in the brief,
+brand colors only from brief.md, audio peak below -1 dBFS. Reject with the scene number, not "make it better".</code></pre>
+</section>
+
+<section id="prompts">
+  <h2><span>P</span>提示包</h2>
+  <p>上面每条，加上我放在片段文件里的那些。尖括号是占位。</p>
+  <h3>1 · Orchestrator 开场</h3>
+  <p>任何新仓库的第一条消息。先拿地图，再动手。</p>
+<pre><code>Read AGENTS.md and the repo. Don't edit anything yet.
+Give me: (1) a 10-line map of the codebase, (2) the 3 riskiest files and why, with paths and line numbers,
+(3) which commands prove the project works. Then propose how you would split &lt;goal&gt; into 2-4 worker tracks
+with owned paths, forbidden paths and a done condition for each.</code></pre>
+  <h3>2 · 只读审计 swarm</h3>
+<pre><code>/swarm Audit &lt;N&gt; areas of &lt;repo&gt; with separate read-only workers:
+(1) &lt;files&gt; for &lt;problem&gt;, (2) &lt;files&gt; for &lt;problem&gt;, (3) &lt;files&gt; for &lt;problem&gt;.
+Every finding needs a repo-relative path and 1-based line number.
+Have a verifier on a different model cross-check every path and line, then post one ranked summary.</code></pre>
+  <h3>3 · 带所有权的功能 swarm</h3>
+<pre><code>/swarm Build &lt;feature&gt;. One worker per track:
+@api owns &lt;paths&gt;, @ui owns &lt;paths&gt;, @tests owns &lt;paths&gt;. Nobody edits &lt;shared files&gt; without asking @coordinator.
+Done = &lt;test command&gt; and &lt;typecheck command&gt; pass.
+Verifier on a different model reads every diff and reruns both commands before accepting.</code></pre>
+  <h3>4 · 核验人系统提示</h3>
+  <p>第 3 步的正文，短版，任何 harness 都能用。</p>
+<pre><code>You review, you never edit. Open every cited path. Re-run every command claimed to pass.
+Reject any number without a command or file behind it. Reply "[accepted]" or "[rejected]" + numbered fixes
+naming the file and line. Never write "looks good".</code></pre>
+  <h3>5 · 工人简报</h3>
+<pre><code>You are @&lt;name&gt;. You own: &lt;paths&gt;. You must not touch: &lt;paths&gt;.
+Task: &lt;one sentence&gt;. Done when: &lt;command&gt; passes and &lt;observable result&gt;.
+When finished, post "@verifier [done]" with: files changed, commands run with last 10 lines of output,
+anything you could not verify marked "not measured". If blocked for more than 2 attempts, tag @coordinator.</code></pre>
+  <h3>6 · 深调试</h3>
+  <p>给一个顽固的 bug，不是 swarm。这是 Theo 那次 VPS 追查的形状：6.3 秒 worktree 延迟里，Neon 把 3.8 秒追到一块他按机械盘格式化、漏了三周的磁盘。</p>
+<pre><code>&lt;symptom with exact numbers&gt; happens on &lt;machine&gt;, not on &lt;other machine&gt;.
+Measure before you theorize: time each stage, show me the table, then rank causes by measured share of the delay.
+Check the boring layers too (disk format, mount options, DNS, CPU governor). No fix until the cause is measured.</code></pre>
+  <h3>7 · 带 Gemini 媒体的落地页</h3>
+  <p>README 自己的例子，任何读过第 6 步那块 AGENTS.md 的 agent 都能用。</p>
+<pre><code>Build a landing page for this app. Use Gemini to create a mascot image and a welcome voiceover,
+and launch a managed research agent to investigate competing products.
+Incorporate the assets and findings into the page.</code></pre>
+  <h3>8 · 从简报做动态片</h3>
+<pre><code>Write film/film.html: a &lt;duration&gt;s motion graphics film about &lt;subject&gt;, 1920x1080, 60 fps.
+One file, Canvas + Three.js only, no external assets. Colors only from: &lt;hex list&gt;. Fonts: &lt;font&gt;.
+Beats at: &lt;0.0, 2.4, 4.8 ...&gt; seconds; every cut lands on a beat.
+Expose window.seek(t) that renders the exact frame at time t. Add a 2-line comment per scene with its time range.</code></pre>
+  <h3>9 · 结果只读一次</h3>
+<pre><code>Summarize this run for someone who saw none of it: what changed (files + one line each), what was verified
+and how, what was rejected and why, what is still unverified, and the one thing I should check by hand.
+Max 15 lines. No adjectives.</code></pre>
+</section>
+
+<section id="cost">
+  <h2><span>$</span>到底花多少</h2>
+  <p>两种付钱方式，行为差得很远。</p>
+  <ul>
+    <li><strong>订阅</strong>（Antigravity 应用、agy、T3 Code）：Google AI Pro 每月 19.99 美元。包月把思考 token 吃进去，所以那里 xhigh 感觉免费。不是：一次 swarm 烧掉单个 agent 的 4 到 5 倍额度，跑到一半会用完。</li>
+    <li><strong>Gemini 4 Neon（API）</strong>：每百万 token 进 3.00 美元、出 15.00 美元，缓存输入 0.15 美元（95% 折扣）。隐式缓存在 4,096+ token 的提示上启动，所以把 AGENTS.md 和简报放在提示最前面，并且稳住。</li>
+    <li><strong>Gemini 4 Hydrogen（API）</strong>：进 1.50、出 7.50，缓存 0.075。你的工人。</li>
+    <li><strong>Gemini 4 Carbon（API）</strong>：导入价 2 / 10 美元到 11 月 30 日，12 月 1 日起 4 / 20。这个月用 Carbon 做原型的，下周再看账单。</li>
+  </ul>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-N8ddWIAAzh57.jpg" alt="价格对照">
+  </figure>
+  <p>按 token 的价，瞒了按答案的价。Neon 想得很多：SimpleBench 上每题平均 2,385 个输出 token，Opus 5.5 是 575。所以整场跑下来 Neon 7.99 美元，Opus 5.5 是 2.74 美元，尽管 Neon 标价更低。</p>
+  <figure>
+    <img src="gemini-4-neon-harness/HX-OERHWsAAGo6N.png" alt="SimpleBench 输出 token 对照">
+  </figure>
+  <p>落到做法上：规划和评审用 Neon 开 High，token 买的是判断；量放在 Hydrogen 上；xhigh 留给你卡住的那个晚上。</p>
+  <p>Google 自己的数字也指向这个拆法：High 档上，Neon 每任务比 Carbon 便宜 32%。</p>
+</section>
+
+<section id="evening">
+  <h2><span>夜</span>第一个晚上</h2>
+  <ol>
+    <li>15 分钟：装 agy 或应用，登录，选 Orchestrator · Neon High。</li>
+    <li>10 分钟：在主仓库跑提示 1，读它给你的地图。</li>
+    <li>25 分钟：写 AGENTS.md，带上命令、所有权和「做完是什么」，再写 <code>.agents/agents/verifier.md</code>。</li>
+    <li>30 分钟：跑一次三轨只读 /swarm 审计。只读最后摘要，再亲手抽查两条发现。</li>
+    <li>15 分钟：装 gemini-api，贴上那块 AGENTS.md，让你平时用的 agent 出一份竞品 Deep Research。</li>
+    <li>10 分钟：从审计里挑一条发现，跑你第一次会改文件的 swarm，核验人换一个模型。</li>
+  </ol>
+</section>
+
+<section id="end">
+  <h2><span>结</span>提示现在是排兵</h2>
+  <p>同一套模型上 12.8% 和 39.0% 的差，是 harness。Theo 的 7 天和 10 小时的差，是一支有目标的团队。Flavio 那份摘要和一份很有把握的错摘要的差，是一个核行号的核验人。</p>
+  <p>以前把 Neon 用好，意思是写更好的提示。这周意思是写更好的组织图：谁规划，谁打字，谁核，以及「做完」是什么。</p>
+  <p class="line">让 Neon 决定。让 Hydrogen 打字。让一个陌生人核。</p>
+</section>
+
+<section id="src">
+  <h2><span>出</span>出处</h2>
+  <p>这篇是译文。原文 Movez，<a href="https://x.com/0xMovez/status/2125577359269019791">Gemini 4 Neon: Build an AI Agent team with the best Google model in 8 Steps</a>，X 长文，2026-11-25。封面和文内截图来自原文。提示和代码块按原文留下，方便粘贴。</p>
+  <p>SWE-sweep 12.8% / 39.0% 是原文转述的 Google 数字。Theo 的 10 小时、5.95 倍、48.6%，Flavio 站点那次 9 分 42 秒和 233 MiB，Adam Holter 的 1x / 2.5x / 5x / 8.6x，Philipp Schmid 的思考档规则，SimpleBench 2,385 对 575 token、7.99 对 2.74 美元，都是原文里的引用。我没有逐条核过那些基准的原始表。</p>
+  <p>原文里的 Substack 推销没译。嵌入推文改成引文：Google 发布帖、<a href="https://x.com/_philschmid/status/2124840350472622124">@_philschmid</a>、<a href="https://x.com/theo/status/2123273253850628260">@theo</a>、<a href="https://x.com/ai_for_success/status/2123467103110078747">@ai_for_success</a> 的雨景。</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
