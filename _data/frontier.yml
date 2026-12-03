@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "学得快是被纠正得快"
+  date: "2026-12-03"
+  url: /frontier/2026-12-03-learn-fast-look-stupid.html
+  summary: "译文。原文 msclz，2026-11-29。412 天打卡的人在柜台前说不出三句西班牙语；搬来五个月、语法一塌糊涂的人，能跟房东吵半小时把锅炉修好。学得快不快，不看学了多久，看被纠正了多少次。"
 - title: "Codex 与 DeepSeek 看见反驳行后仍动手 95–100%"
   date: "2026-12-02"
   url: /frontier/2026-12-02-seen-still-acts.html
