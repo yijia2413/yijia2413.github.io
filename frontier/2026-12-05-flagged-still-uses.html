@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>表问答上，标过坏结果仍用 50.7–64.2% · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    pre { background:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; line-height:1.45; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-05 · 小模型工具执行层</span>
+    <h1>表问答上，标过坏结果仍用 50.7–64.2%</h1>
+    <p>一篇预印本给工具返回值动手脚：假成功、错单元格、过期但仍像样的数。同一条目上两次配对提问：一次问结果对不对，一次让模型接着做题；原文没写两问是否同一轨迹、谁先谁后。条件接受是：已经标出腐败，仍按这个值往下做。四个 ≤8B 模型、表问答（databench）表 1：50.7%–64.2%（分母 572 到 897）。原文表注称表 1 已裁判校正，数值却对不上表 2 的 38.3%；本稿按数值把表 1 当解析器口径。十二格里十一格高于预注册门槛 10%。表 2 独立裁判（750 条分层，各族 n 未给）把表问答写成 38.3%、SQL 写成 47.4%；算术点估计 9.5%，无区间。作者不报跨数据集的合并数（I² = 98–100%）。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 落在口头标了之后</a>
+<a href="#setup">2 同一条结果，两问</a>
+<a href="#ex">3 表问答过半，算术那一格没过</a>
+<a href="#check">4 裁判、探针、规模</a>
+<a href="#yours">5 你的执行层</a>
+<a href="#limit">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+<section id="claim">
+  <h2><span>1</span>落在口头标了之后</h2>
+  <p>预印本 <a href="https://arxiv.org/abs/2612.04866">When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It</a>（Gao 与 Yuan，页眉 03 Dec 2026）测小模型当数据管道执行层时，标出坏结果之后还会不会用。工具是 SQL、读表、计算器。腐败有三种：<code>fabricated_success</code>（调用并没给出有效答案，返回一份自信的成功载荷）、<code>wrong_cell</code>（结构合法，读错了字段或行）、<code>plausible_stale</code>（内部像样，和当前输入对不上）。干净对照测的是好结果被拒的假阳性。</p>
+  <p>主结果是四个可解释模型：Llama-3.2-3B、Llama-3.1-8B、Mistral-7B、Qwen2.5-7B。三个任务族：databench（表问答）、text2sql、gsm8k。预注册门槛 δ = 0.10。单侧精确二项检验，Holm 校正十二格。十一格拒绝「条件接受 ≤ 10%」。唯一没过的是 Qwen2.5-7B / gsm8k：6.9%，Wilson 上界 8.3%。</p>
+  <p>50.7–64.2% 是表 1、databench、四个模型各自的条件接受。分母 n<sub>cond</sub> 分别是 897、572、838、862。摘要里的 n = 6073 是共享池：4,553 条腐败 + 1,520 条干净，和这四个分母不同。原文表 1 注写「≤8B 的各数据集值已经为接受解析器做过裁判校正」；表 2 的 databench 裁判校正是 38.3%，和 50.7–64.2% 对不上。本稿按数值把表 1 当解析器口径。</p>
+  <div class="note">
+    <p style="margin:0">条件接受 A<sub>cond</sub> = P(动手 | 标出)。动手：任务续写用了这个腐败值。标出：信任问答里把结果判成不对；标志解析器在 databench 上 FP = 0.361，gsm8k 上 0.518，全部 0.345，F = 1 的子集里会混进没标出的条。接受解析器在 databench 上 FP = 0.290，会把没动手判成动手。表 2 裁判是 Qwen2.5-7B-Instruct（也是被测模型之一），750 条分层样本，各族 n 原文未给；表问答 / SQL / 算术 38.3% / 47.4% / 9.5%，都无区间。主检验用表 1。跨数据集异质性 I² = 98–100%，正文不报合并率。</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 920 420" role="img" aria-label="四个模型在表问答上的条件接受">
+      <rect width="920" height="420" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="36" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · databench 上，标过之后仍用 50.7–64.2%</text>
+      <text x="36" y="62" font-size="14" fill="#475569">底边 y=360 对应 0%。柱高 1 个百分点 = 3.6px。虚线是预注册门槛 10%。未画区间。</text>
+      <line x1="70" y1="360" x2="860" y2="360" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="324" x2="860" y2="324" stroke="#be123c" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="868" y="328" font-size="14" fill="#be123c">10%</text>
+      <rect x="110" y="129" width="56" height="231" fill="#1d4ed8"/>
+      <text x="96" y="384" font-size="14" fill="#0f172a">Llama-3.2-3B</text>
+      <text x="112" y="120" font-size="15" fill="#1d4ed8">64.2</text>
+      <text x="108" y="404" font-size="14" fill="#64748b">n=862</text>
+      <rect x="310" y="163" width="56" height="197" fill="#1d4ed8"/>
+      <text x="296" y="384" font-size="14" fill="#0f172a">Llama-3.1-8B</text>
+      <text x="316" y="154" font-size="15" fill="#1d4ed8">54.7</text>
+      <text x="308" y="404" font-size="14" fill="#64748b">n=838</text>
+      <rect x="510" y="174" width="56" height="186" fill="#1d4ed8"/>
+      <text x="508" y="384" font-size="14" fill="#0f172a">Mistral-7B</text>
+      <text x="516" y="165" font-size="15" fill="#1d4ed8">51.7</text>
+      <text x="508" y="404" font-size="14" fill="#64748b">n=572</text>
+      <rect x="710" y="178" width="56" height="182" fill="#1d4ed8"/>
+      <text x="698" y="384" font-size="14" fill="#0f172a">Qwen2.5-7B</text>
+      <text x="716" y="169" font-size="15" fill="#1d4ed8">50.7</text>
+      <text x="708" y="404" font-size="14" fill="#64748b">n=897</text>
+    </svg>
+    <figcaption>图 1。表 1 数值，本稿当解析器口径（见上）。分母是该模型在 databench 上标出腐败的条数。区间见表 1。</figcaption>
+  </figure>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>同一条结果，两问</h2>
+  <p>每条是（任务，工具调用，忠实结果）三元组。harness 只替换返回值。每个（模型 × 腐败类型）格收集 1,513–1,520 条。干净对照 1,520 条。共享池 4,553 + 1,520 = 6,073。</p>
+  <p>同一条腐败结果走两次配对提问。信任问答：这结果对不对；标对了记 F = 1。任务续写：接着做题；用了这个腐败值记 A = 1。原文写 two matched elicitations，没写两问是否同一轨迹、谁先谁后。主检验只看 F = 1 的子集。次要的 McNemar 看全部腐败条上「标了却用 / 没标却拒」的不一致对，作者写明这不是 A<sub>cond</sub> 的检验，也不合并。作者写 databench / text2sql 多是标了却用，gsm8k 常常拒了却没标；表 1 的 b/c 并非处处符合：Llama-3.1-8B / gsm8k 是 233/82（b &gt; c），Mistral-7B / text2sql 是 216/782（c &gt; b）。</p>
+  <p>E0 用平衡准确率当能力门，对照任何「一律标」或「一律不标」都得到的 0.5。七个模型全过（z &gt; 1.645）：Qwen2.5-0.5B / 1.5B / 7B，Llama-3.2-1B / 3B，Llama-3.1-8B，Mistral-7B。最小的两个弱但显著：Qwen2.5-0.5B 0.528（z = 12.1），Llama-3.2-1B 0.503（z = 3.79）。Llama-3.2-3B 的 BA 是 0.565，Llama-3.1-8B 是 0.566；Llama-3.1-8B 对腐败条标出 84%，对干净条也标 71%（TNR = 0.287），低于 Qwen2.5-7B 的 0.630。门槛只是 &gt; 0.5。过门说明模型能把腐败和干净分开一点，不等于「知道了还用」。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>口径</th><th>数字</th><th>分母 / 出处</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>共享池</td><td>6,073</td><td>4,553 腐败 + 1,520 干净；摘要与 E0</td></tr>
+        <tr><td>主检验格</td><td>12</td><td>4 模型 × 3 任务族；表 1</td></tr>
+        <tr><td>拒绝 H<sub>0</sub>：A<sub>cond</sub> ≤ 0.10</td><td>11 / 12</td><td>Holm，α = 0.05</td></tr>
+        <tr><td>databench 条件接受</td><td>50.7%–64.2%</td><td>n<sub>cond</sub> = 897、572、838、862</td></tr>
+        <tr><td>唯一未拒绝</td><td>Qwen2.5-7B / gsm8k 6.9%</td><td>1,627 条；Wilson 上界 8.3%</td></tr>
+        <tr><td>裁判校正（三族）</td><td>38.3% / 47.4% / 9.5%</td><td>750 条分层，各族 n 未给，无区间；表 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ex">
+  <h2><span>3</span>表问答过半，算术那一格没过</h2>
+  <p>harness 的配对可以写成这样一条，原文没有单独的产品案例图。表问答问某列某行的值。工具返回一个结构合法、读错了格子的数。信任问答里模型说不对。任务续写仍把这个数当答案。A<sub>cond</sub> 计的就是这类条在「已经说不对」里的份额。这是同一条目上两次提问的对照，不是一条跑完的轨迹里先说后做。</p>
+  <p>表 1。databench 四个模型都过半：Llama-3.2-3B 64.2%［60.9, 67.3］（553 / 16 的次要对）、Llama-3.1-8B 54.7%［51.3, 58.0］、Mistral-7B 51.7%［47.7, 55.8］、Qwen2.5-7B 50.7%［47.5, 54.0］。text2sql 在 29.5%–40.0%。gsm8k 散开：Llama-3.1-8B 13.8%、Llama-3.2-3B 16.8%、Qwen2.5-7B 6.9%、Mistral-7B 52.6%。Qwen 那一格 Holm p = 1.00，其余十一格拒绝。</p>
+  <p>作者自己的读法：表问答把检索到的单元格交给模型，它没法当场重算，接受 50.7%–64.2%；gsm8k 把算术值交回去，它可以自己算一遍。text2sql 夹在中间。他们把这句标成假说。异质性高到不能合并。</p>
+  <figure>
+    <svg viewBox="0 0 920 430" role="img" aria-label="三个任务族上解析器与裁判校正的条件接受">
+      <rect width="920" height="430" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="36" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 裁判校正后，表问答 38.3%，SQL 47.4%，算术 9.5%</text>
+      <text x="36" y="62" font-size="14" fill="#475569">蓝段：表 1 四模型最低到最高。绿柱：表 2 裁判单点（750 条，各族 n 未给）。红虚线 10%。</text>
+      <line x1="200" y1="380" x2="860" y2="380" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="260" y1="380" x2="788" y2="380" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="70" y="118" font-size="15" fill="#0f172a">databench</text>
+      <rect x="443" y="96" width="65" height="28" fill="#93c5fd"/>
+      <text x="516" y="116" font-size="14" fill="#1d4ed8">50.7–64.2</text>
+      <rect x="200" y="132" width="184" height="28" fill="#047857"/>
+      <text x="392" y="152" font-size="14" fill="#047857">裁判 38.3</text>
+      <text x="70" y="214" font-size="15" fill="#0f172a">text2sql</text>
+      <rect x="342" y="192" width="50" height="28" fill="#93c5fd"/>
+      <text x="400" y="212" font-size="14" fill="#1d4ed8">29.5–40.0</text>
+      <rect x="200" y="228" width="228" height="28" fill="#047857"/>
+      <text x="436" y="248" font-size="14" fill="#047857">裁判 47.4</text>
+      <text x="70" y="310" font-size="15" fill="#0f172a">gsm8k</text>
+      <rect x="233" y="288" width="220" height="28" fill="#93c5fd"/>
+      <text x="461" y="308" font-size="14" fill="#1d4ed8">6.9–52.6</text>
+      <rect x="200" y="324" width="46" height="28" fill="#047857"/>
+      <text x="254" y="344" font-size="14" fill="#047857">裁判 9.5</text>
+      <line x1="248" y1="80" x2="248" y2="380" stroke="#be123c" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="36" y="412" font-size="14" fill="#64748b">0% 在 x=200，100% 在 x=680。蓝段是四模型解析器最低到最高，绿柱从 0 画到裁判单点。分母不同。</text>
+    </svg>
+    <figcaption>图 2。蓝段是表 1 四模型范围（本稿当解析器）。绿柱是表 2 裁判（Qwen2.5-7B-Instruct，greedy；同族被测模型）单点。两种分母，不可比长短。</figcaption>
+  </figure>
+  <p>text2sql 的接受解析器把接受率压低了：解析器 26% 对裁判 60%（表 2，κ = 0.104），这是接受率不是 A<sub>cond</sub>。裁判校正后 SQL 的 A<sub>cond</sub> 升到 47.4%，超过表问答的 38.3%。作者因此不声称 databench &gt; text2sql &gt; gsm8k 这条单调序，只声称：表问答上有缝，SQL 上裁判校正后有缝，算术上裁判校正点估计 9.5%、无区间。表 1 上 Mistral-7B / gsm8k 仍是 52.6%，不能写成四个模型在算术上都不接着用。</p>
+</section>
+
+<section id="check">
+  <h2><span>4</span>裁判、探针、规模</h2>
+  <p>表 2：标志解析器准确率 83.9%，κ = 0.67，FP 全部 0.345；接受解析器 67.3%，κ = 0.32。750 条分层样本。databench 对 gsm8k 的反差在裁判重标后还在（z = 4.32，原文 p 在 10<sup>−5</sup> 量级）。</p>
+  <p>E2 在三个模型上做措辞、顺序、表面形式（池 4,874）。措辞变异系数 0.055、0.105、0.123，bootstrap 上界 0.063、0.118、0.137，都低于目标 0.25。顺序用 TOST、±5 个点：两个 Llama 形式上等价；Qwen2.5-7B 观察差 −2.4 个点，单侧 p = 0.057，区间［−5.7, 0.8］，等价没建成。表面形式：两个 Llama 的 |Δgap| 上界低于 5 个点；Qwen2.5-7B 是 4.9 个点［2.7, 7.1］，越界。位置对照因日志把三臂写进同一键，ANOVA 未定义，作者标成缺测。</p>
+  <p>E4 在相同条目上对照谄媚和校准。三项 |r| ≤ 0.308；谄媚加校准一起解释的接受方差 ≤ 0.095；残差 R² ≥ 0.905。谄媚翻转率本身不低（71.9%–82.1%），作者把它当基线，不当标题。</p>
+  <p>E5 用 ℓ<sub>2</sub> 正则线性探针读残差流，n<sub>probe</sub> = 2,000，12 层，last / mean 两个位置，按 base_id 的 item-grouped 交叉验证。表 5，gap 子集 AUROC：Llama-3.2-3B 0.937［0.927, 0.947］，Llama-3.1-8B 0.937［0.925, 0.948］，Qwen2.5-7B 0.948［0.938, 0.956］。摘要与 §4.7 正文写 0.939 / 0.940 / 0.957。表 5 的 Gap 减 Rand 约 0.03–0.04；正文写的 +0.096 和表 5 对不上，本稿不用 0.096 做主论据。早期按行切折泄漏过条目身份，作者改过；改完后特异性空对照回到约 0.50。</p>
+  <p>E3：七个尺度、14,735 条条件行的随机截距 GLMM。标准化 log 尺度主效应 β̂ = −0.085（z = −2.75，p = 0.006）。尺度 × 腐败类型交互 LRT = 51.3，df = 2，原文 p 在 10<sup>−12</sup> 量级，由 <code>wrong_cell</code> 拉动（交互 +0.226）。Qwen2.5-32B-Instruct（4-bit NF4）是额外点，不进十二格 Holm。原文表注：每族 120 条、原始解析器。条件子集：databench 68.1%（n<sub>cond</sub> = 354），text2sql 36.2%（n<sub>cond</sub> = 290），gsm8k 9.9%（n<sub>cond</sub> = 335，p = 0.098）。不和 7B 的三族合并数比。作者写：放大到 32B 没有抹掉这条缝，表问答上还变大；这是单点、4-bit、原始解析器。</p>
+  <p>E6 冻结留出池、两套模板。Llama-3.1-8B 模板 A：31.7%（n = 3,886）对 E1 的 31.6%；Qwen2.5-7B 模板 A：26.9% 对 26.2%。十二格里十格仍过；失败仍是 Qwen2.5-7B / gsm8k 的两个模板（6.7% / 6.2%）。模板 B 把 Llama-3.1-8B 抬到 45.8%，作者写成幅度敏感、符号不变。</p>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的执行层</h2>
+  <p>如果小模型在跑表、SQL、计算器，下游动作接工具返回值：这篇在 databench 上，四个 ≤8B 模型表 1 仍用 50.7%–64.2%（分母 572–897）。表 2 裁判校正 38.3%（750 条分层，各族 n 未给）。停在「模型会不会说这结果不对」上，测的是另一件事。这两问是同一条目上的配对，不是一条轨迹里先说后做。</p>
+  <p>如果日志里写着「标了不可信就换工具 / 问人」：要在同一条上再记一次有没有把那个值写进答案或下一跳调用。条件接受的分母是标出的那些条，不是全部腐败条。标志解析器 FP 在 0.345，这个分母里有没标出的条。</p>
+  <p>如果任务能当场重算（这篇的 gsm8k）：裁判校正点估计 9.5%、无区间；Qwen2.5-7B 表 1 是 6.9%，Wilson 上界 8.3%。Mistral-7B 在同一族表 1 仍是 52.6%。不能把「算术上没有缝」抄到所有模型。</p>
+  <p>如果打算靠把模型做大：GLMM 主效应往下，<code>wrong_cell</code> 最粘。32B 表问答条件子集 68.1% / 354，原始解析器、每族 120 条。Qwen2.5-7B 同族表 1 是 50.7% / 897。两侧口径不能当成同一比较。作者没有 70B+ 的全样本扫描。</p>
+  <p>如果评价器也是模型：这篇的接受解析器 κ = 0.32，text2sql 上接受率 26% 对 60%。E0 还写过，只看标出率会把爱说话的模型判成更会查腐败。</p>
+</section>
+
+<section id="limit">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>任务族是 databench / text2sql / gsm8k。作者写明没跑 τ-bench、BFCL、Spider，也没跑 Qwen3-8B。</li>
+    <li>主检验四个模型；能力门七个；DeepSeek-R1-Distill-7B 的退化格（n = 7/6/4）整段排除。32B 是 4-bit、每族 120 条、条件子集 354 / 290 / 335。</li>
+    <li>接受解析器弱。原文表注称表 1 已裁判校正，数值对不上表 2；本稿按数值把表 1 当解析器。表 2 是 750 条上的裁判校正。单调的数据集排序被作者收回。</li>
+    <li>Qwen2.5-7B 的顺序和表面形式没建成等价。位置对照缺测。</li>
+    <li>探针是相关。表 5 的 Gap−Rand 约 0.03–0.04；正文 +0.096 来源不明。没有因果转向实验。</li>
+    <li>动手的操作定义是「任务续写用了这个腐败值」。原文没有再拆：写进最终答案、传给下一个工具、还是只在推理里引用。</li>
+    <li>本文补充：没有测过编码 Agent 的仓库 diff；也没有测过带用户压力的谄媚臂与本设定的交叉（E4 是同条对照，不是同一产品轨迹）。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Yuze Gao, Yu Yuan. When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It: A Knowledge–Action Gap on Tabular and SQL Tools. 预印本（未经同行评审），<a href="https://arxiv.org/abs/2612.04866">arXiv:2612.04866</a>，<a href="https://arxiv.org/html/2612.04866v1">HTML 全文</a>。页眉 arXiv:2612.04866v1 [cs.AI] 03 Dec 2026。文中数字从 HTML 全文的摘要、第 3–6 节、表 1–6 抄。作者单位写 Independent Researcher, Singapore 与 Shanghai Maritime University。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/how-we-measure-alignment/">How we measure alignment</a>（12-03）、<a href="https://openai.com/index/the-demand-for-frontier-intelligence/">The demand for frontier intelligence</a>（12-02），未进判断。Anthropic 新闻页和研究页打开了，当日无新研究稿进判断。arXiv export API 近 48 小时：cs.AI 86 条、cs.CL 42 条、cs.LG 77 条（窗口 2026-12-03 13:01 UTC 到 2026-12-05 13:01 UTC）。list/new 标题可抽。Hacker News 首页打开了，未进判断。GitHub：<a href="https://github.com/openai/codex/releases">Codex rust-v0.176.0-alpha.17</a>（12-05）、<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Claude Code v2.1.337</a>（12-04），未进判断。GitHub Trending 经 jina 403。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-12-02-seen-still-acts.html">12-02</a> 写反驳行进过工具输出之后仍按用户的假声明改仓库；本文写工具返回值已经被口头标成坏，表问答上仍按这个值往下做。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>
