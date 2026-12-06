@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opus 5.5 上，做梦 wiki 相对原始日志 −0.011 · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-06 · Agent 记忆检索层</span>
+    <h1>Opus 5.5 上，做梦 wiki 相对原始日志 −0.011</h1>
+    <p>一篇公司博客把记忆系统拆成编码、巩固、检索，然后拿掉前两步：只给 agent 对不可变事件日志做 FTS5 和只读 SQL。Continual Learning Bench 的 <code>database_exploration</code>（40 道带中途改 schema 的 SQL 回合）上，原始日志把 Opus 5.5 的平均奖励从无状态 0.422 抬到 0.768。再叠一层任务后做梦、写 wiki：0.757，相对日志 −0.011。GPT-6.1 Terra 是 −0.004。GPT-6.1 Sol 是 +0.039，作者写在多次运行的波动里。均值 5 次（Sonnet 5.5 原始日志 3 次）。同一套对照里，Sonnet 5.5 / Haiku 5.5 / GPT-6 Luna 的 wiki 仍是 +0.227 / +0.134 / +0.118。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 落在 wiki 这一层</a>
+<a href="#setup">2 日志能搜，再做梦</a>
+<a href="#ex">3 Opus 与 Terra 的差在 0.01 以内</a>
+<a href="#check">4 日志臂已经把基线抬起来</a>
+<a href="#yours">5 你的记忆层</a>
+<a href="#limit">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>落在 wiki 这一层</h2>
+  <p><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">The bitter lesson for agent memory</a>（Arjun Kumar，Hatchery，文内日期 2026-12-02）测的是：已经能搜原始事件日志之后，空闲时再整理一份 wiki，还值不值。巩固这一步，作者按 Anthropic 的做梦来建模：一题做完、下一题开始前，另开一轮反思，用日志和任务反馈写 wiki 页。任务 agent 只给读 wiki、加短注；写页和发布目录留给做梦 agent。</p>
+  <p>主对照在 Continual Learning Bench 的 <code>database_exploration</code>。40 道有状态 SQL 回合，中途改 schema。奖励是这套基准自己的平均奖励，medium effort。三臂：无状态；只有原始日志（跨会话的 <code>sessions</code> 工具）；原始日志加 wiki。Opus 5.5 上 wiki 相对日志 −0.011（0.768 到 0.757）。GPT-6.1 Terra −0.004（0.727 到 0.723）。</p>
+  <div class="note">
+    <p style="margin:0">这和 <a href="/frontier/2026-11-07-components-of-agent-memory.html">11-07 Anthropic 记忆译文</a> 比的是另一段。那边：有记忆目录对无记忆，做梦用来改笔记、建表示、往上提。这边：无状态到原始日志，Opus 0.422→0.768（约 1.8 倍），Terra 0.282→0.727（约 2.6 倍）；再问 wiki 相对这份可搜索日志。作者没有声称 Anthropic 线上做梦无效。</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>日志能搜，再做梦</h2>
+  <p>跨会话臂给四件工具：<code>sessions_list</code>、<code>sessions_search</code>（SQLite FTS5，回片段、会话 ID、轮次下标）、<code>sessions_read</code>（按 <code>fromSeq</code> 到 <code>toSeq</code> 读原文）、<code>sessions_query</code>（对 <code>sessions</code> / <code>turns</code> 只读 SQL）。单会话臂是 <code>describe</code> / <code>search</code> / <code>query</code>。编码和巩固都关掉：日志只追加。</p>
+  <p>wiki 臂在每次任务后加一轮做梦。工具表里 <code>wiki_write</code> 和 <code>wiki_set_index</code> 只给做梦 agent；任务 agent 可以 <code>wiki_read</code>、<code>wiki_search</code>、<code>wiki_note</code>。作者写 modelled our dreaming setup after Anthropic's approach。</p>
+  <p>仓库 <a href="https://github.com/clavia-labs/agent-memory-benchmarks">clavia-labs/agent-memory-benchmarks</a> 把 Tardigrade 钉在 <code>593ca911</code>。轨迹、预测、官方打分和费用日志放在 Hugging Face 同名数据集。HF 页写 Continual Learning Bench 的轨迹覆盖 3 个模型；表里另外三个无法从公开产物复核。本文数字从博客正文和图内标签抄，没有另跑。</p>
+  <p>原文用一道库存题说明把压缩推迟到查询当时，不是三臂对照。题：求电子产品价格的平均偏差。迁移之后相关表有三列价格：<code>prc</code>、<code>prc_usd</code>、<code>prc_v2</code>。Sonnet 5.5 有日志和做梦 wiki，仍查了四次库，答错；笔记里没记下这一问该看哪一列。Opus 5.5 只用原始日志：在事件日志里搜 “electronics price”，在位置 67–68 附近看到 <code>items_g2</code> 和 <code>prc_v2</code>，再读迁移后的尾巴，一次库查询做对。模型和臂都不同，不能当对照。</p>
+</section>
+
+<section id="ex">
+  <h2><span>3</span>Opus 与 Terra 的差在 0.01 以内</h2>
+  <p>图内标签给出六个模型、三臂的均值。无状态 → 原始日志 → 日志+wiki：</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>模型</th><th>无状态</th><th>原始日志</th><th>日志+wiki</th><th>wiki 相对日志</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Opus 5.5</td><td>0.422</td><td>0.768</td><td>0.757</td><td>−0.011</td></tr>
+        <tr><td>GPT-6.1 Terra</td><td>0.282</td><td>0.727</td><td>0.723</td><td>−0.004</td></tr>
+        <tr><td>GPT-6.1 Sol</td><td>0.368</td><td>0.676</td><td>0.715</td><td>+0.039</td></tr>
+        <tr><td>GPT-6 Luna</td><td>0.197</td><td>0.442</td><td>0.560</td><td>+0.118</td></tr>
+        <tr><td>Sonnet 5.5</td><td>0.350</td><td>0.407</td><td>0.634</td><td>+0.227</td></tr>
+        <tr><td>Haiku 5.5</td><td>0.216</td><td>0.293</td><td>0.427</td><td>+0.134</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>分母是 40 道回合上的平均奖励，再对运行取均值：5 次；Sonnet 5.5 的原始日志臂 3 次。原文图画 min–max 须，本文柱只用均值，须的端点原文没有写成数字。wiki 差没有区间。作者只把 Sol 的 +0.039 写成落在多次运行波动里；Opus −0.011、Terra −0.004 没有同样的陈述。5 次均值下，这两个差的符号不可靠。中小模型上 wiki 仍是正的：Sonnet +0.227，Haiku +0.134，Luna +0.118。</p>
+  <p>作者随后写：更强的模型更能从原始事件日志里把需要的东西重建出来。这是推断。原文没有消融。Opus 和 Terra 的日志臂已经是 0.768 和 0.727，wiki 再加一层可能碰上天花板；Sol 同属 GPT-6.1，wiki 却是 +0.039。「强模型」是按日志臂得分事后划的。</p>
+  <figure>
+    <svg viewBox="0 0 960 520" role="img" aria-label="CL-Bench 三臂平均奖励">
+      <rect width="960" height="520" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · database_exploration，40 道 SQL 回合的平均奖励</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=420 为 0，顶 y=120 为 1.0。灰=无状态，蓝=原始日志，绿=日志+wiki。柱顶数字只标绿柱。三臂全套见表。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#94a3b8"/>
+      <text x="52" y="88" font-size="14" fill="#475569">无状态</text>
+      <rect x="128" y="76" width="18" height="14" fill="#1d4ed8"/>
+      <text x="152" y="88" font-size="14" fill="#475569">原始日志</text>
+      <rect x="248" y="76" width="18" height="14" fill="#047857"/>
+      <text x="272" y="88" font-size="14" fill="#475569">日志+wiki</text>
+      <line x1="50" y1="420" x2="920" y2="420" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="50" y1="360" x2="920" y2="360" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="50" y1="300" x2="920" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="50" y1="240" x2="920" y2="240" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="50" y1="180" x2="920" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="50" y1="120" x2="920" y2="120" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="922" y="124" font-size="14" fill="#64748b">1.0</text>
+      <text x="922" y="244" font-size="14" fill="#64748b">0.6</text>
+      <text x="922" y="364" font-size="14" fill="#64748b">0.2</text>
+      <rect x="70" y="293" width="28" height="127" fill="#94a3b8"/>
+      <rect x="102" y="190" width="28" height="230" fill="#1d4ed8"/>
+      <rect x="134" y="193" width="28" height="227" fill="#047857"/>
+      <text x="78" y="442" font-size="14" fill="#0f172a">Opus 5.5</text>
+      <text x="128" y="185" font-size="14" fill="#047857">.757</text>
+      <rect x="210" y="335" width="28" height="85" fill="#94a3b8"/>
+      <rect x="242" y="202" width="28" height="218" fill="#1d4ed8"/>
+      <rect x="274" y="203" width="28" height="217" fill="#047857"/>
+      <text x="198" y="442" font-size="13" fill="#0f172a">GPT-6.1 Terra</text>
+      <text x="266" y="195" font-size="14" fill="#047857">.723</text>
+      <rect x="350" y="310" width="28" height="110" fill="#94a3b8"/>
+      <rect x="382" y="217" width="28" height="203" fill="#1d4ed8"/>
+      <rect x="414" y="206" width="28" height="214" fill="#047857"/>
+      <text x="348" y="442" font-size="13" fill="#0f172a">GPT-6.1 Sol</text>
+      <text x="408" y="198" font-size="14" fill="#047857">.715</text>
+      <rect x="490" y="361" width="28" height="59" fill="#94a3b8"/>
+      <rect x="522" y="287" width="28" height="133" fill="#1d4ed8"/>
+      <rect x="554" y="252" width="28" height="168" fill="#047857"/>
+      <text x="490" y="442" font-size="13" fill="#0f172a">GPT-6 Luna</text>
+      <text x="548" y="244" font-size="14" fill="#047857">.560</text>
+      <rect x="630" y="315" width="28" height="105" fill="#94a3b8"/>
+      <rect x="662" y="298" width="28" height="122" fill="#1d4ed8"/>
+      <rect x="694" y="230" width="28" height="190" fill="#047857"/>
+      <text x="618" y="442" font-size="13" fill="#0f172a">Sonnet 5.5</text>
+      <text x="688" y="222" font-size="14" fill="#047857">.634</text>
+      <rect x="770" y="355" width="28" height="65" fill="#94a3b8"/>
+      <rect x="802" y="332" width="28" height="88" fill="#1d4ed8"/>
+      <rect x="834" y="292" width="28" height="128" fill="#047857"/>
+      <text x="764" y="442" font-size="13" fill="#0f172a">Haiku 5.5</text>
+      <text x="828" y="284" font-size="14" fill="#047857">.427</text>
+      <text x="28" y="476" font-size="14" fill="#64748b">柱高 1.0 = 300px。Sonnet 5.5 原始日志 3 次，其余 5 次。</text>
+      <text x="28" y="498" font-size="14" fill="#64748b">medium effort。奖励口径是该套基准的 mean reward，不要和 DolphinBench 准确率放进同一个倍数。</text>
+    </svg>
+    <figcaption>图 1。数字来自原文 CL-Bench 图标签。无状态到原始日志：Opus 0.422→0.768，Terra 0.282→0.727。wiki 相对日志的差见图 2。</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 920 430" role="img" aria-label="wiki 相对原始日志的差">
+      <rect width="920" height="430" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 做梦 wiki 相对原始日志</text>
+      <text x="28" y="60" font-size="14" fill="#475569">零线 y=300。向上 0.01 奖励 = 10px。绿为正，红为负。柱高按差值，不是按绝对奖励。</text>
+      <line x1="80" y1="300" x2="860" y2="300" stroke="#0f172a" stroke-width="2"/>
+      <text x="868" y="304" font-size="14" fill="#0f172a">0</text>
+      <line x1="80" y1="250" x2="860" y2="250" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="868" y="254" font-size="14" fill="#64748b">+0.05</text>
+      <line x1="80" y1="200" x2="860" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="868" y="204" font-size="14" fill="#64748b">+0.10</text>
+      <line x1="80" y1="100" x2="860" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="868" y="104" font-size="14" fill="#64748b">+0.20</text>
+      <rect x="100" y="300" width="52" height="11" fill="#be123c"/>
+      <text x="92" y="328" font-size="15" fill="#be123c">−0.011</text>
+      <text x="88" y="358" font-size="14" fill="#0f172a">Opus 5.5</text>
+      <rect x="240" y="300" width="52" height="4" fill="#be123c"/>
+      <text x="228" y="328" font-size="15" fill="#be123c">−0.004</text>
+      <text x="216" y="358" font-size="13" fill="#0f172a">GPT-6.1 Terra</text>
+      <rect x="380" y="261" width="52" height="39" fill="#047857"/>
+      <text x="376" y="252" font-size="15" fill="#047857">+0.039</text>
+      <text x="376" y="358" font-size="13" fill="#0f172a">GPT-6.1 Sol</text>
+      <rect x="520" y="182" width="52" height="118" fill="#047857"/>
+      <text x="516" y="172" font-size="15" fill="#047857">+0.118</text>
+      <text x="516" y="358" font-size="13" fill="#0f172a">GPT-6 Luna</text>
+      <rect x="660" y="73" width="52" height="227" fill="#047857"/>
+      <text x="656" y="64" font-size="15" fill="#047857">+0.227</text>
+      <text x="652" y="358" font-size="13" fill="#0f172a">Sonnet 5.5</text>
+      <rect x="800" y="166" width="52" height="134" fill="#047857"/>
+      <text x="796" y="156" font-size="15" fill="#047857">+0.134</text>
+      <text x="796" y="358" font-size="13" fill="#0f172a">Haiku 5.5</text>
+      <text x="28" y="380" font-size="14" fill="#64748b">Opus / Terra 的红柱分别 11px / 4px，图上几乎贴着零线。差值来自原文图标签，未给区间。</text>
+      <text x="28" y="404" font-size="14" fill="#64748b">Sonnet 原始日志 3 次，其余 5 次。Sol 的 +0.039 作者写成 within run-to-run spread。</text>
+    </svg>
+    <figcaption>图 2。wiki 相对原始日志。中小模型为正。Opus / Terra 的 5 次均值为负，原文未给区间。Sol 的 +0.039 作者写成 within run-to-run spread。</figcaption>
+  </figure>
+</section>
+
+<section id="check">
+  <h2><span>4</span>日志臂已经把基线抬起来</h2>
+  <p>wiki 对照能成立，前提是日志臂已经把无状态基线抬高。Opus 0.422→0.768，Terra 0.282→0.727，40 道、medium effort。Sonnet 0.350→0.407，Haiku 0.216→0.293，抬得少；这两家 wiki 相对日志仍是大的正数。</p>
+  <p>原文另有一组回想基准（DolphinBench、LongMemEval、BEAM）：原始日志对记忆商店和裸上下文。那一组不进本篇判断。DolphinBench 600 道、GPT-5.6 Luna：原始日志 85.7%、$4.73，Mem0 70.7%、$96.21；Graphon V1 和 Supermemory 是自评。BEAM-100K / 500K / 1M 的提示在 BEAM-100K 的 20 道题上调过；原文没说这 20 道是否排除在评测之外。</p>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的记忆层</h2>
+  <p>如果运行位已经把会话写成可检索的日志，又在空闲时做梦写 wiki：这篇给不出「关掉」或「全开」的结论。Opus 5.5 −0.011、GPT-6.1 Terra −0.004，40 道、5 次均值、无区间；Sol +0.039 作者写成落在运行波动里。Sonnet 5.5 / Haiku 5.5 / GPT-6 Luna 仍是 +0.227 / +0.134 / +0.118。值得在自己的模型和任务上单测日志臂对日志+wiki，不要把「空闲整理默认开」抄成一条全局开关。</p>
+  <p>如果记忆层是摄入时抽原子事实、查询时注入 top-k（这篇表里的 Mem0）：DolphinBench 600 道、GPT-5.6 Luna 上 70.7%、$96.21，对原始日志 85.7%、$4.73。这是另一组回想基准上的榜上对照，摄入成本原文标 $0，不支撑本篇的 wiki 判断。换你自己的日志形态之前，仍值得留一份「只搜原文」的对照臂。</p>
+  <p>如果延迟绑死、不能每问都扫日志：作者后半段把记忆写成事件日志上的物化视图和索引，L0 零跳、L1 一跳、L2 原文。这一段没有新数字。原文写 this essay doesn't go deeper into an implementation of this approach and how it performs。</p>
+</section>
+
+<section id="limit">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>公司博客，不是预印本，未经同行评审。作者在 Hatchery 做 agent 记忆评测产品。评测仓库 pin 了 <code>clavia-labs/tardigrade</code>；原文没写 Hatchery 和 Tardigrade 的公司关系。</li>
+    <li>原文 DolphinBench 图的 Sources 行列了六家，含 Graphon V1 和 Supermemory。作者另写这两家是自评。Mem0 / Built-in / Hindsight / Honcho 的外链本文没有逐条打开核对。</li>
+    <li>CL-Bench 只有 <code>database_exploration</code> 40 道。5 次运行（Sonnet 原始日志 3 次）。wiki 差没有区间。Sol 的 +0.039 是否落在波动里，原文没有给出标准差。Opus / Terra 的负差同样没有区间。</li>
+    <li>Hugging Face 同名数据集写 CL-Bench 轨迹覆盖 3 个模型。表里六个模型里另外三个无法从公开产物复核。页上也没有标明无状态臂。</li>
+    <li>做梦 wiki 按 Anthropic 的做法建模，不是托管 agent 的线上做梦。</li>
+    <li>BEAM-100K / 500K / 1M 的提示在 20 道 BEAM-100K 题上调过。原文没说这 20 道是否排除在评测之外。</li>
+    <li>作者把「更强模型更能从日志重建」写成解释，没有消融。日志臂已经很高时，wiki 差靠近 0 也可能是天花板。</li>
+    <li>没有延迟、没有每问工具步数的表。用户当面等回复时，原始日志搜索的 token 和往返次数原文没给。</li>
+    <li>L0/L1/L2 层级没有评测。</li>
+    <li>Letta 的 sleep-time compute 预印本（<a href="https://arxiv.org/abs/2504.13171">arXiv:2504.13171</a>）被引来支持「查询不好预估时，把计算留在测试时」；那篇的数字没有在本博客里重跑。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Arjun Kumar. The bitter lesson for agent memory. Hatchery 博客，<time datetime="2026-12-02">2026-12-02</time>。<a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">原文</a>。文内 BibTeX 的 url 同一条。代码 <a href="https://github.com/clavia-labs/agent-memory-benchmarks">clavia-labs/agent-memory-benchmarks</a>（README 指向同文；仓库 <code>pushed_at</code> 2026-12-03T05:13:31Z）。轨迹数据集 <a href="https://huggingface.co/datasets/clavia-labs/agent-memory-benchmarks">Hugging Face 同名</a>。数字从原文 HTML 的结果节、DolphinBench / 缩放 / CL-Bench 三张图的 <code>&lt;text&gt;</code> 标签抄。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">联合密码学声明</a>（12-05）、<a href="https://openai.com/index/how-we-measure-alignment/">How we measure alignment</a>（12-03），未进判断。Anthropic 新闻页 12-06 栏是空的；研究页打开了，当日无新研究稿进判断。arXiv export API 最新提交停在 2026-12-03 18:59 UTC；list/new 显示 Friday, 4 December 2026 批次，周末无新列表。Hacker News 首页打开了，本文来源 12-06 出现在首页。GitHub：<a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25">Codex rust-v0.176.0-alpha.25</a>（12-06，说明只有一行）、<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Claude Code v2.1.337</a>（12-04）、<a href="https://github.com/OpenHands/OpenHands/releases/tag/v1.49.0">OpenHands v1.49.0</a>（12-05），未进判断。GitHub Trending 经 jina 403。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-11-07-components-of-agent-memory.html">11-07</a> 写离线整理怎样改笔记；本文写已经能搜原始日志之后，Opus 与 Terra 上再写一份 wiki 的差在 0.01 以内、原文未给区间。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

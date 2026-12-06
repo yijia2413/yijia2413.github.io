@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "Opus 5.5 上，做梦 wiki 相对原始日志 −0.011"
+  date: "2026-12-06"
+  url: /frontier/2026-12-06-wiki-minus-zero-eleven.html
+  summary: "一篇公司博客拿掉记忆的编码和巩固，只让 agent 对不可变事件日志做 FTS5 和只读 SQL。CL-Bench database_exploration（40 道、5 次均值；Sonnet 原始日志 3 次）上，原始日志把 Opus 5.5 从 0.422 抬到 0.768。再做梦写 wiki：0.757，相对日志 −0.011。GPT-6.1 Terra −0.004。两个差都无区间。Sonnet 5.5 / Haiku 5.5 / GPT-6 Luna 仍是 +0.227 / +0.134 / +0.118。HF 上 CL-Bench 轨迹只覆盖 3 个模型。"
 - title: "表问答上，标过坏结果仍用 50.7–64.2%"
   date: "2026-12-05"
   url: /frontier/2026-12-05-flagged-still-uses.html
