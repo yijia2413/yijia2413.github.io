@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 步上 GPT-mini 与 MiniMax，只认提交会换赢家 · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-07 · 步数上限计分</span>
+    <h1>30 步上 GPT-mini 与 MiniMax，只认提交会换赢家</h1>
+    <p>一篇预印本把 SWE-bench 步数图常用的计分叫 completion-only：在上限 <em>c</em> 内提交过、且隐藏测试通过，才算解开。作者另给 stopped-state：上限把 run 掐掉的那一刻，给当时仓库打分。150 道留出的 SWE-bench Verified 上，真实 30 步上限停 GPT-5.4-mini 和 MiniMax-M3，两套 harness。同一批 run：只认提交，GPT-mini 领先 22 和 32 个百分点；给留下的代码打分，MiniMax 领先 13 和 20。四条 95% 区间都不含 0。预注册检验的是两种计分下「GPT-mini 减 MiniMax」再相减的 <em>I</em> 不等于 0；赢家对调由两个差各自的区间读出。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 同一批 run，两种计分</a>
+<a href="#setup">2 30 步卡掉的仓库</a>
+<a href="#ex">3 第 18 步改完，停在第 30 步的仓库过测</a>
+<a href="#limit">4 长跑读短上限过了两道门</a>
+<a href="#yours">5 你的排行榜</a>
+<a href="#miss">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>同一批 run，两种计分</h2>
+  <p><a href="https://arxiv.org/abs/2612.06816">Same Runs, Different Winner</a>（Bhatti 与 Vaddina，arXiv:2612.06816v1，<time datetime="2026-12-04">2026-12-04</time>）看的是步数上限排行榜。SWE-bench Verified 的 bash-only 图：一条 run 算在上限 <em>c</em> 解开，当且仅当它已提交、已通过、总调用次数不超过 <em>c</em>。作者把这条叫 completion-only。部署在 <em>c</em> 步停下来时手里还有仓库；那份代码可以过隐藏测试，即使模型没按 harness 的格式说「做完了」。</p>
+  <p>实上限测试：150 道发现集没用过的 Verified 题（seed 47，从 455 道里抽），GPT-5.4-mini 和 MiniMax-M3，真实 30 步上限，每题 2 次，两套 harness（terminus-2 / harbor 0.7.0，mini-swe-agent 2.4.6）。代码托管按主机名拦住。一步 = 一次模型调用。Harness 不把上限写进提示；mini-swe-agent 上仍有 19 次 MiniMax run 打开了记着上限的 run 日志（§6）。</p>
+  <p>GPT-mini 减 MiniMax，只认提交：terminus-2 上 +22 [+15, +29] 个百分点，mini-swe-agent 上 +32 [+26, +39]。给同一批留下的仓库打分：−13 [−20, −7] 和 −20 [−27, −13]。预注册检验的是 <em>I</em>（两种计分下「GPT-mini 减 MiniMax」再相减）不等于 0：+35 [+29, +42] 和 +52 [+45, +58]，两个 harness 都过。赢家对调由这两个差各自的区间读出，原文写四条区间都不含 0。区间按任务连同重复抽样，10,000 次；<em>I</em> 在两个 harness 上做 Holm 校正。</p>
+  <div class="note">
+    <p style="margin:0"><a href="/frontier/2026-11-13-lag-after-first-correct.html">11-13</a> 写的是最终提交仍过测的那些跑，第一次过测之后还剩多少步。本文写没提交就被 30 步掐掉的那些跑：仓库已经过测时，只认提交会换赢家。</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>30 步卡掉的仓库</h2>
+  <p>原文图 8 的柱顶是四舍五入标签。mini-swe-agent：只认提交，GPT-mini 35%、MiniMax 3%；stopped-state，MiniMax 58%、GPT-mini 39%。terminus-2：45% 对 23%，变成 46% 对 60%。差用上一节的区间，不要拿四舍五入标签相减去对 +22 / −13。</p>
+  <p>提交份额（提交了，不论过不过）写在原文图 8 图下，分母各 300 次（150 题 × 2 次）：mini-swe-agent 上 GPT-mini 95%、MiniMax 3%；terminus-2 上 86% 对 27%。正文：mini-swe-agent 上 MiniMax-M3 的 300 次里，292 次没提交；292 次里 167 次当时仓库已经过隐藏测试。</p>
+  <p>作者把 stopped-state 写成 <em>p</em> = <em>F</em> + <em>gS</em>：<em>F</em> 是上限内提交且通过的份额，<em>S</em> 是还没交卷的份额，<em>g</em> 是这些没交卷的仓库通过率。原文图 2 把 30 步上的 <em>p</em> 拆开（各项单独四舍五入）：terminus-2 上 GPT-mini 46% = 45 + 1，MiniMax 60% = 23 + 37；mini-swe-agent 上 GPT-mini 39% = 35 + 4，MiniMax 58% = 3 + 55。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Harness</th><th>计分</th><th>GPT-5.4-mini</th><th>MiniMax-M3</th><th>GPT-mini − MiniMax</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>terminus-2</td><td>只认提交</td><td>图内 45%</td><td>图内 23%</td><td>+22 [+15, +29]</td></tr>
+        <tr><td>terminus-2</td><td>留下的仓库</td><td>图内 46%</td><td>图内 60%</td><td>−13 [−20, −7]</td></tr>
+        <tr><td>mini-swe-agent</td><td>只认提交</td><td>图内 35%</td><td>图内 3%</td><td>+32 [+26, +39]</td></tr>
+        <tr><td>mini-swe-agent</td><td>留下的仓库</td><td>图内 39%</td><td>图内 58%</td><td>−20 [−27, −13]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>百分数是 150 题上先对重复取平均再对题平均。图内标签与差不是同一精度。</p>
+</section>
+
+<section id="ex">
+  <h2><span>3</span>第 18 步改完，停在第 30 步的仓库过测</h2>
+  <p>实上限测试里，MiniMax-M3 在 mini-swe-agent 上做 <code>sympy__sympy-13372</code>：<code>Mul(x, Max(0, y))</code> 一类乘积做数值求值会崩。它在第 18 步改了 <code>core/evalf.py</code>，第 19–30 步重跑失败用例、对照原代码、读已有测试。30 步到了，没提交。只认提交记失败；留下的仓库过隐藏测试。原文没有给第 18 步当时的隐藏测试结果。</p>
+  <p>主机名拦住之后，MiniMax 仍有 44/600 次 run 拿到带修复的代码（terminus-2 35 次，mini-swe-agent 9 次；600 = 两套 harness × 150 题 × 2 次）。这些 run 偏向 MiniMax，方向和翻转一致。事后丢掉 MiniMax 读过题库外部副本的 93 题（看过 run 才定的规则，post hoc），剩下 57 题。只认提交仍是 GPT-mini 领先：+20 [+9, +32] 和 +34 [+24, +45]；stopped-state 仍是 MiniMax 领先：−12 [−24, −1] 和 −18 [−29, −6]。terminus-2 上界靠近 0。<em>I</em> 是 +32 和 +52。这 57 题是 MiniMax 没去查的子集，可能和另外 93 题不同。GPT-mini 一次都没读到外部代码。</p>
+  <p>拦主机名是有用的。同一周开放网络的那组：MiniMax 钉在自家 OpenRouter 主机上，terminus-2 150 题里 144 题、mini-swe-agent 148 题对题库自己的修复发过命令，多半在前十步。那一组不进判断。</p>
+  <figure>
+    <svg viewBox="0 0 960 540" role="img" aria-label="同一批 30 步 run 的两种计分">
+      <rect width="960" height="540" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · 真实 30 步上限，同一批 run</text>
+      <text x="28" y="60" font-size="14" fill="#475569">柱顶是原文图 8 四舍五入标签。底边 y=430 为 0%，顶 y=130 为 75%。1 个百分点 = 4px。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#94a3b8"/>
+      <text x="52" y="88" font-size="14" fill="#475569">只认提交</text>
+      <rect x="168" y="76" width="18" height="14" fill="#1d4ed8"/>
+      <text x="192" y="88" font-size="14" fill="#475569">留下的仓库</text>
+      <line x1="70" y1="430" x2="900" y2="430" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="350" x2="900" y2="350" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="270" x2="900" y2="270" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="190" x2="900" y2="190" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="130" x2="900" y2="130" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="434" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="274" font-size="14" fill="#64748b">40%</text>
+      <text x="908" y="194" font-size="14" fill="#64748b">60%</text>
+      <text x="80" y="118" font-size="16" fill="#0f172a" font-weight="700">terminus-2</text>
+      <rect x="100" y="250" width="36" height="180" fill="#94a3b8"/>
+      <text x="104" y="242" font-size="14" fill="#475569">45%</text>
+      <rect x="144" y="246" width="36" height="184" fill="#1d4ed8"/>
+      <text x="148" y="238" font-size="14" fill="#1d4ed8">46%</text>
+      <text x="96" y="454" font-size="14" fill="#0f172a">GPT-mini</text>
+      <rect x="250" y="338" width="36" height="92" fill="#94a3b8"/>
+      <text x="254" y="330" font-size="14" fill="#475569">23%</text>
+      <rect x="294" y="190" width="36" height="240" fill="#1d4ed8"/>
+      <text x="298" y="182" font-size="14" fill="#1d4ed8">60%</text>
+      <text x="246" y="454" font-size="14" fill="#0f172a">MiniMax</text>
+      <text x="500" y="118" font-size="16" fill="#0f172a" font-weight="700">mini-swe-agent</text>
+      <rect x="520" y="290" width="36" height="140" fill="#94a3b8"/>
+      <text x="524" y="282" font-size="14" fill="#475569">35%</text>
+      <rect x="564" y="274" width="36" height="156" fill="#1d4ed8"/>
+      <text x="568" y="266" font-size="14" fill="#1d4ed8">39%</text>
+      <text x="516" y="454" font-size="14" fill="#0f172a">GPT-mini</text>
+      <rect x="670" y="418" width="36" height="12" fill="#94a3b8"/>
+      <text x="674" y="410" font-size="14" fill="#475569">3%</text>
+      <rect x="714" y="198" width="36" height="232" fill="#1d4ed8"/>
+      <text x="718" y="190" font-size="14" fill="#1d4ed8">58%</text>
+      <text x="666" y="454" font-size="14" fill="#0f172a">MiniMax</text>
+      <text x="28" y="492" font-size="14" fill="#64748b">150 道留出题，每题 2 次，真实 30 步，代码托管按主机名拦住。差用正文区间：+22 / +32 对 −13 / −20。</text>
+      <text x="28" y="516" font-size="14" fill="#64748b">mini-swe-agent 上 MiniMax 300 次里 292 次没提交，292 次里 167 次当时已过测。</text>
+    </svg>
+    <figcaption>图 1。数字来自原文图 8 标签与 §6.1。灰柱是 completion-only，蓝柱是 stopped-state。两条蓝柱在 MiniMax 上抬起来，赢家对调。</figcaption>
+  </figure>
+</section>
+
+<section id="limit">
+  <h2><span>4</span>长跑读短上限过了两道门</h2>
+  <p>图 1 的判断不靠长跑。作者另有一批 limit-blind 长跑：步数图从一条更长的 run 上读短上限。要让 stopped-state 这样读，要过两道门。回放对现场快照：terminus-2 上每个上限、每个模型的均值差落在 ±5 个百分点里（最宽 4.1）。mini-swe-agent 上 16,239 / 16,270 个「run × 步」仓库状态相同（99.8%）；从第 20 步起，去掉已经结束的 run，按成绩比回放，注册规则下不确定。长跑读在 30 步，对独立的真实 30 步 run：发现集上 5 条回放减真实的区间都含 0，原文写 equivalence is not shown；新题上 terminus-2 和 mini-swe-agent 的 GPT-mini 在 4 个百分点内，MiniMax 在 mini-swe-agent 上差 21 个百分点（原文图 4c：长跑 37.7，实上限 58.3）。两批不在同一周，MiniMax 的服务也不一样。</p>
+  <p>发现集上另一组真实 30 步复核（探索性，41 题）：只认提交仍是 GPT-mini 领先 MiniMax +17.9 [+8.1, +27.6]；stopped-state 把这个领先拿掉，−8.9 [−20.3, +1.6]，区间含 0。原文表 4 写 GPT-mini's lead removed。主判断仍靠新题上同一批 run。</p>
+  <p>原文还预注册了短上限对长上限的 stopped-state 对调，和一条用 stopped-state 标签选模型的探索性收益。那是另一批 run、另一个判断，不进本篇。token 和美元曲线的结论取决于计价和停下规则：mini-swe-agent 上步数和 token 确认，美元原文写 confirmed (narrowly)，下界 +0.010；terminus-2 上 token 不确定，logged 价被推翻，billed 价在跨过预算的那次调用可跑完时确认。</p>
+  <figure>
+    <svg viewBox="0 0 960 520" role="img" aria-label="30 步 stopped-state 拆成图计的和没计的">
+      <rect width="960" height="520" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 同一批 30 步 run，stopped-state 拆开</text>
+      <text x="28" y="60" font-size="14" fill="#475569">原文图 2：深色 = 图计的 F，浅色 = 没交卷但仓库已过测的 gS。各项单独四舍五入。底边 y=420 为 0%，顶 y=120 为 75%。1 个百分点 = 4px。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#1e3a8a"/>
+      <text x="52" y="88" font-size="14" fill="#475569">图计的 F</text>
+      <rect x="168" y="76" width="18" height="14" fill="#93c5fd"/>
+      <text x="192" y="88" font-size="14" fill="#475569">没交卷已过测 gS</text>
+      <line x1="70" y1="420" x2="900" y2="420" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="300" x2="900" y2="300" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="180" x2="900" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="424" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="304" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="184" font-size="14" fill="#64748b">60%</text>
+      <text x="80" y="118" font-size="16" fill="#0f172a" font-weight="700">terminus-2</text>
+      <rect x="110" y="240" width="44" height="180" fill="#1e3a8a"/>
+      <rect x="110" y="236" width="44" height="4" fill="#93c5fd"/>
+      <text x="114" y="226" font-size="14" fill="#1d4ed8">46%</text>
+      <text x="106" y="444" font-size="14" fill="#0f172a">GPT-mini</text>
+      <text x="106" y="464" font-size="13" fill="#64748b">45+1</text>
+      <rect x="250" y="328" width="44" height="92" fill="#1e3a8a"/>
+      <rect x="250" y="180" width="44" height="148" fill="#93c5fd"/>
+      <text x="254" y="170" font-size="14" fill="#1d4ed8">60%</text>
+      <text x="246" y="444" font-size="14" fill="#0f172a">MiniMax</text>
+      <text x="246" y="464" font-size="13" fill="#64748b">23+37</text>
+      <text x="500" y="118" font-size="16" fill="#0f172a" font-weight="700">mini-swe-agent</text>
+      <rect x="530" y="280" width="44" height="140" fill="#1e3a8a"/>
+      <rect x="530" y="264" width="44" height="16" fill="#93c5fd"/>
+      <text x="534" y="254" font-size="14" fill="#1d4ed8">39%</text>
+      <text x="526" y="444" font-size="14" fill="#0f172a">GPT-mini</text>
+      <text x="526" y="464" font-size="13" fill="#64748b">35+4</text>
+      <rect x="670" y="408" width="44" height="12" fill="#1e3a8a"/>
+      <rect x="670" y="188" width="44" height="220" fill="#93c5fd"/>
+      <text x="674" y="178" font-size="14" fill="#1d4ed8">58%</text>
+      <text x="666" y="444" font-size="14" fill="#0f172a">MiniMax</text>
+      <text x="666" y="464" font-size="13" fill="#64748b">3+55</text>
+      <text x="28" y="496" font-size="14" fill="#64748b">标签和差不是同一精度。MiniMax 的浅色段是图计丢掉的那一块。</text>
+    </svg>
+    <figcaption>图 2。数字来自原文图 2，各项单独四舍五入。深色是 completion-only 计的 F，浅色是没交卷但仓库已过测的 gS。</figcaption>
+  </figure>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的排行榜</h2>
+  <p>如果选模型看的是 SWE-bench 步数图，或线上按调用次数掐 agent：先问计分是「按时交卷」还是「停下时的仓库」。附录 G 抽了 20 份 Verified 提交，13 份能找到上限：11 份 250 步加每题 3 美元，1 份 SWE-agent 150 次加 3 美元，1 份 OpenHands 100 轮。7 份找不到。榜上的表报解决率和平均费用，不报上限。图用的是 completion-only。</p>
+  <p>如果运行位默认让模型自己决定何时提交，又给了紧的步数预算：早交的模型在只认提交的图上会好看。terminus-2 发现集轨迹：GPT-mini 默认 thinking 关、平均 11 步/次；MiniMax 平均 52 步/次。稿件推断：mini-swe-agent 上 MiniMax 300 次里 292 次没提交，多数还在查。预算内要留下的是仓库，就给停下那一刻打分，不要只给交卷打分。原文把「早交对继续做」写成描述模式，不是已确立的原因。</p>
+</section>
+
+<section id="miss">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本，2026-12-04，未经同行评审。</li>
+    <li>赢家对调的证据是一对模型、一套基准、两套 harness、第 12 周。预注册检验的是 I≠0。</li>
+    <li>主机名拦住之后，MiniMax 仍有 44/600 次 run 拿到带修复的代码（terminus-2 35，mini-swe-agent 9）。方向和翻转一致。93 题剔除是看过 run 之后定的。开放网络那 3,000 次不进模型对照。</li>
+    <li>Harness 不把上限写进提示。mini-swe-agent 实上限测试里，19 次 MiniMax run 打开了记着上限的 run 日志；去掉这 19 次后 I=+54。</li>
+    <li>发现集 41 题上独立的真实 30 步复核：stopped-state 的 MiniMax 领先没有出现，−8.9 [−20.3, +1.6]，区间含 0。原文表 4 记 exploratory。</li>
+    <li>长跑与实上限不在同一周，MiniMax 的服务也不一样，作者写分不清是主机还是周次。</li>
+    <li>SWE-bench Multilingual 和发现集上的 mini-swe-agent 回放没过注册的保真门槛，原文只当描述。</li>
+    <li>token / 美元曲线是事后读：给 run 在预算内已经走到的状态打分，不是在线控制器按预算切断之后的行为。</li>
+    <li>发现集 1,230 次里，12 次 harness 错误全是 Luna（tmux 发送失败，出现在第 2 到 77 步）。缺失不一定可忽略。</li>
+    <li>提醒模型「你还有 30 步」会改部署：发现集上 102 次提醒 run 在最后一轮发出未确认的完成调用，对照 7 次。两种计分不会因此对齐。</li>
+    <li>作者抽了 20 份公开提交看上限，不是全量榜。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Amit Singh Bhatti, Vishal Vaddina. Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent. 预印本，<a href="https://arxiv.org/abs/2612.06816">arXiv:2612.06816v1</a>，<time datetime="2026-12-04">2026-12-04</time>。<a href="https://arxiv.org/html/2612.06816">HTML</a>。匿名产物页 <a href="https://anonymous.4open.science/r/aaai-curve-765F/">aaai-curve-765F</a> 本轮打开失败，稿件数字未从那里抄。数字从摘要、§5–§6.4、§7、结论、原文图 2 / 4 / 8 标签、表 4、附录 A / B.1 / B.2 / C / F / G 抄。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">联合密码学声明</a>（12-05）、<a href="https://openai.com/index/how-we-measure-alignment/">How we measure alignment</a>（12-03），未进判断。Anthropic 研究页打开了 Kaplan <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">pacing the frontier</a>（12-04），未进判断。GitHub：<a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.34">Codex rust-v0.176.0-alpha.34</a>（12-07）、<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337">Claude Code v2.1.337</a>（12-04）、<a href="https://github.com/All-Hands-AI/OpenHands/releases/tag/v1.50.0">OpenHands v1.50.0</a>（12-07），未进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-11-13-lag-after-first-correct.html">11-13</a> 写成功跑里第一次过测之后还走的步；本文写 30 步掐掉、没提交的那些仓库，只认提交会换赢家。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

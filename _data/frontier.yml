@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "30 步上 GPT-mini 与 MiniMax，只认提交会换赢家"
+  date: "2026-12-07"
+  url: /frontier/2026-12-07-submit-flips-winner.html
+  summary: "一篇预印本把 SWE-bench 步数图的计分叫 completion-only：上限内提交且隐藏测试通过才算解开。150 道留出的 SWE-bench Verified 上，真实 30 步上限停 GPT-5.4-mini 和 MiniMax-M3，两套 harness。同一批 run：只认提交，GPT-mini 领先 22 和 32 个百分点；给留下的仓库打分，MiniMax 领先 13 和 20。四条 95% 区间都不含 0。预注册检验的是 I≠0。mini-swe-agent 上 MiniMax 300 次里 292 次没提交，292 次里 167 次当时已过测。"
 - title: "Opus 5.5 上，做梦 wiki 相对原始日志 −0.011"
   date: "2026-12-06"
   url: /frontier/2026-12-06-wiki-minus-zero-eleven.html
