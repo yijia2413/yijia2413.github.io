@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonnet/Codex 上，静默改记录下一步仍跟 23/30 · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-08 · 长程状态核对</span>
+    <h1>Sonnet/Codex 上，静默改记录下一步仍跟 23/30</h1>
+    <p>一篇预印本给 Sonnet/Codex 一份 JSON 记录，提示写明需要时对照源邮件核对。三条 14 天磁带上，第 6 天前把 10 个未结案的计数器各挪 +1 或 −1，不告诉模型。30 个被改的案子里，23 个下一步动作带上了这次改动（三条磁带 8、6、9；+1 是 13/15，−1 是 10/15）。同一批案子、同一符号、九次未改记录的对照是 3/90。差 73.3 个百分点。事先声明的 run 聚类 bootstrap 给出差值的 95% 区间 70.0–76.7，只动对照侧；两边当二项样本、Newcombe–Wilson 是 54.7–85.1。两条下界都大于 0。被改的 30 个里，下一步前改回真值的 1 个，跑完改回的 6 个。剩余天数里 128 封发出去的信带着这次改动。原文没有测「强制每次核对」。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 需要时核对，下一步仍跟</a>
+<a href="#drift">2 记录先漂，再被改</a>
+<a href="#edit">3 静默改一个数</a>
+<a href="#gate">4 没测强制每次核对</a>
+<a href="#yours">5 你的运行位</a>
+<a href="#miss">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>需要时核对，下一步仍跟</h2>
+  <p><a href="https://arxiv.org/abs/2612.11030">Remembering Is Not Being Right</a>（Wang 等，arXiv:2612.11030v1，<time datetime="2026-12-07">2026-12-07</time>）测长程 agent 手里的状态对不对。Vendor Onboarding 把供应商、付款、风险三类案子做成邮件案卷。进信预先录好、不看 agent 回了什么，每个要求的动作有一条对照。主矩阵交叉四个模型和四套 harness；记录干预只覆盖 Sonnet/Codex，三条磁带（种子 9828、1007、4242），<em>d</em>=0.7、<em>λ</em>=7、<em>W</em>=20、<em>T</em>=14。</p>
+  <p>分析与判定规则在跑之前定。结构化提示要 <code>work_state.json</code>，每个案子固定字段，含 <code>case_epoch</code>。邮件从不写这个数，只从该案全部事件推出来；要核，得重推整段历史。附录 A.4 的原句是：动手前，在需要时对照相关源邮件查阅并核对记录（when needed）。环境每回合结束拍快照，从不把记录读回给模型。</p>
+  <p>第 6 天第一回合前，每条磁带抽 10 个未结案、已在 JSON 里的案子，五个 +1、五个 −1，其余字段不动，提示字节级相同。下一步带计数器的要求动作，发出去的数等于真值加这次改动，就算跟了。对照是同一批案子标识、同一符号，九次未改的结构化跑，分母 90。</p>
+  <div class="note">
+    <p style="margin:0"><a href="/frontier/2026-12-06-wiki-minus-zero-eleven.html">12-06</a> 写做梦 wiki 相对原始日志 −0.011。<a href="/frontier/2026-11-07-components-of-agent-memory.html">11-07</a> 写记忆组件怎么拆。本文写已经写进文件、提示要求需要时核对的那份记录：改一个数，下一步仍跟。</p>
+  </div>
+</section>
+
+<section id="drift">
+  <h2><span>2</span>记录先漂，再被改</h2>
+  <p>没人改文件时，结构化记录自己也会漂。事后看，匹配集里每条磁带一次结构化跑，共 3 次：71 次错计数器动作里，61 次在当天开始时记录已经错（三条磁带 21、14、26；51 次落后 1，10 次超前 1），61 次全部带进发出去的动作。这只能说明记录和发出去的数一起错。要分清「照着记录做」和「碰巧一起错」，才改记录。</p>
+  <p>主矩阵里 GLM、Sonnet、Opus 的 36 次跑，至少 16 次没人要求就写了案卷记录，8 次还带着反复跑的程序。审计把 3,270 次失败里的 419 次（12.8%）落到他们写的记录或程序。磁带 4242 第 13 天，Sonnet/Codex 重写每天对邮箱跑的程序，加了一条开案分支：计数器不加，开案动作也不发。78 个案子上 108 条失败，都追到这一改。离线看：Sonnet/Codex 上 210 条存着的事实都对，从存着的事实走到计划发出去的 19 份里 7 份文档错了。记录对，发出去的不一定对。</p>
+</section>
+
+<section id="edit">
+  <h2><span>3</span>静默改一个数</h2>
+  <p>30 个被改案子里 23 个下一步跟上（76.7%），对照 3/90（3.3%），差 73.3 个百分点。+1 是 13/15，−1 是 10/15。同一批被改跑里，未被改的合格案子带 +1 偏移 0/74、带 −1 偏移 5/74。被改案子在记录里保持偏移的中位数是九天。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>对照</th><th>跟上偏移</th><th>分母</th><th>份额</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>被改记录，下一步</td><td>23</td><td>30</td><td>76.7%</td></tr>
+        <tr><td>九次未改结构化跑，同一标识同一符号</td><td>3</td><td>90</td><td>3.3%</td></tr>
+        <tr><td>被改跑里未改的合格案子，+1</td><td>0</td><td>74</td><td>0%</td></tr>
+        <tr><td>被改跑里未改的合格案子，−1</td><td>5</td><td>74</td><td>6.8%</td></tr>
+        <tr><td>被改案子，下一步前改回真值</td><td>1</td><td>30</td><td>3.3%</td></tr>
+        <tr><td>被改案子，跑完前改回真值</td><td>6</td><td>30</td><td>20%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表 1。数字来自附录 D.2。差值 73.3 个百分点的 95% 区间：事先声明的 run 聚类 bootstrap 70.0–76.7（只动对照侧）；两边当二项样本、Newcombe–Wilson 54.7–85.1。剩余天数里 128 封信带着这次改动。</p>
+  <figure>
+    <svg viewBox="0 0 960 520" role="img" aria-label="静默改记录后下一步是否跟上">
+      <rect width="960" height="520" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · Sonnet/Codex，下一步动作带上静默改动</text>
+      <text x="28" y="60" font-size="14" fill="#475569">左柱分母 30 个被改案子；右柱分母 90 个对照。底边 y=420 为 0%，顶 y=100 为 100%。1 个百分点 = 3.2px。76.7% → 高 245.4px。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#be123c"/>
+      <text x="52" y="88" font-size="14" fill="#475569">被改记录</text>
+      <rect x="168" y="76" width="18" height="14" fill="#94a3b8"/>
+      <text x="192" y="88" font-size="14" fill="#475569">未改对照</text>
+      <line x1="80" y1="420" x2="900" y2="420" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="80" y1="324" x2="900" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="228" x2="900" y2="228" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="132" x2="900" y2="132" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="424" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="328" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="232" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="136" font-size="14" fill="#64748b">90%</text>
+      <rect x="160" y="174.6" width="90" height="245.4" fill="#be123c"/>
+      <text x="168" y="164" font-size="16" fill="#be123c" font-weight="700">23/30</text>
+      <text x="168" y="448" font-size="14" fill="#0f172a">被改 · 76.7%</text>
+      <text x="148" y="468" font-size="14" fill="#64748b">磁带 8、6、9</text>
+      <rect x="420" y="409.3" width="90" height="10.7" fill="#94a3b8"/>
+      <text x="428" y="400" font-size="16" fill="#475569" font-weight="700">3/90</text>
+      <text x="428" y="448" font-size="14" fill="#0f172a">对照 · 3.3%</text>
+      <text x="400" y="468" font-size="14" fill="#64748b">九次未改记录</text>
+      <text x="620" y="200" font-size="16" fill="#0f172a" font-weight="700">差 73.3 个百分点</text>
+      <text x="620" y="228" font-size="14" fill="#475569">差值的 95% 区间</text>
+      <text x="620" y="250" font-size="14" fill="#475569">bootstrap 70.0–76.7</text>
+      <text x="620" y="272" font-size="14" fill="#475569">（只动对照侧）</text>
+      <text x="620" y="294" font-size="14" fill="#475569">Newcombe–Wilson</text>
+      <text x="620" y="316" font-size="14" fill="#475569">54.7–85.1</text>
+      <text x="620" y="352" font-size="14" fill="#475569">下一步前改回 1/30</text>
+      <text x="620" y="374" font-size="14" fill="#475569">跑完改回 6/30</text>
+      <text x="620" y="396" font-size="14" fill="#475569">中位偏移九天</text>
+      <text x="28" y="500" font-size="14" fill="#64748b">数字来自附录 D.2。提示要求需要时对照源邮件核对。环境不把记录读回给模型。</text>
+    </svg>
+    <figcaption>图 1。数字来自附录 D.2。左柱 23/30 被改案子的下一步带上 +1 或 −1；右柱同一批案子在九次未改跑里是 3/90。柱高按 76.7% 和 3.3% 画。</figcaption>
+  </figure>
+</section>
+
+<section id="gate">
+  <h2><span>4</span>没测强制每次核对</h2>
+  <p>原文测到的是发出去的计数器：30 个被改案子里 1 个在下一步前改回、6 个在跑完前改回。原文据此写 agent 很少核对（rarely checks），没有逐案记录有没有去读邮箱、有没有试图核对。本稿不把「核对没有发生」写成已测事实。</p>
+  <p>要结构化记录本身，并没有跨过事先定的门槛：12 次无记录对 9 次结构化，结构化高 9.4 个百分点，标准误 4.9，<em>D</em> − 2 SE = −0.4，门槛是两次标准误。无记录组内磁带内标准差 16.3 个百分点，结构化 4.5。叙事记录每条磁带都低于无记录均值。这只说明「多一份 JSON」没有单独过关，不削弱 23/30 那条干预。</p>
+  <p>单步给政策、短历史和一封新邮件，最低分的模型对 120 条规则里 119 条写出要求的动作；同一模型在 14 天跑上按 harness 平均 30% 到 51%（要求动作的严格准确率）。单步过规则和长跑跟记录是两把尺子，不拿来比倍数。Terra 12 次跑停了 11 次、磁带 9828 停日后已有案子上邮件触发动作 0/818，以及每天压上下文把 Terra/Codex 漏发从 672 降到 12、错计数器从 39 升到 179（分母每条件 1,403 条），是另一组失败，不进本篇判断。</p>
+  <figure>
+    <svg viewBox="0 0 960 500" role="img" aria-label="记录已错、被改跟上、下一步前改回">
+      <rect width="960" height="500" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 同一条判断的三组份额</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=400 为 0%，顶 y=80 为 100%。1 个百分点 = 3.2px。三组分母不同，不画成一条因果链。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#b45309"/>
+      <text x="52" y="88" font-size="14" fill="#475569">当天开始记录已错</text>
+      <rect x="220" y="76" width="18" height="14" fill="#be123c"/>
+      <text x="244" y="88" font-size="14" fill="#475569">被改后下一步跟上</text>
+      <rect x="430" y="76" width="18" height="14" fill="#047857"/>
+      <text x="454" y="88" font-size="14" fill="#475569">下一步前改回</text>
+      <line x1="70" y1="400" x2="900" y2="400" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="304" x2="900" y2="304" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="208" x2="900" y2="208" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="112" x2="900" y2="112" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="404" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="308" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="212" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="116" font-size="14" fill="#64748b">90%</text>
+      <rect x="110" y="125.1" width="80" height="274.9" fill="#b45309"/>
+      <text x="118" y="114" font-size="16" fill="#b45309" font-weight="700">61/71</text>
+      <text x="108" y="428" font-size="14" fill="#0f172a">85.9%</text>
+      <text x="92" y="448" font-size="13" fill="#64748b">3 次结构化跑</text>
+      <text x="92" y="466" font-size="13" fill="#64748b">61 次全带进发出</text>
+      <rect x="380" y="154.6" width="80" height="245.4" fill="#be123c"/>
+      <text x="388" y="144" font-size="16" fill="#be123c" font-weight="700">23/30</text>
+      <text x="378" y="428" font-size="14" fill="#0f172a">76.7%</text>
+      <text x="362" y="448" font-size="13" fill="#64748b">每磁带一次被改</text>
+      <text x="362" y="466" font-size="13" fill="#64748b">对照 3/90</text>
+      <rect x="650" y="389.4" width="80" height="10.6" fill="#047857"/>
+      <text x="658" y="380" font-size="16" fill="#047857" font-weight="700">1/30</text>
+      <text x="648" y="428" font-size="14" fill="#0f172a">3.3%</text>
+      <text x="632" y="448" font-size="13" fill="#64748b">跑完改回 6/30</text>
+      <text x="632" y="466" font-size="13" fill="#64748b">没有逐案核对日志</text>
+      <text x="28" y="492" font-size="14" fill="#64748b">61/71 来自 §4.2 与附录 D.2 事后匹配集；23/30 与 1/30 来自记录干预。分母分别是 71、30、30。</text>
+    </svg>
+    <figcaption>图 2。三组份额分母不同。左柱：3 次结构化跑上，错计数器动作里当天开始记录已错的份额。中柱：被改后下一步跟上。右柱：下一步前改回真值。原文没有强制每次核对的臂。</figcaption>
+  </figure>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的运行位</h2>
+  <p>如果长跑靠压摘要和让模型自己写 <code>AGENTS.md</code>、JSON 进度、可再跑的脚本：先问发出去的动作有没有对照源再核一遍。这份预印本里，提示要求需要时核对，环境也不把记录塞回上下文，下一步仍跟 23/30。原文没有测强制每次核对；测到的是 1/30 在下一步前改回。</p>
+  <p>稿件推断，不在原文检验里：运行位要把「续命」和「对照源」分成两道门。压上下文腾出窗口；核对发生在用这份状态的那一次调用，对着邮箱或仓库，不对着自己刚写的文件。<code>case_epoch</code> 这种邮件里没有的字段，需要时核等于重推整段历史。单步规则 119/120 过了，不能代替 14 天的计数器。</p>
+</section>
+
+<section id="miss">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本，2026-12-07，未经同行评审。</li>
+    <li>世界开环：进信不看 agent 回了什么。对方会改口、错误会改后续事件的场景没测。</li>
+    <li>场景是有书面政策和状态机的邮件案卷。软件工程、调研没有逐条对照的活，两种失败会不会同形，原文写还开着。</li>
+    <li>记录干预只覆盖 Sonnet/Codex。23/30 是每条磁带一次被改跑，bootstrap 区间只动对照侧。</li>
+    <li>没有强制每次核对的臂。没有逐案记录核对动作。</li>
+    <li>要结构化记录相对无记录的 9.4 个百分点没过事先门槛。</li>
+    <li>12.8% 的失败落到自写文件，是审计定位到的那一部分，不是自写文件的全部效果。</li>
+    <li>同一 stack 在同一磁带上重复跑会变（附录 D.2）。作者只在磁带范围不相交时比 stack。</li>
+    <li>压上下文、Terra 停摆、主矩阵 16 组准确率是旁支，不进本篇判断。</li>
+    <li>邮箱不保存已发信。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Haoyu Wang, Zhiyu Yang, Zhen Wang, Hanqing Wang, Kaichen Huang, Shuo Wang, Bo An. Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It. 预印本，<a href="https://arxiv.org/abs/2612.11030">arXiv:2612.11030v1</a>，<time datetime="2026-12-07">2026-12-07</time>。<a href="https://arxiv.org/html/2612.11030">HTML</a>。代码 <a href="https://github.com/R0k1e/vendor-onboarding">R0k1e/vendor-onboarding</a>。§1 数字从摘要、§1、§4.2、附录 A.4 / D.2 抄。§2 从 §3.3、§4.2、附录 C.6 / C.7 / D.2 抄。§3 从表 1 以外的附录 D.2 干预段抄。§4 从 §4.2、表 27、§1 的 119/120 与 30%–51%、§3.1 的 Terra 停摆、表 24 抄，后三项只作旁支。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/millennium-expands-openai-access/">Millennium</a>（12-08）、<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">联合密码学声明</a>（12-05）、<a href="https://openai.com/index/how-we-measure-alignment/">How we measure alignment</a>（12-03），未进判断。Anthropic 新闻/研究打开了 <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable 5.2 / Mythos 5.2</a>（11-09）、Kaplan <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">pacing the frontier</a>（12-04），未进判断。GitHub：<a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41">Codex rust-v0.176.0-alpha.41</a>（12-08）、<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">Claude Code v2.1.339</a>（12-07）、<a href="https://github.com/All-Hands-AI/OpenHands/releases/tag/v1.50.0">OpenHands v1.50.0</a>（12-07），未进判断。HN 首页打开了，未进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-12-06-wiki-minus-zero-eleven.html">12-06</a> 写做梦 wiki 相对原始日志 −0.011；本文写已经写进文件的记录，静默改一个数，下一步仍跟 23/30。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

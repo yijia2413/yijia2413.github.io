@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "Sonnet/Codex 上，静默改记录下一步仍跟 23/30"
+  date: "2026-12-08"
+  url: /frontier/2026-12-08-edited-record-still-follows.html
+  summary: "一篇预印本给 agent 一份 JSON 记录，提示写明用前对照源邮件核对。Sonnet/Codex、三条 14 天磁带，第 6 天前把 10 个未结案的计数器各挪 +1 或 −1。30 个被改案子里 23 个下一步带上这次改动；同一批案子、九次未改记录是 3/90。差 73.3 个百分点。预注册 bootstrap 70.0–76.7，只动对照侧；二项 54.7–85.1。下一步前改回 1/30。Terra 单步 119/120，14 天 30%–51%。"
 - title: "30 步上 GPT-mini 与 MiniMax，只认提交会换赢家"
   date: "2026-12-07"
   url: /frontier/2026-12-07-submit-flips-winner.html
