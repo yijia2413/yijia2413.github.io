@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "财富是你能说不的月数"
+  date: "2026-12-09"
+  url: /frontier/2026-12-09-months-you-can-say-no.html
+  summary: "译文。原文 Noah，2026-12-08。一页纸，一年一天。没人能预测市场。挡住你的是归零、恐慌、买贵、以及永远不开头。财富用能说不的月数来量。"
 - title: "野心才是 agent 的瓶颈"
   date: "2026-12-09"
   url: /frontier/2026-12-09-ambition-agent-bottleneck.html
