@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>野心才是 agent 的瓶颈</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.8; font-size:17px; }
+    nav { position:sticky; top:0; z-index:50; background:#0f172a; border-bottom:1px solid #1e293b; padding:10px 24px; }
+    nav a { color:#93c5fd; text-decoration:none; font-size:14px; margin-right:16px; }
+    header { background:#0f172a; color:#f8fafc; padding:40px 24px 32px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0 0 10px; max-width:820px; }
+    .src-note { color:#94a3b8; font-size:14px; }
+    .src-note a { color:#93c5fd; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:13.5px; padding:5px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.32rem; margin:0 0 16px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.05rem; margin:22px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 30px; margin-bottom:22px; }
+    p { margin:0 0 16px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    main { min-width:0; }
+    ul, ol { margin:0 0 16px; padding-left:22px; }
+    li { margin-bottom:8px; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure img { display:block; width:100%; height:auto; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+    .hero { margin:0 0 18px; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+    .hero img { display:block; width:100%; height:auto; }
+    .line { background:#fffbeb; border-left:4px solid var(--amber); padding:14px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 16px; font-weight:600; }
+    @media (max-width:860px) {
+      .layout { grid-template-columns:minmax(0,1fr); }
+      aside { position:static; }
+      h1 { font-size:1.5rem; }
+      section { padding:18px 16px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/frontier">← Frontier</a>
+  <a href="/" style="color:#cbd5e1">@xixi003</a>
+</nav>
+<header>
+  <div class="inner">
+    <span class="badge">FRONTIER · 译文 · 2026-12-09</span>
+    <h1>野心才是 agent 的瓶颈</h1>
+    <p>Addy Osmani，2026 年 12 月 2 日。目标放大 10 到 100 倍，用今天的模型可能比你想的更容易做到。挡住你的常常不是它会不会干，是核、拍板、以及该杀的时候杀。这篇按原文译完。</p>
+    <p class="src-note">原文：<a href="https://x.com/addyosmani/status/2128026328871952420">Your Ambition is your Agent's Bottleneck</a> · <a href="https://x.com/addyosmani">@addyosmani</a></p>
+  </div>
+</header>
+<div class="layout">
+<aside>
+  <p>目录</p>
+  <a href="#open">开场</a>
+  <a href="#engine">引擎和电机</a>
+  <a href="#limit">通常是你在限速</a>
+  <a href="#slop">糊也跟着放大</a>
+  <a href="#ladder">梯子：2x、5x、10x、100x</a>
+  <a href="#tomorrow">为什么不是明天</a>
+  <a href="#backlog">产品野心 1：清掉已经答应的积压</a>
+  <a href="#exp">产品野心 2：试 20 次，别吵一次</a>
+  <a href="#unknown">产品野心 3：建你还不知道的</a>
+  <a href="#next">产品野心 4：下一个产品，下一门生意</a>
+  <a href="#walls">10x 和 100x 上拦住你的</a>
+  <a href="#zero">每个零都要挣</a>
+  <a href="#impossible">留一份不可能清单</a>
+  <a href="#move">把机器挪开</a>
+  <a href="#src">出处</a>
+</aside>
+<main>
+
+<section id="open">
+  <div class="hero">
+    <img src="ambition-agent-bottleneck/cover.jpg" alt="Your Ambition is your Agent's Bottleneck 封面">
+  </div>
+  <p>目标放大 10 到 100 倍的版本，用今天的模型可能比你想的更容易做到。你可能在自己挡住自己。因为你要越过的不只是你自己对能力的估计，还有模型对自己能力的估计。越过之后，你很少会被「它干不了」拦住；拦住你的是核、拍板、以及该杀的时候杀。所以这篇主要写这三件事。</p>
+</section>
+
+<section id="engine">
+  <h2><span>1</span>引擎和电机</h2>
+  <p>大约从 1900 年起，美国工厂开始把蒸汽机换成电动机。可许多厂还留着旧布局：贯穿整栋楼、跨好几层的传动轴和皮带，好让每台机器靠近一根轴。生产率几乎没变。</p>
+  <p>直到 1920 年代，工厂才普遍按电机来建：一台机器一台电机、单层、按流程排布局。经济史学家 Paul David 在 1990 年的论文《The Dynamo and the Computer》里用这个例子解释，为什么计算机也迟迟没出现在生产率统计里。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgcqgoaQAA0CLq.jpg" alt="蒸汽机厂房和电动机厂房">
+  </figure>
+  <p>新电机装进旧厂房，你拿到的还是旧结果。</p>
+  <p>常见读法是在讲流程。David 的解释有一部分是经济：还能用的厂，拆掉往往不划算。厂主不蠢。可我觉得这里有一条关于胆量的课，因为现在试一种新设计，成本远低于重建一座工厂。换引擎看起来仍是显然选项，全新设计看起来仍不合理。每周我都看见团队对 agent 做同一件事：「我们会快 3 倍，90 天变成 30 天。」计划不变，三个功能不变，只是更快。他们给 agent 的，是以前会给实习生的那份小活，再用那份小活上的表现来评判它。</p>
+  <p>管 Alphabet 登月工厂 X 的 Astro Teller 说了好几年：10 倍改进常常比 10% 改进更容易。10% 还在同一套框架里，10 倍是另一套。有段时间这是给少数登月团队的建议。现在对任何在做产品的团队都普通。所以这篇写得很直白：对 agent，要比感觉合理的更有野心。常常，用今天的模型就能拿到目标的 10 倍或 100 倍版本，可你和模型都觉得不行。我们会看为什么，以及你得建什么，才不会变成放大版的糊。</p>
+  <p>10 倍产量现在很容易。我会说目标是 10 倍<strong>核过的</strong>产量。核过，我指三件事做好：确认活是对的，决定值不值得发出去，不值得就杀掉。这靠近同事 Felix Rieseberg 的文章，<a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">How to be more ambitious: A tutorial for humans with models</a>（<a href="/frontier/2026-10-17-how-to-be-more-ambitious.html">中译</a>）。</p>
+</section>
+
+<section id="limit">
+  <h2><span>2</span>通常是你在限速</h2>
+  <p>有一种模式我见过几十次。有人让 agent 做一件小、无害、有边界的事。agent 做得好，于是他们高兴，再让它做另一件小而无害的事。六个月后，他们把 agent 说成「适合小活」。你的 agent 只「适合小活」，是因为你只让它做过小活。</p>
+  <p>我们倾向用不够野心的任务把 agent 绑住。你交给它的活，就是你能发现它能力的天花板。永远只要小的，你就不会发现它能建更有野心的功能或产品。不去发现那份能力，看起来就像它不存在。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgdotjaQAEechp.png" alt="小任务把能力天花板钉死">
+  </figure>
+  <p>假装你的 agent 是超级智能。信不信无所谓，把那份超级智能版本的任务跑一遍。假定它们有超级智能（无论你信不信），它们完成的东西，多半会让你意外。</p>
+  <p>模型自己的估计也得盯。模型从人那里学「活是什么样」，所以有时它们只是在背我们记得的「这事要多久」。同一份遗产也让模型对范围谦虚。有时这是聪明做法，可常常只是写那些文本的谨慎人类留下的反射。你该把模型往前推，推过它们自己说能去的地方。所以有两份估计要越过：你的，和模型的。给 agent 更大的目标、护栏、以及做完的清楚定义。别把步骤写死。让一次真想过的核来帮你决定。</p>
+</section>
+
+<section id="slop">
+  <h2><span>3</span>糊也跟着放大</h2>
+  <p>这件事尴尬地对称：任何降低「做对」成本的因素，也降低「做错」的成本——而且不止降低，因为没人在核任何东西。有不少证据表明，糊现在比两年前便宜 1000 倍。</p>
+  <p>野心定你要追的靶。核验帮 agent 知道自己打中了多少。</p>
+  <p>这事我们见过。印刷术发明几十年后，书变便宜了，同样长的时间里，口气很硬的胡话也变便宜了。然后再花了几百年，才建起核好书的基础设施（编辑、可信任的出版社，最后是同行评议的科学出版物）——瓶颈从生产挪到核验。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgdzgya8AAhK0Q.jpg" alt="印刷术之后瓶颈挪到核验">
+  </figure>
+  <p>对产品团队，核验不止测试过：</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgUsgEaQAAgtL7.png" alt="核验不只是测试变绿">
+  </figure>
+  <p>我听到许多「AI 只会出糊」的抱怨，来自没有「好」的规格的组织。结果没有可对照的东西，模型就猜。</p>
+  <p>如果 agent 给你写了五十个看起来合理的功能，其中多少个你能这个周五发到生产，并说「这是我的产品，我站在它后面」？不是五十。那才是你的真速度。</p>
+</section>
+
+<section id="ladder">
+  <h2><span>4</span>梯子：2x、5x、10x、100x</h2>
+  <p>有人问我怎样更有野心，我会让对方选一个倍数。不是当生产率宣言，是当一个问题：如果这件事做起来便宜 2 倍、5 倍、10 倍或 100 倍，我会做什么？倍数有用，是因为它们在不同点上会断。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgd-VRaEAAQml3.jpg" alt="倍数在不同点上断开">
+  </figure>
+  <p>你没法靠把 2x 做法加倍，走到 5x。你得改一样东西。改的那一样，就是瓶颈实际在哪的信号。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgU7EvaIAAYfgh.png" alt="2x 5x 10x 100x 梯子表">
+  </figure>
+  <p>瓶颈那一列，差不多是软件接下来几年的图。有两行对得上 Felix 的框架：2x（同一件事更快）是他的 Speed，100x（问不同的问题）靠近他的 Range。</p>
+  <p>每一个零都是下一个要去找的瓶颈。野心是找瓶颈的习惯。</p>
+  <p>上表几点带走：</p>
+  <ul>
+    <li>我聊过的多数人停在 2x，却以为自己在 10x。我不是在批评。2x 是真的，也要紧，人人从那里开始。可一个团队停在 2x 却以为在 10x，就永远不会去建 10x 需要的核验，然后得出结论：AI 只会出糊。</li>
+    <li>从你能核的最难版本开始。你可以跳级，跳不了核。一支团队直接跳到二十个实验、却没有协调办法，会被协调问题吃掉。一支团队试 10x、却没有自动核验，会被评审问题吃掉。</li>
+    <li>最上两行是产品世界。2x 和 5x 只是一双更快的手。到 10x，计划会变。到 100x，公司会变。那是产品问题，不是工程问题。</li>
+  </ul>
+</section>
+
+<section id="tomorrow">
+  <h2><span>5</span>为什么不是明天</h2>
+  <p>人谈有野心的事，通常会翻译成一个「体面」的折扣。「有 AI，我们可以 30 天做完，不用 90 天。」人人点头。听着有野心，可通常只是在人类打字那套上快 3 倍，没人问为什么不能三天做完。</p>
+  <p>估计是对过去的回忆。你听过的所有「这事要多久」，都是一串故事，基于以前同样的事花了几个 sprint，而那些 sprint 基于人打字要多久。可如果实现成本下降，你的估计不会自动更新；它们只会被打个折。</p>
+  <p>这是一个能用在任何单条估计上的练习。把估计除以 30：三个月变成三天，三周变成明天。别承诺这条估计，问自己「要做到那个日期，得具备什么？」把答案写下来，你会看见它们落进三类：</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgVFTkbcAAIiaT.png" alt="除以 30 之后的三类障碍">
+  </figure>
+  <p>举一个很无聊的例子：给企业客户加上 SSO。项目按一个季度排。除以 30 之后很清楚，开发那一块不是约束——agent 一天就能跟测试 IdP 做出能跑的集成。真约束是安全评审，以及跟企业客户 IT 管理员的协调。这些你今天就能开始。被当成约束的，是两轮设计文档流程，那是为你没法先做原型的功能设计的。缺的核验，是对着真实 IdP 沙箱的自动测试。也许要两周而不是三天，但绝不是一个季度，现在你知道为什么了。</p>
+  <p>帝国大厦大约用了十三个月建成。钢框架一周能上去好几层。那不是超人工程；是整个项目按速度设计。材料按需要的时刻送到现场。构件预切好，为快速装配设计。活协调到工人不等彼此。速度是计划的属性，不是人的属性。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgeGXTbwAAgG4O.png" alt="帝国大厦按速度设计">
+  </figure>
+  <p>几点保留。第一，别把它看成承诺；这是一次实验。把「明天」版本在雷达下面试。最差也会让你看见那三周的活在哪。这比多数估计能指望的要好。第二，记住速度快是因为它意味着什么。如果你能一天发出去而不是一个月，你会有一个月的真用户，而不是一个月的空想。</p>
+  <p>速度不是目的。它让你更早拿到证据，好更早决定留什么、杀什么。</p>
+</section>
+
+<section id="backlog">
+  <h2><span>6</span>产品野心 1：清掉已经答应的积压</h2>
+  <p>所有产品团队都有积压。积压是一份排过优先级、写过规格、估过、答应过的清单。你的积压是一份你已经决定值得做、然后没做的东西。那是产能问题，而产能已经变了。</p>
+  <p>别再问「接下来哪三件能做？」有野心的问题是「怎样在一个月内把积压前五十项发出去？」真去想，你会看见很多挡在下个月前五十前面的东西。五十次代码评审。含糊规格（「改进 onboarding」）。打架的需求。消化不了五十处改动的客户。这些里没有一项是「写代码」。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgeNnnaoAAOJR4.png" alt="积压前面挡着的不是写代码">
+  </figure>
+  <p>试着按优先级排积压，也按风险和核验排。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgVLenaUAATz-A.png" alt="按风险和核验排积压">
+  </figure>
+  <p>积压里那么多在左上角。团队常常好几年不动它，因为小到不好意思拿到 sprint 规划上。许多公司用一年一次的「fixit week」补。可有了 agent 和好的核验，你可以把它做成每晚的习惯。目的不是为了发 50 件而发 50 件。是让好的核验扛住那 45 件例行的，好把判断力留给需要它的 5 件。</p>
+</section>
+
+<section id="exp">
+  <h2><span>7</span>产品野心 2：试 20 次，别吵一次</h2>
+  <p>我们都来过：开会决定新的 onboarding UX，桌上三个想法。设计师做了两份线框，一位高层死认第三个。三周四个会，最后决定发出三个里的一个。下一个 sprint 用来建那一个，另外两个会不会更好，我们永远不知道。</p>
+  <p>做一个变体要一个 sprint 时，这套说得通。一个下午就能做完时，就不那么说得通。构建时间小于开会时间，就别开会。</p>
+  <p>学起来难堪，可 Ronny Kohavi——他在 Amazon 和 Microsoft 做过个性化——说 Amazon 测过的改动里，一半以上没推动它们想推的指标。而这些改动已经过了优先级筛选。<a href="https://booking.com/">Booking.com</a> 把这种谦虚嵌进了产品文化。按他们工程师的说法，任何时刻他们都在跑一千多个测试。</p>
+  <p>可我们不都是 Booking.com。过去，这是够用的回答。现在构建不再是约束，唯一站得住的反对是「你大概没有够的流量去跑二十个不同的 A/B」。这是真的。那就别跑。可按漏斗测。每一级用更便宜的测试：</p>
+  <ul>
+    <li>建十个真原型，不是线框。该是真代码，带能用的 UI、真后端交互，跑在沙箱里。</li>
+    <li>十个都自己用一天。你大概会杀掉五个，而且多半是线框里想不到的理由。</li>
+    <li>剩下的每个做五次真用户测试。Jakob Nielsen 那条老智慧仍然成立：测五个用户就能找到大多数可用性问题，尽管他一直更盯便宜的迭代，而不是数字五本身。</li>
+    <li>最后两三个用假门或小队列测，盯早期指标。</li>
+    <li>最后那一个跟现行版本做 A/B，用你现有的流量。</li>
+  </ul>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgeaPLbMAATQGc.png" alt="测试漏斗">
+  </figure>
+  <p>多数想法在顶上就被切掉，在自己用和五用户测试那一级。你不再是写规格的人。你在设计测试漏斗，设阈值和成功标准。原型就是你的规格。学习日志变成你的 PRD。</p>
+</section>
+
+<section id="unknown">
+  <h2><span>8</span>产品野心 3：建你还不知道的</h2>
+  <p>产品组织常常有一份「将来也许会做」的功能清单。该不该有公开 API？该不该做移动应用？三个对手做了 Slack 集成，我们要不要？</p>
+  <p>它在规划文档里躺几个月或几年。过去，发现的成本和承诺的成本几乎相等。于是我们靠吵、靠类比来决定。「对手 X 有这个，所以我们也该做。」类比，不是数据。他们在为自己的用户全力投入。可现在，发现的成本几乎是零。做一个还行的猜测，标出来，拿给问过的用户看，一周后你就知道了。</p>
+  <p>便宜到能建，意思是便宜到能知道。现在说反方，以及反方的反方：便宜到能建，不等于便宜到能养。你建的每个功能，也在加支持工单、文档、边沿、安全暴露，以及用户会再忽略的一件东西。产品很少是贵在建，常常是贵在养。意思是：把所有便宜能建的都建出来的组织，很快会剩下一堆功能、一堆混乱、一堆看不懂的产品。</p>
+  <p class="line">代码便宜。承诺不便宜。</p>
+  <p>下面这条路，明确区分「为学习而建」和「为养而建」：</p>
+  <ul>
+    <li>指标先写出来：「如果 30 天后 15% 的请求者每周都在用，我们就留。」把指标记下来。写上日期。在发出去之前。</li>
+    <li>给它一个杀掉的日期：「如果我们到 [日期] 还不留，就杀掉。」默认是杀掉。如果你计划过，杀掉也便宜。</li>
+    <li>把爆炸半径收小：标出来，放进一个队列，贴上「实验」，说清楚。</li>
+    <li>庆祝杀掉：Teller 在 X 的实验室出名，是因为激励人尽早杀掉自己的想法，而不是多数公司那种悄悄皱眉。如果杀掉会影响职业，就没人真去跑实验。</li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2><span>9</span>产品野心 4：下一个产品，下一门生意</h2>
+  <p>1985 年，Intel 陷得很深。他们起家的核心生意——存储芯片市场——正在变成大宗商品，一场不赚钱的死亡螺旋。于是 Andy Grove 问 Gordon Moore 那个现在成了管理传说的问题：如果我们被炒了，董事会请来一位新 CEO，他会做什么？Moore 立刻答：他们会退出存储生意。Grove 差不多说：「那我们为什么不从桌子上站起来，走出房间，再走进来，然后就这么做？」</p>
+  <p>Intel 就这样变成微处理器生意。那就是 100x 问题：一个新团队在你的市场会建什么？不是又一个功能——如果你今天从头开始，会是什么新产品？</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgekgkbEAASg2b.png" alt="100x：从头会建什么">
+  </figure>
+  <p>看看那些偷偷是产品的内部工具（Slack 起步是失败游戏工作室的聊天工具，Basecamp 起步是网页设计公司的项目工具），以及客户绕着你跑的权宜之计：周一导出的 CSV、Zapier 自动化、实习生在你的产品和另一个产品之间手搬数据。每个权宜之计都是有人很需要的半成品。</p>
+  <p>再看看会把你赶出城的那家创业公司。想象你今天是一家创业公司。你会怎样推销那家会把你挤出局的公司？想象那家创业公司团队很小，AI agent 嵌在核心。再想象它早期原型长什么样。不是战略幻灯片，是你用一两名工程师、几周做出来的一段代码。拿它去撞你的产品，看你学到什么。如果你学到有人能做出更好的产品，那是你今年学到的最要紧的一件事。这比看着别人发布要好得多。在别人之前，把会取代你的那家公司建出来。</p>
+  <p>当然你也能在这里骗自己。贵的那些部分仍然难：分发、信任、销售、支持，以及一千个关于「不建什么」的判断。建从来不是唯一难的部分。现在它小了很多。现在，你不必先融一笔钱或拉起一个事业部，才能探一个新想法值不值得去做那些贵的部分。</p>
+</section>
+
+<section id="walls">
+  <h2><span>10</span>10x 和 100x 上拦住你的</h2>
+  <p>建变便宜，约束就挪到核活、决定什么值得发出去、以及杀掉不值得的。agent 能帮这三件，可判断仍归人。这就是开场那座工厂的地面。电机转起来，地面不动，你就会撞上这些墙。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgVTVxa8AAW9nq.png" alt="核、拍板、杀掉三堵墙">
+  </figure>
+  <p>精益制造给第二行有个好词：「库存」。做完了、还没发出去的东西。放在那里不去任何地方，直到过期，不是好事。许多走这条路的团队，马上会发现自己在经营一座仓库。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgez_Vb0AA1EQu.png" alt="做完未发出去的库存">
+  </figure>
+  <p>我想得最多的是最后一行。建还贵的时候，稀缺替我们做了很多决定。我们没把一切都建出来，说得通。现在我们不必再靠稀缺。我们需要新的办法逼出纪律，而这些办法都扎根于有判断力的人，以及敢用判断力的胆量。</p>
+  <p class="line">你选择不建的那些，才是产品。</p>
+</section>
+
+<section id="zero">
+  <h2><span>11</span>每个零都要挣</h2>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgVZINagAAUlFb.png" alt="每个零对应一种约束">
+  </figure>
+  <p>每种约束盯一个信号：核验看回滚率，拍板看从证据到决定的时间，杀掉看未达阈值的实验里有多少真按时杀掉。</p>
+  <p>回滚率是你的糊表，所以先盯它。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgfJm-awAAWY1W.jpg" alt="回滚率是糊表">
+  </figure>
+  <p>你在加一个零、回滚率却在爬，就退一级，把跳过的核补上。加零的速度，只能跟核跟上的速度一样快。</p>
+</section>
+
+<section id="impossible">
+  <h2><span>12</span>留一份不可能清单</h2>
+  <p>在仓库里留一份 <code>IMPOSSIBLE.md</code>：你的 agent 试过、失败了的事，带上任务、提示、上下文、以及失败的那次核。有人问你「AI 真能跨那一步吗？」你能给出的最好回答，是你的不可能清单，以及这份清单怎么变过。模型每隔几个月就在变。有人很有把握地说「这个 agent 做不了 X」，三个月后他们多半会错。下次重跑不可能清单时，试更好的输入和更好的核，因为许多「不可能」只是规格不够。</p>
+  <p>不可能清单把两份估计——你的和模型的——对照到实际发生的事上。模型和你的核变好时，重跑它，让野心跟着结果往上走。</p>
+  <p>我会用来把计划往前推的一些提示：</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYgbRZJbcAA0XrI.png" alt="把计划往前推的提示">
+  </figure>
+</section>
+
+<section id="move">
+  <h2><span>13</span>把机器挪开</h2>
+  <p>尽快挑一个项目，最好是你一直拖着、觉得太大的那个。把估计除以一个像 30 的数。然后问，要做到那个日期，什么必须为真。把挡路的都写下来。</p>
+  <p>那些今天就开始。有些会在那儿，是因为建曾经慢。试着拿掉那些步骤再跑这个项目。剩下的会是你还没有的核。先建那些。然后给 agent 目标，外加护栏、做完的清楚定义、以及核它活的办法。看它能走多远。</p>
+  <p>成了，就试更大的。不成，找出为什么。</p>
+  <p>也许目标含糊，也许核缺了，也许模型现在还做不到。能修的修，其余写进 <code>IMPOSSIBLE.md</code>，下一版模型出来再试。盯着回滚率、决定要多久、以及你是否按时杀掉。回滚开始爬，先修核，再加下一个零。</p>
+  <p>电动机帮了工厂，可许多厂的布局仍围着旧轴。要把电机用得更好，他们得把机器挪开。</p>
+  <p>你的计划大概是在建还贵的时候定的。让 agent 把它做得更快之前，先问：如果是今天，你还会定同一份计划吗？如果不会，从那里开始。</p>
+  <p>我知道我是从 AI 实验室里的人这个位置写的，多数人得想 token 预算。我不是让你把额度烧光。从现有计划里挑一件最能教你「agent 能做什么」的有野心的活，从那里开始。</p>
+  <figure>
+    <img src="ambition-agent-bottleneck/HYg8-c4bcAAYTQJ.png" alt="从一件有野心的活开始">
+  </figure>
+</section>
+
+<section id="src">
+  <h2><span>14</span>出处</h2>
+  <p>这篇是译文。原文 Addy Osmani，<a href="https://x.com/addyosmani/status/2128026328871952420">Your Ambition is your Agent's Bottleneck</a>，X 长文，2026-12-02。封面和文内图来自原文。</p>
+  <p>蒸汽机换电机来自 Paul David 1990 年论文。10x 比 10% 更容易来自 Astro Teller。帝国大厦十三个月、Amazon 一半以上改动没推动指标、Booking.com 同时跑一千多个测试，都是原文里的引用。Felix Rieseberg 那篇 Ambition 教程，站点上已有<a href="/frontier/2026-10-17-how-to-be-more-ambitious.html">中译</a>。我没有核过那些历史数字的原始出处。</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "野心才是 agent 的瓶颈"
+  date: "2026-12-09"
+  url: /frontier/2026-12-09-ambition-agent-bottleneck.html
+  summary: "译文。原文 Addy Osmani，2026-12-02。目标放大 10 到 100 倍，用今天的模型可能比你想的更容易做到。挡住你的常常不是它会不会干，是核、拍板、以及该杀的时候杀。"
 - title: "没触发也记成跟，14 条强制规则仍 38.4–52.5%"
   date: "2026-12-09"
   url: /frontier/2026-12-09-untriggered-counts-follow.html
