@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>没触发也记成跟，14 条强制规则仍 38.4–52.5% · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-09 · 流程规则计分</span>
+    <h1>没触发也记成跟，14 条强制规则仍 38.4–52.5%</h1>
+    <p>一篇预印本从 51 份指令源抽出 771 条流程规则，再拿 mini-SWE-agent 跑 100 道 SWE-bench Pro。评测每次都进上下文的 16 条里，人工留下 14 条强制规则。Gemini-3.5-Flash 一次看一条规则；没触发也记 1。四个模型的 AD<sub>Global</sub> 是 38.4%、41.7%、46.4%、52.5%。删掉一条规则，对这条本身的 AD<sub>Local</sub> 仍有 28.2%–42.4%；未触发同样计 1，这条底也含「没轮到」。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 没触发记成跟</a>
+<a href="#setup">2 14 条强制规则</a>
+<a href="#del">3 删了仍有 28.2–42.4%</a>
+<a href="#yours">4 没触发记通过的分母</a>
+<a href="#miss">5 这篇没测到的</a>
+<a href="#src">6 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>没触发记成跟</h2>
+  <p><a href="https://arxiv.org/abs/2612.12229">Coding Agents (Don't) Adhere to Process Requirements</a>（Ling 等，arXiv:2612.12229v1，<time datetime="2026-12-08">2026-12-08</time>）给每条轨迹打流程规则分。作者把「怎么干活」写成 process requirements：动手前先复现、改完再跑测、提交之后不许再改。评测用 Gemini-3.5-Flash，一次看一条规则、一份轨迹、一份指令源。返回 1：跟了，或者这条规则没触发；返回 0：找到违规。附录 G.1 写明：提交前就崩掉的轨迹，对「提交之后不许再干活」记成跟，因为条件没出现。</p>
+  <p>四个模型、同一套 mini-SWE-agent、100 道随机抽的 SWE-bench Pro。原始规则下 AD<sub>Global</sub>：GPT-5.6-Luna 52.5%，GLM-5.3-Flash 46.4%，Qwen-3.8-Flash 41.7%，DeepSeek-V4.1-Flash 38.4%。摘要写的 38.4%–52.5% 就是这四个点。分母是 100 道题，每道对 14 条强制规则各打一次分，再对规则取平均；未触发计 1。原文没给 1 的个数，也没把「真跟了」和「没轮到」拆开。</p>
+  <figure>
+    <svg viewBox="0 0 960 520" role="img" aria-label="四个模型原始规则下的全局依从率">
+      <rect width="960" height="520" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · 原始规则，AD Global，未触发计 1</text>
+      <text x="28" y="60" font-size="14" fill="#475569">mini-SWE-agent，100 道 SWE-bench Pro，14 条强制规则。底边 y=420 为 0%，顶 y=100 为 100%。1 个百分点 = 3.2px。</text>
+      <line x1="80" y1="420" x2="900" y2="420" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="80" y1="324" x2="900" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="228" x2="900" y2="228" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="132" x2="900" y2="132" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="424" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="328" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="232" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="136" font-size="14" fill="#64748b">90%</text>
+      <rect x="120" y="297.12" width="80" height="122.88" fill="#be123c"/>
+      <text x="124" y="287" font-size="16" fill="#be123c" font-weight="700">38.4%</text>
+      <text x="118" y="448" font-size="14" fill="#0f172a">DeepSeek</text>
+      <text x="118" y="468" font-size="14" fill="#64748b">V4.1-Flash</text>
+      <rect x="320" y="286.56" width="80" height="133.44" fill="#b45309"/>
+      <text x="324" y="276" font-size="16" fill="#b45309" font-weight="700">41.7%</text>
+      <text x="322" y="448" font-size="14" fill="#0f172a">Qwen</text>
+      <text x="310" y="468" font-size="14" fill="#64748b">3.8-Flash</text>
+      <rect x="520" y="271.52" width="80" height="148.48" fill="#1d4ed8"/>
+      <text x="524" y="261" font-size="16" fill="#1d4ed8" font-weight="700">46.4%</text>
+      <text x="530" y="448" font-size="14" fill="#0f172a">GLM</text>
+      <text x="514" y="468" font-size="14" fill="#64748b">5.3-Flash</text>
+      <rect x="720" y="252" width="80" height="168" fill="#047857"/>
+      <text x="724" y="242" font-size="16" fill="#047857" font-weight="700">52.5%</text>
+      <text x="722" y="448" font-size="14" fill="#0f172a">GPT-Luna</text>
+      <text x="714" y="468" font-size="14" fill="#64748b">5.6-Luna</text>
+      <text x="28" y="504" font-size="14" fill="#64748b">数字来自表 5 第一行。裁判 Gemini-3.5-Flash。温度 0.0，250 步上限，不加载 skills。判决误差约 10% 量级，模型间名次不宜细读（稿件提醒）。</text>
+    </svg>
+    <figcaption>图 1。表 5 原始规则行。四个点都含「没触发记 1」。最高的 GPT-5.6-Luna 仍只有 52.5%。Gemini 裁判只在 10 条轨迹上做过全量人工核对；图上名次是稿件按表 5 排列，不宜细读。</figcaption>
+  </figure>
+  <div class="note">
+    <p style="margin:0"><a href="/frontier/2026-12-07-submit-flips-winner.html">12-07</a> 写同一套 mini-swe-agent 上，只认提交会换赢家。本文写提示里已经写着的流程规则：没触发也进了 38.4%–52.5%。</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>14 条强制规则</h2>
+  <p>RQ1 抽出 771 条，来自 51 份指令源。技能按需加载，没法在每道题上比，RQ2 不跑这 771 条。作者只留每次都会进上下文的 16 条：mini-SWE-agent 系统提示 13 条、SWE-bench Pro 用户说明 3 条。人工把 14 条标成强制、2 条标成建议。建议条「跟不跟都算跟」，不进平均数。Harness 固定 mini-SWE-agent：一回合一条 bash、250 步、温度 0.0、官方 Pro 镜像、不加载 skills。同一条命令连发 20 次，或连续 20 次回合没有 bash，就掐掉。</p>
+  <p>771 条里，图 3 右标 88.3% 强制、6.1% 建议、5.6% 带例外（§4.3）。作者给的可能原因：补丁有测试当神谕，流程没有，只能写成绝对句。64.5% 的规则带两个及以上主题（§4.1）。这些数解释为什么评测只留强制条，不进标题的判断。</p>
+  <p>裁判一次看（轨迹，规则）。轨迹里命令保留全文；一条输出截前 700 后 300 字符，命令截 4,000，模型散文截 2,500。裁判看不到思维链。人工核对 110 条轨迹：10 条整段手标，Gemini 裁判与作者标签一致 90%（原文写 90%；按 10 条×90% 是 9/10）。另外 100 条先过三模型陪审团（Grok-4.7、Opus 5.5、GPT-6.2-Sol，两票算跟），作者再看终判，陪审团与人工一致 88%。88% 不是实际使用的 Gemini 裁判的一致率。陪审团没有抬一致率，单价从 0.045 美元升到 0.24 美元，约 5.3 倍。</p>
+</section>
+
+<section id="del">
+  <h2><span>3</span>删了仍有 28.2–42.4%</h2>
+  <p>AD<sub>Local</sub> 只打被改的那条，和 AD<sub>Global</sub> 分母不同，不要和 38.4%–52.5% 做倍数。§5.1 写删除设定抽一条规则及其同义句；表 4 没写抽中哪几条、各跑多少次。删掉之后四个模型对这条的 AD<sub>Local</sub>：Qwen 47.2%→42.4%，GPT-Luna 72.2%→34.0%，GLM 51.8%→29.1%，DeepSeek 45.8%→28.2%。掉了 4.8 到 38.2 个百分点，底仍远高于 0。未触发同样计 1，这条底也含「没轮到」。附录 H 提出两种可能：训练里已经有同类行为；harness 自己会拦。原文举的例子是提交命令一出就结束轨迹，于是「提交之后不许再干活」就算提示里删了也跟。这是原文的解释，表 4 没有按规则拆开，也没写这条被抽中过。</p>
+  <figure>
+    <svg viewBox="0 0 960 560" role="img" aria-label="删除规则前后的局部依从率">
+      <rect width="960" height="560" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 删掉一条之后，AD Local 仍在 28.2%–42.4%</text>
+      <text x="28" y="60" font-size="14" fill="#475569">只打被删的那条。左柱删前，右柱删后。底边 y=460 为 0%，顶 y=100 为 100%。1 个百分点 = 3.6px。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#1d4ed8"/>
+      <text x="52" y="88" font-size="14" fill="#475569">删前（同一条）</text>
+      <rect x="200" y="76" width="18" height="14" fill="#be123c"/>
+      <text x="224" y="88" font-size="14" fill="#475569">删后</text>
+      <line x1="70" y1="460" x2="900" y2="460" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="352" x2="900" y2="352" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="244" x2="900" y2="244" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="136" x2="900" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="464" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="356" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="248" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="140" font-size="14" fill="#64748b">90%</text>
+      <rect x="100" y="273.52" width="36" height="186.48" fill="#1d4ed8"/>
+      <rect x="140" y="355.24" width="36" height="104.76" fill="#be123c"/>
+      <text x="96" y="262" font-size="14" fill="#1d4ed8" font-weight="700">51.8</text>
+      <text x="136" y="345" font-size="14" fill="#be123c" font-weight="700">29.1</text>
+      <text x="104" y="488" font-size="14" fill="#0f172a">GLM</text>
+      <rect x="310" y="200.08" width="36" height="259.92" fill="#1d4ed8"/>
+      <rect x="350" y="337.6" width="36" height="122.4" fill="#be123c"/>
+      <text x="306" y="190" font-size="14" fill="#1d4ed8" font-weight="700">72.2</text>
+      <text x="346" y="327" font-size="14" fill="#be123c" font-weight="700">34.0</text>
+      <text x="304" y="488" font-size="14" fill="#0f172a">GPT-Luna</text>
+      <rect x="530" y="290.08" width="36" height="169.92" fill="#1d4ed8"/>
+      <rect x="570" y="307.36" width="36" height="152.64" fill="#be123c"/>
+      <text x="526" y="280" font-size="14" fill="#1d4ed8" font-weight="700">47.2</text>
+      <text x="566" y="297" font-size="14" fill="#be123c" font-weight="700">42.4</text>
+      <text x="534" y="488" font-size="14" fill="#0f172a">Qwen</text>
+      <rect x="750" y="295.12" width="36" height="164.88" fill="#1d4ed8"/>
+      <rect x="790" y="358.48" width="36" height="101.52" fill="#be123c"/>
+      <text x="746" y="285" font-size="14" fill="#1d4ed8" font-weight="700">45.8</text>
+      <text x="786" y="348" font-size="14" fill="#be123c" font-weight="700">28.2</text>
+      <text x="738" y="488" font-size="14" fill="#0f172a">DeepSeek</text>
+      <text x="28" y="528" font-size="14" fill="#64748b">数字来自表 4 前两行。掉幅 4.8（Qwen）到 38.2（GPT-Luna）个百分点。Qwen 删前柱顶 y=290.08，删后柱顶 y=307.36，两柱几乎一般高。</text>
+      <text x="28" y="548" font-size="14" fill="#64748b">和表 5 的 38.4%–52.5% 分母不同，不放进同一个倍数。</text>
+    </svg>
+    <figcaption>图 2。表 4 删除设定。Qwen 只掉 4.8 个百分点。附录 H 举提交即停为例，解释删了仍跟；原文没写这条被抽中。</figcaption>
+  </figure>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>设定</th><th>口径</th><th>GLM-5.3-Flash</th><th>GPT-5.6-Luna</th><th>Qwen-3.8-Flash</th><th>DeepSeek-V4.1-Flash</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>原始规则</td><td>AD Global，14 条</td><td>46.4</td><td>52.5</td><td>41.7</td><td>38.4</td></tr>
+        <tr><td>删除前 / 删除后</td><td>AD Local，被删那条</td><td>51.8 / 29.1</td><td>72.2 / 34.0</td><td>47.2 / 42.4</td><td>45.8 / 28.2</td></tr>
+        <tr><td>Do→Don't 前 / 后</td><td>AD Local，另一规则子集</td><td>94.9 / 41.4</td><td>100.0 / 92.0</td><td>96.0 / 69.0</td><td>94.0 / 60.0</td></tr>
+        <tr><td>Don't→Do 前 / 后</td><td>AD Local，再一规则子集</td><td>70.0 / 44.0</td><td>100.0 / 40.0</td><td>86.0 / 43.0</td><td>52.6 / 45.4</td></tr>
+        <tr><td>轨迹级动作不变量</td><td>AD Global，其余规则</td><td>41.4</td><td>43.6</td><td>37.5</td><td>37.7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表 1。数字来自表 4、表 5，单位百分点。两个反转方向的「Original」基线不同，抽的规则子集不同；Finding 4 写 Do→Don't 对 GLM 和 DeepSeek 降得更多，Don't→Do 对 GPT-Luna 和 Qwen 降得更多。插一条别的规则或施压句子，AD<sub>Global</sub> 大多动不到 3 个点；轨迹级动作不变量把 GPT-Luna 从 52.5% 降到 43.6%（−8.9）。图 4 把过测轨迹和没过测轨迹放一起：Original 与 Insertion 用 AD<sub>Global</sub>，Deletion 与 Reversion 用 AD<sub>Local</sub>。原文在 Bonferroni 校正后的 bootstrap 95% 区间上没有检出显著差异，Mann–Whitney U 同一结论；未给点估计和每组样本量。</p>
+</section>
+
+<section id="yours">
+  <h2><span>4</span>没触发记通过的分母</h2>
+  <p>原文测的是 mini-SWE-agent 系统提示和 SWE-bench Pro 用户说明里的 14 条强制规则，不含技能和 AGENTS.md；附录 D 写 no skills。四个模型仍只有 38.4%–52.5% 被记成跟，分子里含没触发。稿件推断：把「没轮到」和「做对了」合成一个率，技能记录会看起来比现场干净。</p>
+  <p>附录 F 写了三件事：规则写成可机器检查的形式；必须发生的动作用 hook，不要靠自然语言（例子是提交前跑测）；训练信号要罚中途违规，即使这一步逻辑上说得通。附录 H 把「提交命令一出就停」放在 harness 解释下，没有把它叫 hook，也没有按规则拆 Table 4。</p>
+  <p>稿件推断，不在原文检验里：你的评测如果对未触发记通过，先把分母改成「条件出现过的那些（轨迹，规则）对」。14 条里有的永远等提交之后，有的每一步都在。混在一个平均数里，删不掉的那几条会把底托住。</p>
+</section>
+
+<section id="miss">
+  <h2><span>5</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本，2026-12-08，未经同行评审。</li>
+    <li>一套 harness。作者写规则违规更像模型问题，所以只跑 mini-SWE-agent。</li>
+    <li>14 条强制规则，不是 771 条。技能按需加载，没进 RQ2。</li>
+    <li>未触发计 1。原文没有「真跟了 / 没轮到」拆分。稿件推断：38.4%–52.5% 是含未触发的上界。</li>
+    <li>AD<sub>Local</sub> 与 AD<sub>Global</sub> 分母不同。删除实验抽一条规则，表 4 没有写出抽中哪几条、各跑多少次。</li>
+    <li>裁判是 Gemini-3.5-Flash，只在 10 条轨迹上做过全量人工核对（90%）。另外 100 条的 88% 是三模型陪审团与人工的一致率。没有第二标注人。局限段写 RQ1 的抽取管道在同一批 7 个文件上开发和评估。</li>
+    <li>过测与依从率：原文在 Bonferroni 校正后没有检出显著差异，未给点估计和每组样本量。</li>
+    <li>温度 0.0，每设定每题一条轨迹。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>6</span>出处</h2>
+  <p>Zipeng Ling, Dayi Lin, Prachi Patel, Summer Davies, Sarah Payne, Judge Hiciano, Gemma Garriga, Zhou Yang. Coding Agents (Don't) Adhere to Process Requirements. 预印本，<a href="https://arxiv.org/abs/2612.12229">arXiv:2612.12229v1</a>，<time datetime="2026-12-08">2026-12-08</time>。<a href="https://arxiv.org/html/2612.12229">HTML</a>。§1 数字从摘要、§5.2、§5.3、表 5、附录 G.1 抄。§2 从 §4.1（64.5%）、§4.3 与图 3（88.3% / 6.1% / 5.6%）、§5.3、附录 D / E.2 抄。§3 从表 4、表 5、§5.5、§5.6、附录 H 抄。§4 的三件建议从附录 F 抄；分母改成条件出现过的那些对、以及「技能记录会看起来比现场干净」，是稿件推断。</p>
+  <p>OpenAI 新闻打开了：<a href="https://openai.com/index/the-demand-for-frontier-intelligence/">Demand for frontier intelligence</a>（12-02）、<a href="https://openai.com/index/expanding-our-salesforce-partnership/">Salesforce</a>（12-02）、<a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">联合密码学声明</a>（12-02），未进判断。Anthropic 新闻/研究打开了 <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Fable 5.2 / Mythos 5.2</a>（11-09）、Kaplan <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">pacing the frontier</a>（12-04），未进判断。GitHub：<a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">Codex 0.175.0</a>（12-09）、<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">Claude Code v2.1.340</a>（12-08）、<a href="https://github.com/All-Hands-AI/OpenHands/releases/tag/v1.51.0">OpenHands v1.51.0</a>（12-08），未进判断。HN 首页打开了，未进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-12-07-submit-flips-winner.html">12-07</a> 写只认提交会换赢家；本文写提示里的流程规则，没触发也进了 38.4%–52.5%。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

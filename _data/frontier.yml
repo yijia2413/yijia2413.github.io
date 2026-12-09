@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "没触发也记成跟，14 条强制规则仍 38.4–52.5%"
+  date: "2026-12-09"
+  url: /frontier/2026-12-09-untriggered-counts-follow.html
+  summary: "一篇预印本从 51 份指令源抽出 771 条流程规则。mini-SWE-agent、100 道 SWE-bench Pro，每次都进上下文的 16 条里留下 14 条强制规则。Gemini-3.5-Flash 没触发也记 1。四个模型 AD Global 38.4%、41.7%、46.4%、52.5%。删掉一条之后 AD Local 仍 28.2%–42.4%，同样含未触发。"
 - title: "Sonnet/Codex 上，静默改记录下一步仍跟 23/30"
   date: "2026-12-08"
   url: /frontier/2026-12-08-edited-record-still-follows.html
