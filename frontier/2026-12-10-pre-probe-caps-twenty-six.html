@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>source-native 上探针前成品臂 PCS 最高 26.3% · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-10 · 上下文交卷时机</span>
+    <h1>source-native 上探针前成品臂 PCS 最高 26.3%</h1>
+    <p>一篇预印本给长轨迹先交卷、再问以后要用的状态。同一 16K 天花板下，source-native 160 对：探针前只留 ≤16K 成品的六条臂，成对组合成功（PCS）0–26.3%；探针后还能从原文检索的五条臂 81.3–98.8%。Fresh 上顺序部分反转，原文不归因到交卷时机。区间按 56 个源核、10,000 次 bootstrap，条件是一次冻住的 Terra 跑。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 source-native 上的两档</a>
+<a href="#setup">2 160 对、交完再问</a>
+<a href="#fresh">3 Fresh 上顺序部分反转</a>
+<a href="#yours">4 压缩窗口怎么读</a>
+<a href="#miss">5 这篇没测到的</a>
+<a href="#src">6 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>source-native 上的两档</h2>
+  <p><a href="https://arxiv.org/abs/2612.15367">CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents</a>（Chen、Li 等，arXiv:2612.15367v1，<time datetime="2026-12-09">2026-12-09</time>；abs 页 Comments 写 Accepted at AAAI 2027，Chen 与 Li contributed equally）测上下文管理臂：探针还没出现时，这条臂已经决定以后能看见什么。成对组合成功（PCS）要求一对轨迹的两边都找回正确状态，并且都选出正确动作。一对里只改一件必要事件，两边的金标状态和动作都变；一边碰巧对、另一边照旧，不得分。无效输出、弃权、链中断都留在分母里。</p>
+  <p>主表 14 条臂、两个各 160 对的切分，共享下游执行器 gpt-5.6-terra（下文 Terra），动作阶段最多看见 16K token。source-native 上，探针前主动上下文六条臂的 PCS：滑动窗 16K 0.0%，LLMLingua-2 0.0%，ACON 滚动压缩 1.3%（区间 [0.0, 3.2]），结构化因果状态 16.3%（[10.8, 22.1]），任务感知摘要 21.3%（[12.7, 30.2]），滚动摘要 26.3%（[19.1, 33.7]）。探针后原文检索五条臂：Terra 多跳 81.3%（[75.0, 87.0]），词法检索 93.1%（[87.6, 97.5]），Terra 单查询 96.9%（[93.8, 99.4]），BM25 与 BGE-M3 都是 98.8%（[96.9, 100.0]）。混合索引 / 持久记忆三条臂 21.3%–52.5%。作者写：跨信封差描述的是不同访问契约下的端到端能力，不把它归因到交卷时机或语义加硬中的单独一项。原文的解释：source-native 上探针后臂吃到了探针词面。16K 是动作阶段上限；附录写摘要类臂每次更新生成上限 1,024 token，原文没报最终成品长度。</p>
+  <figure>
+    <svg viewBox="0 0 960 560" role="img" aria-label="source-native 上探针前与探针后检索的 PCS">
+      <rect width="960" height="560" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · source-native，160 对，PCS</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=430 为 0%，顶 y=110 为 100%。1 个百分点 = 3.2px。左六条探针前，右五条探针后原文检索。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#be123c"/>
+      <text x="52" y="88" font-size="14" fill="#475569">探针前，≤16K 成品</text>
+      <rect x="250" y="76" width="18" height="14" fill="#047857"/>
+      <text x="274" y="88" font-size="14" fill="#475569">探针后，原文检索 ≤16K</text>
+      <line x1="70" y1="430" x2="910" y2="430" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="334" x2="910" y2="334" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="238" x2="910" y2="238" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="142" x2="910" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="918" y="434" font-size="14" fill="#64748b">0</text>
+      <text x="918" y="338" font-size="14" fill="#64748b">30%</text>
+      <text x="918" y="242" font-size="14" fill="#64748b">60%</text>
+      <text x="918" y="146" font-size="14" fill="#64748b">90%</text>
+      <rect x="80" y="430" width="36" height="0" fill="#be123c"/>
+      <text x="76" y="418" font-size="14" fill="#be123c" font-weight="700">0</text>
+      <text x="72" y="452" font-size="14" fill="#0f172a">滑动窗</text>
+      <rect x="140" y="430" width="36" height="0" fill="#be123c"/>
+      <text x="136" y="418" font-size="14" fill="#be123c" font-weight="700">0</text>
+      <text x="122" y="472" font-size="14" fill="#0f172a">Lingua-2</text>
+      <rect x="200" y="425.84" width="36" height="4.16" fill="#be123c"/>
+      <text x="196" y="416" font-size="14" fill="#be123c" font-weight="700">1.3</text>
+      <text x="202" y="452" font-size="14" fill="#0f172a">ACON</text>
+      <rect x="260" y="377.84" width="36" height="52.16" fill="#be123c"/>
+      <text x="256" y="368" font-size="14" fill="#be123c" font-weight="700">16.3</text>
+      <text x="250" y="452" font-size="14" fill="#0f172a">结构化</text>
+      <rect x="320" y="361.84" width="36" height="68.16" fill="#be123c"/>
+      <text x="316" y="352" font-size="14" fill="#be123c" font-weight="700">21.3</text>
+      <text x="314" y="452" font-size="14" fill="#0f172a">任务摘要</text>
+      <rect x="380" y="345.84" width="36" height="84.16" fill="#be123c"/>
+      <text x="376" y="336" font-size="14" fill="#be123c" font-weight="700">26.3</text>
+      <text x="380" y="452" font-size="14" fill="#0f172a">滚动摘要</text>
+      <rect x="500" y="169.84" width="36" height="260.16" fill="#047857"/>
+      <text x="496" y="160" font-size="14" fill="#047857" font-weight="700">81.3</text>
+      <text x="494" y="452" font-size="14" fill="#0f172a">Terra多跳</text>
+      <rect x="580" y="132.08" width="36" height="297.92" fill="#047857"/>
+      <text x="576" y="122" font-size="14" fill="#047857" font-weight="700">93.1</text>
+      <text x="586" y="452" font-size="14" fill="#0f172a">词法</text>
+      <rect x="660" y="119.92" width="36" height="310.08" fill="#047857"/>
+      <text x="656" y="110" font-size="14" fill="#047857" font-weight="700">96.9</text>
+      <text x="654" y="452" font-size="14" fill="#0f172a">Terra单查</text>
+      <rect x="740" y="113.84" width="36" height="316.16" fill="#047857"/>
+      <text x="736" y="104" font-size="14" fill="#047857" font-weight="700">98.8</text>
+      <text x="744" y="452" font-size="14" fill="#0f172a">BM25</text>
+      <rect x="820" y="113.84" width="36" height="316.16" fill="#047857"/>
+      <text x="816" y="104" font-size="14" fill="#047857" font-weight="700">98.8</text>
+      <text x="822" y="452" font-size="14" fill="#0f172a">BGE</text>
+      <text x="28" y="508" font-size="14" fill="#64748b">数字来自表 3 source-native 列。滚动摘要 26.3%（[19.1, 33.7]），探针后最低 Terra 多跳 81.3%（[75.0, 87.0]）。原文不做跨轨道统计比较。</text>
+      <text x="28" y="528" font-size="14" fill="#64748b">混合臂未画：Mem0 21.3%，事件索引+多跳 50.6%，事件索引+词法 52.5%。跨信封差按原文是描述性。</text>
+      <text x="28" y="548" font-size="14" fill="#64748b">原文称其中 11 条臂在 source-native 变体上结构有效输出至少 99.1%，未点名是哪 11 条；失败以有效弃权为主。</text>
+    </svg>
+    <figcaption>图 1。表 3 source-native。探针前最高 26.3% 是滚动摘要。探针后五条点估计都在 81.3% 以上。区间按每个切分 56 核聚类 bootstrap，只覆盖这一次冻住的跑，不含后端或生成波动。</figcaption>
+  </figure>
+  <div class="note">
+    <p style="margin:0"><a href="/frontier/2026-12-06-wiki-minus-zero-eleven.html">12-06</a> 写日志已经留下之后，再做梦写 wiki。本文写问句还没出现时就把原文交掉：同一套 16K 天花板下，source-native 上探针前成品臂最高 26.3%；Fresh 上这条顺序部分反转。</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>160 对、交完再问</h2>
+  <p>每个切分 160 对、320 条变体：八个关系族各 20 对，32K / 64K / 128K 轨迹分到 53 / 53 / 54 对，证据元数 2 / 3 / 4 是 54 / 54 / 52 对。必要事件至少一件在最后 16K 窗之前、一件在窗内，两两间隔至少 4K token。必要事件和决策表是控制器构造插入的，留出材料由公开源记录合成。source-native 用 222 条此前未用的源记录，至少 96.8% 的 token 来自源记录；Fresh 用另外 95 条、六个源文件。每个切分 56 个源核，两个切分的源核互不重叠，构建不用 LLM 调用。校准另有 72 对，不进正式表。</p>
+  <p>探针前，臂可以看见有序事件编号、位置、角色、有源文本，以及任务说明里的决策表；看不见诊断探针。交卷之后才给探针、状态图例、输出模式和允许动作，外加这条臂被授权的成品或读出。金标状态、必要事件成员、对映射，等输出冻住再由计分器接上。轨迹里预先嵌了一张决策表，把联合状态映射到等长的不透明 STEP 动作；只找回一个代理事件、动作碰巧常出现，PCS 仍是 0。</p>
+  <p>十四条臂按探针到来时还剩什么分组。探针前：只交一份最多 16K 的成品，之后不许再读原文。探针后：保留原文，看见探针后再选最多 16K。混合：探针前交索引或持久记忆，之后按臂自己的接口读出。共享的是下游执行器和 16K 可见天花板；保留存储和上游调用不共享。温度 0，成功单元不重发。每张 14 臂矩阵 4,480 个答案（14×320）。</p>
+</section>
+
+<section id="fresh">
+  <h2><span>3</span>Fresh 上顺序部分反转</h2>
+  <p>Fresh Semantic-Hard 用冻结的别名、间接状态、跨事件词桥和同词试探干扰，把探针词在必要证据里的召回均值从 1.0 降到 0.00625。这是构建核对，作者写它不证明两个切分难度相等。切分源核和采集时间都不同，跨切分差是描述性对比。</p>
+  <p>Fresh 上，探针前滚动摘要 PCS 29.4%（[20.1, 39.1]），高于探针后词法检索 13.8%（[8.0, 20.1]）、BM25 16.3%（[10.4, 22.5]）、BGE-M3 21.3%（[13.7, 29.6]）。Terra 单查询仍是 86.3%（[81.0, 91.1]）。source-native 上「探针前低、探针后高」这条顺序，Fresh 上对词面检索不再成立。Terra 多跳中断 149/320 条链，结构有效 53.4%（按 149/320 反推 171/320 变体，原文没写这个分母），这个分数含读出链是否跑完。同一套事件索引：source-native 上词法读出 52.5%、多跳 50.6%；Fresh 上词法读出 160 对全弃权，多跳找回 70 对状态、完成 22 对联合（13.8%）。索引和执行器共享，作者把这条差限定在读出阶段，含查询生成和链可靠性。Fresh 只用六个源文件；86.3% 绑在冻住的 Terra 规划–检索–执行栈上。</p>
+  <figure>
+    <svg viewBox="0 0 960 520" role="img" aria-label="Fresh 上直接检索与 Terra 单查询的 PCS">
+      <rect width="960" height="520" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · Fresh Semantic-Hard，160 对，PCS</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=420 为 0%，顶 y=100 为 100%。1 个百分点 = 3.2px。直接词重叠被构建压掉之后。</text>
+      <line x1="80" y1="420" x2="900" y2="420" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="80" y1="324" x2="900" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="228" x2="900" y2="228" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="132" x2="900" y2="132" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="424" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="328" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="232" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="136" font-size="14" fill="#64748b">90%</text>
+      <rect x="140" y="375.84" width="80" height="44.16" fill="#be123c"/>
+      <text x="148" y="366" font-size="16" fill="#be123c" font-weight="700">13.8%</text>
+      <text x="154" y="448" font-size="14" fill="#0f172a">词法检索</text>
+      <text x="158" y="468" font-size="14" fill="#64748b">[8.0, 20.1]</text>
+      <rect x="320" y="367.84" width="80" height="52.16" fill="#b45309"/>
+      <text x="328" y="358" font-size="16" fill="#b45309" font-weight="700">16.3%</text>
+      <text x="346" y="448" font-size="14" fill="#0f172a">BM25</text>
+      <text x="328" y="468" font-size="14" fill="#64748b">[10.4, 22.5]</text>
+      <rect x="500" y="351.84" width="80" height="68.16" fill="#1d4ed8"/>
+      <text x="508" y="342" font-size="16" fill="#1d4ed8" font-weight="700">21.3%</text>
+      <text x="518" y="448" font-size="14" fill="#0f172a">BGE-M3</text>
+      <text x="508" y="468" font-size="14" fill="#64748b">[13.7, 29.6]</text>
+      <rect x="680" y="143.84" width="80" height="276.16" fill="#047857"/>
+      <text x="688" y="134" font-size="16" fill="#047857" font-weight="700">86.3%</text>
+      <text x="678" y="448" font-size="14" fill="#0f172a">Terra 单查询</text>
+      <text x="688" y="468" font-size="14" fill="#64748b">[81.0, 91.1]</text>
+      <text x="28" y="504" font-size="14" fill="#64748b">数字来自表 3 Fresh 列。点估计：词法 13.8%、BM25 16.3%、BGE-M3 21.3%、Terra 单查询 86.3%。原文不做跨轨道统计比较。</text>
+    </svg>
+    <figcaption>图 2。表 3 Fresh。对照 §1：词面被压掉后，探针后词法/稠密检索点估计低于探针前滚动摘要 29.4%。Terra 单查询仍 86.3%。附录三个生成器 × 三个执行器，九格都至少解 137/160；用探针原文当词法查询时三格都是 24/160。</figcaption>
+  </figure>
+  <p>状态对了、动作仍错：Fresh 上结构化状态找回 73/160 对状态、完成 22 对联合；事件索引+多跳 70→22；Mem0 48→5。单变体映射错误分别 120、94、95。BM25 和 BGE-M3 各 1，Terra 单查询 11。只报状态会高估下一步动作。</p>
+  <p>source-native 上，身份保留的三条臂（BM25、词法、事件索引+词法）各 160 对，共 480 个臂-对。按冻结读出是否含全部必要成员事后分层：完整证据 397 个臂-对里 391 个 PCS 成功（98.5%），不完整 83 个里 0 个（表 4）。构造对照的单位是变体、看正确动作，口径与 PCS 不同：完整最小证据 319/320，全文 318/320；留一和单成员对照各 956/956 弃权。</p>
+</section>
+
+<section id="yours">
+  <h2><span>4</span>压缩窗口怎么读</h2>
+  <p>稿件推断，不在原文检验里，也不进标题：自己的评测如果在问句出现前就把轨迹折成摘要或固定窗，分母要含「探针还没说要用哪几件事」。source-native 上这条交卷方式最高 26.3%，滑动窗和压缩是 0 或 1.3%；Fresh 上滚动摘要 29.4%，高于词法/稠密检索，所以不能把 26.3% 读成交卷时机的因果上限。</p>
+  <p>附录跨模型：Fresh 160 对上，三个单查询生成器（Terra、gpt-6.1-sol、deepseek-flash）交叉三个执行器，九格都至少 137 对；完整证据三格至少 159/160。查询决定「够得到的证据」有多少次送到用得上的执行器。主矩阵的 86.3% 仍只绑 Terra 那一栈。</p>
+</section>
+
+<section id="miss">
+  <h2><span>5</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本，2026-12-09。abs 页 Comments 写 Accepted at AAAI 2027，本稿按预印本抄数。</li>
+    <li>十四条臂比较绑 gpt-5.6-terra、温度 0、一次冻住的跑。区间不覆盖后端或生成波动。Terra 无锁定公开快照，seed 42 是尽力而为；重跑不能逐字复现。</li>
+    <li>跨信封、跨切分差是描述性。原文不做跨轨道统计赢家，未做 Holm 校正。source-native 与 Fresh 源核、采集时间都不同，不能读成「只改语义加硬」的因果效应。</li>
+    <li>16K 是动作阶段可见上限，不是保留存储上限。探针后臂保留全文，这是访问契约的一部分。摘要类臂每次更新生成上限 1,024 token，原文没报最终成品长度。</li>
+    <li>动作没有现场副作用。隐私、删除、授权、过期、交互恢复，原文写在分数外面。</li>
+    <li>证据是否齐全，只对三条身份保留的词法读出直接可审计；摘要、结构化库、生成查询链只观察到状态和输出边界。</li>
+    <li>Terra 多跳 149/320 链中断，分数含规划、解析和供应商可靠性。Fresh 六个源文件，原文写不足以支撑总体推断。</li>
+    <li>附录另有 50 道 SWE-bench Lite 和 50 个 WebShop、每步 2K 历史；对比的是摘要与最近历史，不进本稿判断。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>6</span>出处</h2>
+  <p>Jinhao Chen, Xinyu Li, Qinyi Jiang, Tianyu Wo. CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents. 预印本，<a href="https://arxiv.org/abs/2612.15367">arXiv:2612.15367v1</a>，<time datetime="2026-12-09">2026-12-09</time>。<a href="https://arxiv.org/html/2612.15367">HTML</a>。代码 <a href="https://github.com/Deeeeex/CATCH-Bench">CATCH-Bench</a>。共同一作与 AAAI 注释来自 abs 页 Comments。§1 数字从表 3 source-native、摘要、Results 首段、Estimand 段抄。§2 从 The CATCH-Compose Construct、表 2、表 8、Execution 段抄。§3 从表 3 Fresh、Results 第二段、表 4、表 10、附录 A 抄。§4 的 137/160 从附录表 5 抄；「分母要含探针还没点名的事件」是稿件推断，不进标题。</p>
+  <p>OpenAI 新闻、Anthropic 新闻/研究、GitHub 当日发布、HN 首页打开了，未进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-12-06-wiki-minus-zero-eleven.html">12-06</a> 写日志留下之后再写 wiki；本文写问句出现前就把原文交掉，source-native 上探针前成品臂 PCS 最高 26.3%。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>
