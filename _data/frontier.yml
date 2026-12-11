@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "GPT-5.2 上，给案例 34.6%，给规则 78.9%"
+  date: "2026-12-11"
+  url: /frontier/2026-12-11-cases-lag-stated-rules.html
+  summary: "一篇预印本把检索冻住，只问下一步动作。384 对里，GPT-5.2 默认设置：相关案例 34.6%，同一批题写成规则 78.9%。最高推理档案例仍 32.3%，没有抬上去。无记忆时没有任何一次跑超过 4.2%。规则由作者手写并带理由。"
 - title: "source-native 上探针前成品臂 PCS 最高 26.3%"
   date: "2026-12-10"
   url: /frontier/2026-12-10-pre-probe-caps-twenty-six.html

@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT-5.2 上，给案例 34.6%，给规则 78.9% · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-11 · 经验怎么读</span>
+    <h1>GPT-5.2 上，给案例 34.6%，给规则 78.9%</h1>
+    <p>一篇预印本把检索冻住，只问下一步动作。384 对里，GPT-5.2 默认设置：相关案例 34.6%，同一批题写成规则 78.9%。最高推理档案例仍 32.3%，没有抬上去。无记忆时没有任何一次跑超过 4.2%。规则由作者手写并带理由。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 案例 34.6%，规则 78.9%</a>
+<a href="#setup">2 384 对、检索不能失败</a>
+<a href="#team">3 原文还报了什么</a>
+<a href="#yours">4 技能记录怎么读</a>
+<a href="#miss">5 这篇没测到的</a>
+<a href="#src">6 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>案例 34.6%，规则 78.9%</h2>
+  <p><a href="https://arxiv.org/abs/2612.16090">ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience</a>（Lu、Liu 等，arXiv:2612.16090v1，<time datetime="2026-12-10">2026-12-10</time>；Microsoft 与上海交通大学）测经验阅读：相关经验已经放进上下文，模型会不会走出它要求的下一步。成对准确率要求一对两边都动作精确。一对只改一两行线索，两边金标动作不同；一边碰巧对、另一边照旧，不得分。无效输出留在分母里。原文 §6 写：这些比较标出模型卡在哪，不把不同写法拆成彼此独立的心理过程。</p>
+  <p>十四个模型。主比较把同一条隐藏规则换成四种写法：过去案例、写明的规则、事实加原则、团队摘要。范围分 Local（当前这条）和 Team（这个队三条都给）。发布条件 384 对 × 2 变体 × 5 种记忆 = 3,840 条输入。无记忆时，任何一次跑的成对准确率都不超过 4.2%（表 16 里 GPT-6.2 Sol 的 xhigh 是 4.2%）。Local Rules 是作者手写、带理由，均值 112 词；Local Cases 均值 404 词。去掉理由的 Bare Rules 上，GPT-5.2 是 75.3%（表 11，384 对）。</p>
+  <p>GPT-5.2 默认设置（reasoning 关）：Local Cases 34.6%，Local Rules 78.9%，384 对。表 5 把差写成 −44.3 个百分点，粗体，team-clustered 95% 区间不含 0。xhigh 上案例 32.3%，相对 34.6% 低 2.3 个点；表 15 第二次跑相对第一次，GPT-5.2 的 Local Cases 是 −3.1 个点，单次复跑大约三个点，32.3% 读成没有抬上去，不读成下降。同一张表：GPT-6.2 Astra 案例 90.6%、规则 89.3%；Gemini 4 Carbon 88.0% 对 86.2%。Grok 4.7、Kimi K3.1 Pro、Grok 4.6 写成规则会再涨 6 到 14 个点。DeepSeek V4.1 Flash 默认案例 32.6%，max 档 83.1%；这条涨幅绑 DeepSeek，不要和 GPT-5.2 的 32.3% 并成一句「多想就够」。</p>
+  <p>表 12：Local Cases 上，GPT-5.2 有 48.2% 的对两边给出同一决定；Astra 4.7%，Grok 4.7 为 2.9%。一对的两边金标决定不同，同一决定等于没读到那条线索。</p>
+  <figure>
+    <svg viewBox="0 0 960 560" role="img" aria-label="五个模型上 Local Cases 与 Local Rules 的成对准确率">
+      <rect width="960" height="560" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">图 1 · Local Cases 对 Local Rules，384 对</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=430 为 0%，顶 y=110 为 100%。1 个百分点 = 3.2px。默认设置。点估计，正文没印区间。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#be123c"/>
+      <text x="52" y="88" font-size="14" fill="#475569">Local Cases</text>
+      <rect x="220" y="76" width="18" height="14" fill="#047857"/>
+      <text x="244" y="88" font-size="14" fill="#475569">Local Rules</text>
+      <line x1="70" y1="430" x2="910" y2="430" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="334" x2="910" y2="334" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="238" x2="910" y2="238" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="142" x2="910" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="918" y="434" font-size="14" fill="#64748b">0</text>
+      <text x="918" y="338" font-size="14" fill="#64748b">30%</text>
+      <text x="918" y="242" font-size="14" fill="#64748b">60%</text>
+      <text x="918" y="146" font-size="14" fill="#64748b">90%</text>
+      <rect x="100" y="140.08" width="36" height="289.92" fill="#be123c"/>
+      <text x="96" y="130" font-size="14" fill="#be123c" font-weight="700">90.6</text>
+      <rect x="140" y="144.24" width="36" height="285.76" fill="#047857"/>
+      <text x="136" y="134" font-size="14" fill="#047857" font-weight="700">89.3</text>
+      <text x="108" y="452" font-size="14" fill="#0f172a">Astra</text>
+      <rect x="260" y="156.72" width="36" height="273.28" fill="#be123c"/>
+      <text x="256" y="146" font-size="14" fill="#be123c" font-weight="700">85.4</text>
+      <rect x="300" y="125.04" width="36" height="304.96" fill="#047857"/>
+      <text x="296" y="115" font-size="14" fill="#047857" font-weight="700">95.3</text>
+      <text x="258" y="452" font-size="14" fill="#0f172a">Grok 4.7</text>
+      <rect x="430" y="235.76" width="36" height="194.24" fill="#be123c"/>
+      <text x="426" y="226" font-size="14" fill="#be123c" font-weight="700">60.7</text>
+      <rect x="470" y="142.64" width="36" height="287.36" fill="#047857"/>
+      <text x="466" y="132" font-size="14" fill="#047857" font-weight="700">89.8</text>
+      <text x="428" y="452" font-size="14" fill="#0f172a">Qwen 27B</text>
+      <rect x="600" y="319.28" width="36" height="110.72" fill="#be123c"/>
+      <text x="596" y="310" font-size="14" fill="#be123c" font-weight="700">34.6</text>
+      <rect x="640" y="177.52" width="36" height="252.48" fill="#047857"/>
+      <text x="636" y="168" font-size="14" fill="#047857" font-weight="700">78.9</text>
+      <text x="604" y="452" font-size="14" fill="#0f172a">GPT-5.2</text>
+      <rect x="770" y="325.68" width="36" height="104.32" fill="#be123c"/>
+      <text x="766" y="316" font-size="14" fill="#be123c" font-weight="700">32.6</text>
+      <rect x="810" y="216.56" width="36" height="213.44" fill="#047857"/>
+      <text x="806" y="206" font-size="14" fill="#047857" font-weight="700">66.7</text>
+      <text x="760" y="452" font-size="14" fill="#0f172a">DeepSeek</text>
+      <text x="28" y="508" font-size="14" fill="#64748b">数字来自表 5 / 表 11，默认设置。Qwen3.5-27B 默认 thinking on。GPT-5.2 与 DeepSeek 默认 reasoning 关。</text>
+      <text x="28" y="528" font-size="14" fill="#64748b">GPT-5.2 的 −44.3 在表 5 为粗体。Astra 的 +1.3 不是粗体。图上不画区间，原文图 3 有 team-clustered 95% 区间，正文没给端点。</text>
+      <text x="28" y="548" font-size="14" fill="#64748b">Kimi、Gemini、Grok 4.6、Sol 未画。Sol 案例 85.9%、规则 89.3%。</text>
+    </svg>
+    <figcaption>图 1。表 5 / 表 11。同一 384 对、同一金标。GPT-5.2 从案例到规则涨 44.3 个点；Astra 两条几乎齐平。</figcaption>
+  </figure>
+  <div class="note">
+    <p style="margin:0"><a href="/frontier/2026-12-09-untriggered-counts-follow.html">12-09</a> 写提示里的强制规则被记成跟。<a href="/frontier/2026-12-10-pre-probe-caps-twenty-six.html">12-10</a> 写问句出现前交掉原文。本文写经验已经在上下文里；GPT-5.2 上，案例和写明的规则仍差一截。</p>
+  </div>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>384 对、检索不能失败</h2>
+  <p>128 个虚构团队，八个服务域，每域四个运营题，每题四个独立团队。每个团队三条隐藏规则，对应 STOP / TRANSFER / WRITE 三族，共 384 条规则、384 对。12 种线索原型各 32 对。192 对 DIRECT：Local Cases 里有一条把线索和处置写在一起。192 对 INDIRECT：要串一条「线索意味着什么」和一条「这种情形怎么处理」，两条在日期、ID、人名上对不上。</p>
+  <p>模型看见请求、观察、现场事实、四个工具、团队笔记。输出 JSON：决定（ASK / READ / WRITE / TRANSFER / STOP）、工具名、参数。动作精确要决定、工具、金标指定的参数都对。相关记忆 ID 只作诊断，不计分。一对两边差一两行，作者叫 cue。</p>
+  <p>记忆长度均值（表 11 末行，词）：Local Cases 404，Local Rules 112，Bare Rules 61，Local Principles 192，Team Cases 1,185，Team Rules 374，Team Principles 389，Team Summary 356。发布文件把 Local Cases 叫 relevant_episodes，Team Principles 叫 generalized_principle，Team Summary 叫 distilled_card。</p>
+  <p>表 4 在 192 对 INDIRECT 上删证据。GPT-5.2 Local Cases 25.0%；删线索条件段 5.2%，删处置段 7.8%，两段都删 0.0%，回到无记忆 0.0%。Astra 92.7% → 两边都删 3.6%。剩下的工具规则段带不出这条隐藏规则。</p>
+  <p>无记忆时模型多半退到 READ。表 12a：768 个变体上，GPT-5.2 选 READ 502 次；金标 READ 是 256。原文 §4.2：无记忆时 80% 到 96% 的对两边给出同一决定，数字挂附录表 12。想更久补不回这些本地规则。</p>
+</section>
+
+<section id="team">
+  <h2><span>3</span>原文还报了什么</h2>
+  <p>这一节是辅线，不进标题。相关案例已经选好时，最强模型成对准确率超过 90%。表 16：Claude Fable 5.2 的 xhigh，Local Cases 95.6%。发布条件里，没有任何一次跑超过 Team Principles 82.6%（Astra xhigh）或 Team Summary 65.6%（Fable xhigh）。这两条同时换了形式和范围。表 5：只把案例扩到全队（Team Cases 对 Local Cases），前沿模型最多大约三个点（Astra +1.6，Grok 4.7 +2.9）；原文 §6.5 也写了这条。Astra 的 Local Principles 73.4%，Team Principles 75.5%，几乎没差。Summary 没有 Local 版本，形式和范围拆不开。GPT-5.2 默认：Team Principles 25.5%，Team Summary 36.5%；xhigh 是 31.5% 和 33.9%。</p>
+  <p>表 7：有逐条预测的那些跑里，Team Summary 51 对谁也没解。两名外部标注员都判卡不够的 18 对（压缩掉了条件）；都判够的 21 对。Team Principles 25 对谁也没解，两人都判卡够，算读卡失败。333 对至少有一次 item-level 跑用 Summary 解开；在这 333 对上，最好一次跑到 73.3%。附录 B：去掉那 18 对不够的卡，最好的 item-level 跑从 63.5% 到 66.7%。65.6% 是 Fable xhigh 在全部 384 对上的点估计，分母不同，不要和 73.3%、66.7% 放进同一句比较。</p>
+  <figure>
+    <svg viewBox="0 0 960 540" role="img" aria-label="已选案例与团队卡的成对准确率">
+      <rect width="960" height="540" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#047857" font-weight="700">图 2 · 已选案例，对团队卡</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=420 为 0%，顶 y=100 为 100%。1 个百分点 = 3.2px。384 对。</text>
+      <rect x="28" y="76" width="18" height="14" fill="#1d4ed8"/>
+      <text x="52" y="88" font-size="14" fill="#475569">Local Cases</text>
+      <rect x="200" y="76" width="18" height="14" fill="#b45309"/>
+      <text x="224" y="88" font-size="14" fill="#475569">Team Principles</text>
+      <rect x="400" y="76" width="18" height="14" fill="#be123c"/>
+      <text x="424" y="88" font-size="14" fill="#475569">Team Summary</text>
+      <line x1="80" y1="420" x2="900" y2="420" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="80" y1="324" x2="900" y2="324" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="228" x2="900" y2="228" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="80" y1="132" x2="900" y2="132" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="424" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="328" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="232" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="136" font-size="14" fill="#64748b">90%</text>
+      <rect x="130" y="114.08" width="36" height="305.92" fill="#1d4ed8"/>
+      <text x="126" y="104" font-size="14" fill="#1d4ed8" font-weight="700">95.6</text>
+      <rect x="170" y="159.2" width="36" height="260.8" fill="#b45309"/>
+      <text x="166" y="149" font-size="14" fill="#b45309" font-weight="700">81.5</text>
+      <rect x="210" y="210.08" width="36" height="209.92" fill="#be123c"/>
+      <text x="206" y="200" font-size="14" fill="#be123c" font-weight="700">65.6</text>
+      <text x="128" y="444" font-size="14" fill="#0f172a">Fable xhigh</text>
+      <rect x="380" y="122.4" width="36" height="297.6" fill="#1d4ed8"/>
+      <text x="376" y="112" font-size="14" fill="#1d4ed8" font-weight="700">93.0</text>
+      <rect x="420" y="155.68" width="36" height="264.32" fill="#b45309"/>
+      <text x="416" y="145" font-size="14" fill="#b45309" font-weight="700">82.6</text>
+      <rect x="460" y="216.8" width="36" height="203.2" fill="#be123c"/>
+      <text x="456" y="206" font-size="14" fill="#be123c" font-weight="700">63.5</text>
+      <text x="386" y="444" font-size="14" fill="#0f172a">Astra xhigh</text>
+      <rect x="630" y="309.28" width="36" height="110.72" fill="#1d4ed8"/>
+      <text x="626" y="300" font-size="14" fill="#1d4ed8" font-weight="700">34.6</text>
+      <rect x="670" y="338.4" width="36" height="81.6" fill="#b45309"/>
+      <text x="666" y="328" font-size="14" fill="#b45309" font-weight="700">25.5</text>
+      <rect x="710" y="303.2" width="36" height="116.8" fill="#be123c"/>
+      <text x="706" y="294" font-size="14" fill="#be123c" font-weight="700">36.5</text>
+      <text x="618" y="444" font-size="14" fill="#0f172a">GPT-5.2 默认</text>
+      <text x="28" y="492" font-size="14" fill="#64748b">数字来自表 16。82.6% 是 Astra xhigh 的 Team Principles；65.6% 是 Fable xhigh 的 Team Summary。原文写没有任何一次跑超过这两条。</text>
+      <text x="28" y="512" font-size="14" fill="#64748b">GPT-5.2 的 xhigh 未画：案例 32.3%，Team Principles 31.5%，Team Summary 33.9%。</text>
+      <text x="28" y="532" font-size="14" fill="#64748b">Fable、Opus、Luna 只跑发布条件，不进逐条分析。</text>
+    </svg>
+    <figcaption>图 2。表 16。已选案例可以到 95.6%。原则卡和摘要卡的全表点估计最高 82.6% 和 65.6%；对照只扩范围的 Team Cases，前沿模型大约三个点以内。</figcaption>
+  </figure>
+  <p>Local Principles 只给零件：一条事实、一条原则，模型自己拼成动作。表 5 上每家都掉，16 到 54 个点，作者叫 composition cost。GPT-5.2 是 −48.2（粗体）。Local Rules 86.2%–95.3% 的七家，Local Principles 跨 35.4%–73.4%。九家分析模型上，规则分和其他形式的 Spearman ρ 在 0.24 到 0.56，作者写中等且不显著。长度解释不了：Principles 均值 192 词，Cases 404 词，案例分更高。</p>
+  <p>同一条 Bare Rule，换标签。表 6，384 对：标成「当前团队政策，队长核过」对「同事过往经验，未必每次成立」。Astra 90.9% 对 72.1%，差 18.8 个点；DeepSeek 65.4% 对 45.6%，差 19.8。作者写最多约 20 个点。金标不变，分数是跟隐藏规则的一致率。Astra 在 policy 标签下解对、experience 标签下丢掉的那些变体里，79% 变成 READ，而金标不是 READ。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>模型（默认）</th><th>Local Cases</th><th>Local Rules</th><th>Local Principles</th><th>Team Principles</th><th>Team Summary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GPT-6.2 Astra</td><td>90.6</td><td>89.3</td><td>73.4</td><td>75.5</td><td>62.5</td></tr>
+        <tr><td>Grok 4.7</td><td>85.4</td><td>95.3</td><td>63.3</td><td>59.4</td><td>61.2</td></tr>
+        <tr><td>Qwen3.5-27B</td><td>60.7</td><td>89.8</td><td>35.4</td><td>31.0</td><td>40.1</td></tr>
+        <tr><td>GPT-5.2</td><td>34.6</td><td>78.9</td><td>30.7</td><td>25.5</td><td>36.5</td></tr>
+        <tr><td>DeepSeek V4.1 Flash</td><td>32.6</td><td>66.7</td><td>25.0</td><td>17.4</td><td>26.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表数字来自表 11 与表 16，单位是 384 对上的成对准确率（%）。表内五个模型取默认档。表 17 给 Astra、Sol、DeepSeek 补了最高档剖面；Fable / Opus / Luna 没有 Rules、Principles 格子。</p>
+</section>
+
+<section id="yours">
+  <h2><span>4</span>技能记录怎么读</h2>
+  <p>稿件推断，不在原文检验里，也不进标题：自己的运行位如果把已选好的案例当技能正文，评测要分开两列——写明「何时做什么」的跟从率，和只给案例时的成对动作。GPT-5.2 这一列是 78.9% 对 34.6%。Astra 两列都在 89% 以上，用 Astra 的跟从率去估 GPT-5.2 读案例会偏。ERB 的案例是 LLM 辅助起草的班次记录、QA 复盘、交接笔记，原文写它们比真实运营记录更整齐；失败轨迹原文没测。</p>
+  <p>团队级摘要即使 Fable xhigh 也是 65.6%（384 对）。附录 A 一对航司题上，Astra、Grok 4.6、Qwen3.5-27B 在案例和规则上两边都对；Team Principles 上把该关掉的 US/CA 侧也读成 READ，通用「提交后再读一遍」盖过本地 STOP。两名标注员都判卡够推出 STOP。表 18：含这类 read-back 的卡 155 张，Astra 的 composition cost +22.6，不含的 229 张是 +11.4；去掉这类卡，各家掉分仍在 11 到 54 个点。</p>
+  <p>附录 C 用 τ²-bench 零售官方测试里 40/114 道、每题 3 次，给从金标写出来的 oracle 决策规则。用户模拟器是 GPT-5.2。作者在模拟器指南里加了一条，禁止在确认动作的同一条消息里结束对话；这一条本身把 Astra 无笔记成功率从 61.7% 抬到 80.8%。修过之后，GPT-5.2 任务成功 72.5% → 92.5%（120 次对话；增幅 +20.0 点，区间 [11.7, 29.2]）。Astra 80.8% → 88.3%，+7.5，区间含 0。原文写这是诊断示意，两家模型、一个域，不证明 ERB 能预测端到端增益。oracle 规则靠近 Local Rules，来自同一道题的金标，不是从别的任务蒸出来的经验。</p>
+</section>
+
+<section id="miss">
+  <h2><span>5</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本，2026-12-10。本稿按预印本抄数。</li>
+    <li>合成、纯文本、单步。错误不会在多步里累积。团队和笔记用 LLM 辅助起草，再经多轮人和模型审。</li>
+    <li>检索、环境和用户都冻住。分数不预测「存了经验之后端到端能涨多少」。</li>
+    <li>金标按团队规格手写，没有可执行解释器。两条缺陷对仍留在冻结集；去掉它们，任何成对准确率变化不超过 0.5 个点。</li>
+    <li>构造时改过 GPT-5.2 无记忆就能猜方向的对，所以它的无记忆分低有筛选成分。给规则它仍到 78.9%。</li>
+    <li>图 3 有 team-clustered 95% 区间，正文没印端点。表 5 / 表 6 粗体表示区间不含 0。区间按 128 个团队、10,000 次 percentile bootstrap，种子 0。</li>
+    <li>Local Rules 由作者手写并带理由；换一种措辞，数字可能变。只用一个提示模板，没测记忆顺序。</li>
+    <li>表 14、表 15：GPT-5.2 对事实顺序敏感。96 对 Local Cases 上改人名 / 改 ID / 换事实顺序后正确性变化 15.0%、11.8%、13.5%，复跑基线 8.9%。第二次跑相对第一次，成对准确率最多大约三个点；GPT-5.2 的 Local Cases 是 −3.1。</li>
+    <li>分析条件默认只跑默认档；最高档剖面只对 GPT-6.2 两家和 DeepSeek 重做。Claude Fable 5.2、Opus 5.5、GPT-6 Luna 只跑发布条件。</li>
+    <li>Hy4 thinking 有 418/3,840 条（10.9%）用尽 16,384 token 没答案，记错。本稿判断不靠 Hy4。</li>
+    <li>温度：API 模型 1。Effort 跨供应商不可比。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>6</span>出处</h2>
+  <p>Heng Lu, Gang Liu, Hengtao Wu, Yuxuan Hu, Guoli Ye, Bo Ren, Xie Chen, Jian Xue, Huaming Wang, Jinyu Li. ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience. 预印本，<a href="https://arxiv.org/abs/2612.16090">arXiv:2612.16090v1</a>，<time datetime="2026-12-10">2026-12-10</time>。<a href="https://arxiv.org/pdf/2612.16090">PDF</a>。通讯作者单位 Microsoft。§1 数字从表 5、表 11、表 12、表 16、摘要抄。§2 从 §3、表 3、表 4、表 11 末行抄。§3 从表 16、表 7、表 5、表 6、表 18、附录 B 抄。§4 的 τ² 数字从附录 C 表 9 抄；「技能记录要分两列」是稿件推断，不进标题。</p>
+  <p>OpenAI 新闻、Anthropic 新闻/研究、GitHub 当日发布、HN 首页打开了，未进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-12-09-untriggered-counts-follow.html">12-09</a> 写提示里的强制规则被记成跟；<a href="/frontier/2026-12-10-pre-probe-caps-twenty-six.html">12-10</a> 写问句前交掉原文。本文写经验已经在手，GPT-5.2 从案例读出下一步仍是 34.6%，写成规则是 78.9%。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>
