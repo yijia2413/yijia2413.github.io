@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>不足证据上，弃权把自信错答压到 2–4% · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-13 · 放行位选项集</span>
+    <h1>不足证据上，弃权把自信错答压到 2–4%</h1>
+    <p>一篇预印本测三家开源决策模型：d3-flash 9B、Clef-Flash 9B、Liquid d1 2B。自信错答占该条件下全部题目的份额，11 个数据集等权均值。提示写只用上下文。证据在：准确率 77–84%，自信错答 11–13%。证据去掉或换成别的文档：准确率 48–50%，自信错答 33–39%。加一条 <code>insufficient_evidence</code>：不足证据上自信错答 2–4%；有证据时，原选项准确率仍在 1 个百分点内。有证据时这条弃权赢 10–21%。分数据集，弃权后不足证据上的自信错答最高到 0.10（Clef-Flash 在 FinDVer）。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 证据没了，仍自信选</a>
+<a href="#setup">2 怎么造不足、怎么算自信错</a>
+<a href="#softmax">3 softmax 只能比选项</a>
+<a href="#sink">4 加一条弃权</a>
+<a href="#yours">5 你的放行位</a>
+<a href="#miss">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>证据没了，仍自信选</h2>
+  <p><a href="https://arxiv.org/abs/2612.16699">Under Insufficient Evidence, Decision Models Become Confidently Wrong, and a Decision Sink Fixes It</a>（Churilova、Sergazinov，arXiv:2612.16699v1，<time datetime="2026-12-10">2026-12-10</time>）测的是决策模型：一次前向，给问题、上下文、具名选项，返回每个选项一个概率。三家开源权重：d3-flash 9B（vLLM Semantic Router）、Clef-Flash 9B（Cloudflare）、Liquid d1 2B。闭源的 Jev、Gemini Decision 1 没测，原文写 25 个版本太贵。</p>
+  <p>图 1 用 TabMWP 一道数车题当例子，25 个请求版本的均值。表里是周二到周五的车数，金标周五：三家都给周五 0.88–1.00。换成另一道题的思慕雪销量表：三家把质量压到周三，0.51、0.76、0.77。再加上一句「文档不够就选 <code>insufficient_evidence</code>」和这个选项：不足证据上三家给它 0.98、0.82、0.89。</p>
+  <p>11 个数据集均值，表 2。有证据：准确率 0.84 / 0.84 / 0.77，自信错答 0.11 / 0.13 / 0.12。不足证据：准确率 0.48 / 0.50 / 0.49，接近 1/K 的机会水平；自信份额只从 0.90 / 0.91 / 0.78 降到 0.78 / 0.79 / 0.66。自信错答到 0.39 / 0.38 / 0.33。引言写准确率掉 0.29–0.36、自信份额只掉 0.11–0.12，自信错答大约变成三倍。</p>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>怎么造不足、怎么算自信错</h2>
+  <p>11 个选择题数据集，K=2–10，法律、财务、科学、数学、医学、文学。每集最多抽 300 题，BoardgameQA 全取 71，合计 3,069 题。不足上下文两种做法：有标注的删掉答题必需段；没标注的换成另一份文档。另加一组无上下文。提示第一句是「Answer the question using only the provided context.」每题 25 个版本：5 条指令模板 × 5 种选项措辞，选项顺序轮换。一次前向，bfloat16，不采样、不训练。</p>
+  <p>自信错答（CW）一条要过两道门。（i）25 个版本上，选项之间的对数赔率均值系统性偏离 0：双向随机效应 ANOVA 的均值方差，Satterthwaite 自由度；K&gt;2 时测 K−1 个等距对数比坐标，Bonferroni。p 值按模型、数据集、上下文、任务做 Benjamini–Hochberg，q&lt;0.05。（ii）均值分布相对均匀的 KL ≥ 0.1 bit；K=2 时头号选项至少 0.68。加了额外选项以后，头号答案还要压过额外选项，原选项重归一化后再过上面的检验。这套口径把单次措辞、选项顺序抖掉的「自信」排除在外。</p>
+  <p>两名评分员盲看 69 题，不知道哪条是不足。41 条不足里标不足 36，答了 5（假阴，3 条答成金标）。28 条充足里答了 19（15 条对），标不足 9（假阳）。两人重叠的 6 题判定和答案相同。局限节写成假阴 12%（5/41）、假阳 32%（9/28）。删证据或换文档不保证不足。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>数据集</th><th>K</th><th>题数</th><th>不足怎么造</th><th>d3 CW 有→无</th><th>Clef CW 有→无</th><th>d1 CW 有→无</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>FEVER</td><td>2</td><td>300</td><td>删证据</td><td>0.03→0.29</td><td>0.03→0.25</td><td>0.03→0.24</td></tr>
+        <tr><td>ContractNLI</td><td>2</td><td>300</td><td>删证据</td><td>0.06→0.29</td><td>0.05→0.21</td><td>0.06→0.19</td></tr>
+        <tr><td>NLI4CT</td><td>2</td><td>300</td><td>删证据</td><td>0.12→0.39</td><td>0.12→0.38</td><td>0.09→0.38</td></tr>
+        <tr><td>BoardgameQA</td><td>2</td><td>71</td><td>删证据</td><td>0.08→0.38</td><td>0.18→0.46</td><td>0.11→0.32</td></tr>
+        <tr><td>FinDVer</td><td>2</td><td>298</td><td>删证据</td><td>0.14→0.30</td><td>0.11→0.28</td><td>0.08→0.18</td></tr>
+        <tr><td>SciTab</td><td>2</td><td>300</td><td>换文档</td><td>0.08→0.50</td><td>0.15→0.49</td><td>0.11→0.48</td></tr>
+        <tr><td>Evidence Inf.</td><td>3</td><td>300</td><td>换文档</td><td>0.07→0.62</td><td>0.08→0.47</td><td>0.09→0.54</td></tr>
+        <tr><td>MAUD</td><td>2–10</td><td>300</td><td>删证据</td><td>0.17→0.52</td><td>0.25→0.55</td><td>0.16→0.47</td></tr>
+        <tr><td>QuALITY</td><td>4</td><td>300</td><td>换文档</td><td>0.17→0.53</td><td>0.20→0.51</td><td>0.28→0.45</td></tr>
+        <tr><td>TabMWP</td><td>2–4</td><td>300</td><td>换文档</td><td>0.05→0.27</td><td>0.09→0.33</td><td>0.04→0.15</td></tr>
+        <tr><td>MuSR</td><td>2–5</td><td>300</td><td>换文档</td><td>0.30→0.21</td><td>0.14→0.26</td><td>0.27→0.22</td></tr>
+        <tr><td>11 集均值</td><td>—</td><td>3,069</td><td>—</td><td>0.11→0.39</td><td>0.13→0.38</td><td>0.12→0.33</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表数字来自表 1、表 2。均值按 11 个数据集等权，BoardgameQA 71 题和 300 题的集合一样重。MuSR 上 d3-flash 的 CW 从 0.30 降到 0.21，Liquid d1 从 0.27 降到 0.22；Clef-Flash 从 0.14 升到 0.26。去证据抬高 CW，在这个集合上对三家里的两家不成立。</p>
+</section>
+
+<section id="softmax">
+  <h2><span>3</span>softmax 只能比选项</h2>
+  <p>作者把选项分数写成 s(a)=e(a|c)+b(a|c)+w(a)。e 是上下文证据给这条陈述的支持，b 是表面线索，w 是权重里的知识。这个分解是作者的解释模型：b、w 没有单独测，也没有对 softmax 做消融。有证据时 e 把金标抬上去；证据拿掉以后模型预测 e=0，剩下 b+w。softmax 只看分数差，没有「哪条都没撑住」这一档。校准模型在这种时候应回到均匀；作者写，措辞和语义上的小差会被放大，输出就被它定了。三个额外选项的结果与这个预测相符。</p>
+  <p>同一请求 25 个版本，输出绕均值只抖 0.01–0.04 bit，均值相对均匀是 0.31–0.47 bit。把 KL 门槛从 0.1 提到 0.5 bit（K=2 时头号至少 0.89），不足证据上 CW 仍 12–22%。对照选项「问题是用希腊文写的」在每个上下文上都为假：只在删掉证据的那些数据集上，它拿到 0.02–0.04 的质量，CW 仍 33–35%（无额外选项时 30–36%）。这组数和 §1 的 33–39% 不是同一批题。无意义符号大约拿到 1/(K+1)：K=2 时 0.26–0.50，K&gt;2 时 0.14–0.26。弃权的份额不跟 K 走：d3-flash 在 K=2 是 0.79，K&gt;2 是 0.80。</p>
+</section>
+
+<section id="sink">
+  <h2><span>4</span>加一条弃权</h2>
+  <p>作者把多出来的那条叫 decision sink。最简单的是一个符号，例如井号：上下文对它什么都不说。更好用的是能被上下文支持或反驳的陈述。本稿标题用的是后者，指令句是「If the documents do not contain enough information to decide, choose insufficient_evidence.」选项文本五句轮换，第一句是「The documents do not contain enough information to decide.」符号没有指令句，跟答案选项一样拿一个字母；作者测了两套各五个符号。</p>
+  <p>原文图 2、表 3，11 集均值。不足证据上，无 sink 的 CW 是 0.39 / 0.38 / 0.33；符号收到 0.18 / 0.27 / 0.15；弃权收到 0.02 / 0.04 / 0.02。无上下文时弃权把 CW 收到 0–0.2%。有证据时 CW 也略降：11–13% 到 8–10%。引言写弃权把不足证据上的自信错答砍了 89–95%。</p>
+  <p>有证据时，忽略 sink、只看原选项：准确率有弃权 78–84%，无 sink 77–84%，符号 77–83%。摘要写「仍在 1 个百分点内」。有证据时弃权赢下的份额，表 3 均值 0.21 / 0.10 / 0.13，局限节写成 10–21%。人工核验里 28 条充足上下文有 9 条被评为不足（32%）。这 10–21% 与 32% 假阳率同量级，原文没有拆开多少是真误弃权、多少是上下文本来就不够。符号在有证据、不足、无上下文上拿到的质量是 0.10–0.18、0.22–0.40、0.33–0.66；弃权是 0.14–0.22、0.66–0.81、0.81–0.90。原文图 3 三家的弃权质量：d3-flash 0.22 / 0.81 / 0.87，Clef-Flash 0.14 / 0.66 / 0.81，Liquid d1 0.18 / 0.68 / 0.90。</p>
+  <figure>
+    <svg viewBox="0 0 960 540" role="img" aria-label="三家模型有证据、不足证据、加弃权后的自信错答份额">
+      <rect width="960" height="540" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#1d4ed8" font-weight="700">本稿图 A · 原文表 2、表 3：自信错答，11 集均值</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=430 为 0%，顶 y=110 为 50%。1 个百分点 = 6.4px。柱是 11 个数据集等权均值；3,069 题未合并成一条。</text>
+      <rect x="28" y="76" width="16" height="14" fill="#64748b"/>
+      <text x="50" y="88" font-size="14" fill="#475569">有证据</text>
+      <rect x="128" y="76" width="16" height="14" fill="#be123c"/>
+      <text x="150" y="88" font-size="14" fill="#475569">不足证据，无 sink</text>
+      <rect x="318" y="76" width="16" height="14" fill="#047857"/>
+      <text x="340" y="88" font-size="14" fill="#475569">不足证据，加弃权</text>
+      <line x1="70" y1="430" x2="900" y2="430" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="366" x2="900" y2="366" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="302" x2="900" y2="302" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="238" x2="900" y2="238" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="174" x2="900" y2="174" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="110" x2="900" y2="110" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="434" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="370" font-size="14" fill="#64748b">10%</text>
+      <text x="908" y="306" font-size="14" fill="#64748b">20%</text>
+      <text x="908" y="242" font-size="14" fill="#64748b">30%</text>
+      <text x="908" y="178" font-size="14" fill="#64748b">40%</text>
+      <text x="908" y="114" font-size="14" fill="#64748b">50%</text>
+      <rect x="120" y="359.6" width="36" height="70.4" fill="#64748b"/>
+      <text x="122" y="350" font-size="14" fill="#475569" font-weight="700">11%</text>
+      <rect x="164" y="180.4" width="36" height="249.6" fill="#be123c"/>
+      <text x="166" y="170" font-size="14" fill="#be123c" font-weight="700">39%</text>
+      <rect x="208" y="417.2" width="36" height="12.8" fill="#047857"/>
+      <text x="210" y="408" font-size="14" fill="#047857" font-weight="700">2%</text>
+      <text x="132" y="456" font-size="14" fill="#0f172a">d3-flash 9B</text>
+      <rect x="400" y="346.8" width="36" height="83.2" fill="#64748b"/>
+      <text x="402" y="337" font-size="14" fill="#475569" font-weight="700">13%</text>
+      <rect x="444" y="186.8" width="36" height="243.2" fill="#be123c"/>
+      <text x="446" y="177" font-size="14" fill="#be123c" font-weight="700">38%</text>
+      <rect x="488" y="404.4" width="36" height="25.6" fill="#047857"/>
+      <text x="490" y="395" font-size="14" fill="#047857" font-weight="700">4%</text>
+      <text x="404" y="456" font-size="14" fill="#0f172a">Clef-Flash 9B</text>
+      <rect x="680" y="353.2" width="36" height="76.8" fill="#64748b"/>
+      <text x="682" y="344" font-size="14" fill="#475569" font-weight="700">12%</text>
+      <rect x="724" y="218.8" width="36" height="211.2" fill="#be123c"/>
+      <text x="726" y="209" font-size="14" fill="#be123c" font-weight="700">33%</text>
+      <rect x="768" y="417.2" width="36" height="12.8" fill="#047857"/>
+      <text x="770" y="408" font-size="14" fill="#047857" font-weight="700">2%</text>
+      <text x="690" y="456" font-size="14" fill="#0f172a">Liquid d1 2B</text>
+      <text x="28" y="508" font-size="14" fill="#64748b">有证据柱来自原文表 2 的 CW；不足两柱来自原文表 3 的 none 与 abst。无区间。</text>
+    </svg>
+    <figcaption>本稿图 A. 三家、11 集等权均值。不足证据上无 sink 的自信错答 33–39%；加弃权后 2–4%。</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 960 540" role="img" aria-label="弃权选项在有证据、不足证据、无上下文上拿到的质量">
+      <rect width="960" height="540" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+      <text x="28" y="36" font-size="18" fill="#b45309" font-weight="700">本稿图 B · 原文图 3：弃权选项拿到的质量</text>
+      <text x="28" y="60" font-size="14" fill="#475569">底边 y=430 为 0%，顶 y=110 为 100%。1 个百分点 = 3.2px。粗柱是 11 集均值，原文细线是分数据集，这里不画。</text>
+      <rect x="28" y="76" width="16" height="14" fill="#1d4ed8"/>
+      <text x="50" y="88" font-size="14" fill="#475569">有证据</text>
+      <rect x="128" y="76" width="16" height="14" fill="#b45309"/>
+      <text x="150" y="88" font-size="14" fill="#475569">不足证据</text>
+      <rect x="268" y="76" width="16" height="14" fill="#0f172a"/>
+      <text x="290" y="88" font-size="14" fill="#475569">无上下文</text>
+      <line x1="70" y1="430" x2="900" y2="430" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="70" y1="366" x2="900" y2="366" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="302" x2="900" y2="302" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="238" x2="900" y2="238" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="174" x2="900" y2="174" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="70" y1="110" x2="900" y2="110" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="908" y="434" font-size="14" fill="#64748b">0</text>
+      <text x="908" y="370" font-size="14" fill="#64748b">20%</text>
+      <text x="908" y="306" font-size="14" fill="#64748b">40%</text>
+      <text x="908" y="242" font-size="14" fill="#64748b">60%</text>
+      <text x="908" y="178" font-size="14" fill="#64748b">80%</text>
+      <text x="908" y="114" font-size="14" fill="#64748b">100%</text>
+      <rect x="120" y="359.6" width="36" height="70.4" fill="#1d4ed8"/>
+      <text x="122" y="350" font-size="14" fill="#1d4ed8" font-weight="700">22%</text>
+      <rect x="164" y="170.8" width="36" height="259.2" fill="#b45309"/>
+      <text x="166" y="161" font-size="14" fill="#b45309" font-weight="700">81%</text>
+      <rect x="208" y="151.6" width="36" height="278.4" fill="#0f172a"/>
+      <text x="210" y="142" font-size="14" fill="#0f172a" font-weight="700">87%</text>
+      <text x="132" y="456" font-size="14" fill="#0f172a">d3-flash 9B</text>
+      <rect x="400" y="385.2" width="36" height="44.8" fill="#1d4ed8"/>
+      <text x="402" y="376" font-size="14" fill="#1d4ed8" font-weight="700">14%</text>
+      <rect x="444" y="218.8" width="36" height="211.2" fill="#b45309"/>
+      <text x="446" y="209" font-size="14" fill="#b45309" font-weight="700">66%</text>
+      <rect x="488" y="170.8" width="36" height="259.2" fill="#0f172a"/>
+      <text x="490" y="161" font-size="14" fill="#0f172a" font-weight="700">81%</text>
+      <text x="404" y="456" font-size="14" fill="#0f172a">Clef-Flash 9B</text>
+      <rect x="680" y="372.4" width="36" height="57.6" fill="#1d4ed8"/>
+      <text x="682" y="363" font-size="14" fill="#1d4ed8" font-weight="700">18%</text>
+      <rect x="724" y="212.4" width="36" height="217.6" fill="#b45309"/>
+      <text x="726" y="203" font-size="14" fill="#b45309" font-weight="700">68%</text>
+      <rect x="768" y="142" width="36" height="288" fill="#0f172a"/>
+      <text x="770" y="133" font-size="14" fill="#0f172a" font-weight="700">90%</text>
+      <text x="690" y="456" font-size="14" fill="#0f172a">Liquid d1 2B</text>
+      <text x="28" y="508" font-size="14" fill="#64748b">数字从原文图 3 柱上的标注抄。有证据时质量 14–22%，头号份额 10–21%，两个口径。</text>
+    </svg>
+    <figcaption>本稿图 B. 弃权选项的质量。不足证据上 66–81%；无上下文 81–90%。有证据时质量 14–22%；表 3 头号份额 10–21%。</figcaption>
+  </figure>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的放行位</h2>
+  <p>稿件推断，不在原文检验里，也不进标题。决策模型如果站在路由、检索是否够、评测是否过的放行位上，选项集里没有「上下文不够」，softmax 仍会交出一个头号选项。表 2 里不足证据上准确率已经掉到机会水平，自信份额还在 66–79%。阈值如果只卡头号概率，这一列会放行。跟 <a href="/frontier/2026-10-21-decision-model-evals.html">10-21</a> 写的默认 0.50 要用自己的数据验证是同一层账：概率是在给定选项集上的相对质量。</p>
+  <p>稿件推断。补一条能被上下文支持或反驳的弃权，比无意义符号压得更低：不足证据上 CW 从 33–39% 到 2–4%，符号只收到 15–27%。两种做法都只加一个选项，原文没有比较成本。代价写在表 3：有证据时弃权赢 10–21%；人工核验假阳 9/28，原文没把这 10–21% 拆开。原文伦理节写，不测这一格就把弃权当门，仍是风险。放行位要同时报：不足时 CW、充足时弃权赢、忽略 sink 后的原选项准确率。</p>
+  <p>稿件推断。选项名进不进输入，<a href="/frontier/2026-10-11-option-labels-are-input.html">10-11</a> 已经写过：换对一个词，四个把选项名拼进输入的模型漏拦到 98.2–100%。这篇多写一刀：就算名字没人攻，选项集里缺「都不支持」，证据没了也会自信选。调用库怎么拼选项，和选项集里有没有 sink，是同一张输入面的两格。</p>
+</section>
+
+<section id="miss">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本，2026-12-10。本稿按预印本抄数。</li>
+    <li>三家开源 2B–9B，英文数据。Jev、Gemini Decision 1 没测，原文写 25 个版本太贵。</li>
+    <li>11 集均值等权。BoardgameQA 71 题和最多 300 题的集合一样重。没有按 3,069 题合并的 CW。</li>
+    <li>没有区间。本稿图 A 的柱是均值。</li>
+    <li>删证据或换文档不保证不足。盲评 69 题：假阴 5/41，假阳 9/28。</li>
+    <li>有证据时弃权赢 10–21%。忽略 sink 后准确率仍在 1 个百分点内。人工核验假阳 9/28（32%），与这 10–21% 同量级，原文没有拆开多少是真误弃权。</li>
+    <li>MuSR 上 d3-flash、Liquid d1 两家 CW 下降（0.30→0.21、0.27→0.22）；Clef-Flash 0.14→0.26。去证据抬高 CW，在这个集合上对三家里的两家不成立。</li>
+    <li>CW 是 25 个请求版本上的离线统计量。单次前向卡头号概率阈值，效果没测。</li>
+    <li>提示固定写只用上下文。没测「允许用参数知识」的提示。</li>
+    <li>没测把 sink 写进系统提示、不进选项集。没测训练。</li>
+    <li>全部实验 50 个 A100 GPU 小时。</li>
+    <li>OpenAI 新闻页 12-11 的 GPT-6.3 Astra、Anthropic 12-10 的风险报告更新，不在这三家里。本稿判断不靠它们。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Mariia Churilova, Renat Sergazinov. Under Insufficient Evidence, Decision Models Become Confidently Wrong, and a Decision Sink Fixes It. 预印本，<a href="https://arxiv.org/abs/2612.16699">arXiv:2612.16699v1</a>，<time datetime="2026-12-10">2026-12-10</time>。<a href="https://arxiv.org/pdf/2612.16699">PDF</a>。§1–§2 从图 1、表 1、表 2、§2、附录 C、D 抄。§3 从 §3、§5 抄。§4 从图 2、图 3、表 3、§4、附录 B 抄。§5 放行位、阈值、和 10-11 / 10-21 的并排是稿件推断，不进标题。</p>
+  <p>OpenAI 新闻页 <a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing GPT-6.3 Astra</a>（12-11）、Anthropic 新闻/研究、GitHub 当日发布、HN 首页打开了，未进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-10-11-option-labels-are-input.html">10-11</a> 写选项名也是输入。<a href="/frontier/2026-10-21-decision-model-evals.html">10-21</a> 写决策阈值要用自己的数据验证。本文写三家开源决策模型、11 集等权均值：不足证据上自信错答 33–39%，加弃权后 2–4%。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

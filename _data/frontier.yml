@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "不足证据上，弃权把自信错答压到 2–4%"
+  date: "2026-12-13"
+  url: /frontier/2026-12-13-abstain-cuts-two-four.html
+  summary: "一篇预印本测三家开源决策模型：d3-flash 9B、Clef-Flash 9B、Liquid d1 2B。11 个数据集均值。提示写只用上下文。证据在：准确率 77–84%，自信错答 11–13%。证据去掉或换成别的文档：准确率 48–50%，自信错答 33–39%。加一条 insufficient_evidence：不足证据上自信错答 2–4%；有证据时，原选项准确率仍在 1 个百分点内。有证据时这条弃权赢 10–21%。"
 - title: "两道自建工上，九家合计损伤从 13% 到 44%"
   date: "2026-12-12"
   url: /frontier/2026-12-12-score-lifts-damage.html
