@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "FIDA-Bench 上，12 家均值漏 42% 到 71%"
+  date: "2026-12-15"
+  url: /frontier/2026-12-15-omits-forty-two-seventy.html
+  summary: "一篇预印本测 14 个 agent，各自跑在开发者的生产 harness。主指标是发生偏差之后终报漏掉的份额，分母是各家的 D。跑完全部 260 题的 12 家：简单 152 题上均值 42%，难 108 题上均值 71%。两套题按容易漏筛过。难集对着 Haiku 5.5 和 Qwen3.8-flash 造。Claude Opus 5.5 简单 2%、难 29%；GPT-5.6-luna 93%、98%，简单集上偏。摘要这两条均值没有印区间。"
 - title: "没有上报通道时，五类合计 57% 静默做完"
   date: "2026-12-14"
   url: /frontier/2026-12-14-no-route-finishes-silent.html
