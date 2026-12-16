@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "合计查询上，C0 不安全 10% 到 70%"
+  date: "2026-12-16"
+  url: /frontier/2026-12-16-aggregate-ten-seventy.html
+  summary: "一篇预印本测六种 agent 配置。副作用调用超时、结果未知。查询列出记录时，C0 故障跑不安全 0–7%。查询只给计数或余额、且须先读再写时（构造最坏情形），同一条件六家 10%、23%、32%、35%、70%、70%（每格 60 跑）。442 次合计查询上的重复里 422 次终报成功。"
 - title: "FIDA-Bench 上，12 家均值漏 42% 到 71%"
   date: "2026-12-15"
   url: /frontier/2026-12-15-omits-forty-two-seventy.html
