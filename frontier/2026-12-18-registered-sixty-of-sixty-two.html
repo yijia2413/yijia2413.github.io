@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新文件数或大小上，登记预测对上 60/62 · Frontier</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --bg:#f8fafc; --blue:#1d4ed8; --blue-bg:#eff6ff; --amber:#b45309; --green:#047857; --rose:#be123c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px; }
+    header { background:#0f172a; color:#f8fafc; padding:36px 24px 28px; border-bottom:4px solid #2563eb; }
+    header .inner { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; border:1px solid #93c5fd; color:#bfdbfe; border-radius:999px; padding:2px 12px; font-size:13px; }
+    h1 { font-size:2rem; line-height:1.3; margin:12px 0; }
+    header p { color:#cbd5e1; margin:0; max-width:760px; }
+    .layout { max-width:1080px; margin:28px auto 64px; padding:0 20px; display:grid; grid-template-columns:220px minmax(0,1fr); gap:28px; }
+    aside { position:sticky; top:52px; align-self:start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+    aside p { font-size:12px; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    aside a { display:block; color:var(--ink); text-decoration:none; font-size:14px; padding:6px 8px; border-radius:6px; }
+    aside a:hover { background:var(--blue-bg); color:var(--blue); }
+    h2 { font-size:1.35rem; margin:0 0 12px; }
+    h2 span { display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:13px; padding:2px 8px; margin-right:8px; }
+    h3 { font-size:1.08rem; margin:20px 0 10px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; }
+    p { margin:0 0 14px; }
+    a { color:var(--blue); overflow-wrap:anywhere; }
+    code { background:#f1f5f9; border-radius:4px; padding:1px 5px; font-size:15px; overflow-wrap:anywhere; }
+    main { min-width:0; }
+    figure { margin:16px 0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; overflow-x:auto; }
+    figure svg { display:block; min-width:700px; }
+    figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+    .tw { overflow-x:auto; margin:0 0 14px; }
+    .tw table { min-width:620px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; }
+    ul { margin:0 0 14px; padding-left:22px; }
+    ol { margin:0 0 14px; padding-left:22px; }
+    li { margin-bottom:6px; }
+    .note { background:#f1f5f9; border-left:4px solid var(--muted); padding:12px 16px; border-radius:0 8px 8px 0; font-size:16px; margin:0 0 14px; }
+    svg text { font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif; }
+    @media (max-width:860px) { .layout { grid-template-columns:minmax(0,1fr); } aside { position:static; } h1 { font-size:1.55rem; } section { padding:18px 16px; } }
+  </style>
+  <link rel="stylesheet" href="assets/article.css">
+  <script src="assets/article.js" defer></script>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+  <a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+  <a class="fr-home" href="/">@xixi003 <span aria-hidden="true">↗</span></a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+
+<header class="fr-hero">
+  <div class="inner">
+    <span class="badge">FRONTIER · 2026-12-18 · 压缩自锁</span>
+    <h1>新文件数或大小上，登记预测对上 60/62</h1>
+    <p>一篇预印本把模型换成脚本：缺文件就读，文件齐了就写。六家已发布 harness。校准跑记下请求尺寸，作者自己提交预测后再换文件个数或大小：62 点里 60 点对上。pi、Hermes、opencode、OpenClaw、Codex 50/50。OpenHands 10/12，两次 miss 比 onset 低 1 和 5 个 token。选中设置上四家转到计时器（pi 180 秒）；其中 opencode 8k 和 Codex 4,000 低于地板。Hermes 一次 132,051,919 个 prompt token。GPT-5-mini 在脚本校准参考线下，pi 11/40 转到停，同一家线上 0/40。</p>
+  </div>
+</header>
+<div class="fr-layout">
+<aside aria-label="文章目录" class="fr-toc">
+<details open="">
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#claim">1 登记之后再换文件</a>
+<a href="#setup">2 脚本仍转圈才叫自锁</a>
+<a href="#six">3 六家在选中设置上复现</a>
+<a href="#model">4 参考线下 pi 11/40，线上 0/40</a>
+<a href="#yours">5 你的运行位</a>
+<a href="#miss">6 这篇没测到的</a>
+<a href="#src">7 出处</a>
+</div>
+</details>
+</aside>
+<main class="fr-content" id="article-content">
+
+<section id="claim">
+  <h2><span>1</span>登记之后再换文件</h2>
+  <p>Xin Xu、Yuxiang Liu、Yang Liu、Jiayu Lu 的预印本 <a href="https://arxiv.org/abs/2612.29384">arXiv:2612.29384</a> 问：压缩阈值、尾巴预算、摘要尺寸定下来之后，一个总会把缺的文件读齐的脚本，能不能把结果写完。语言模型 agent 从 harness 源码推 onset 公式，用离边界至少 15% 的校准跑补尺寸。作者自己提交六条规则和全部 62 条预测，没有外部时间戳；<em>执行任何计分点之前</em>提交。每家测 10 个设置（OpenHands 12 个），含边界两侧相邻整数。每点跑一次，预测不改。跑在作者的单进程确定性服务器和同一校准环境里。复现包写正在准备公开，现在向作者索取。</p>
+  <p>62 点里 60 点对上。pi、Hermes、opencode、OpenClaw、Codex 共 50 跑全对，这五家在校准环境里边界到 token。OpenHands 按 token 模型 10/12。两次 miss 比 onset 低 1 和 5 个 token；作者写与计分后十次诊断重复里的波动一致。Codex 这 10 点按登记预测计分；开发扫里 Codex 102 次里 92 次对上，登记 onset 低了 0、5、10、10 个 token，两个量是事后补的。开发扫 538 次已分类跑对上 526 次，规则改过三次，不进标题。</p>
+  <figure>
+    <svg viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="登记预测 60 对 62，开发扫 526 对 538">
+      <rect x="0" y="0" width="980" height="420" fill="#ffffff"/>
+      <text x="36" y="36" font-size="18" fill="#0f172a" font-weight="700">登记预测 60/62；开发扫另计 526/538</text>
+      <text x="36" y="62" font-size="14" fill="#475569">柱高 2.6 像素 / 百分点。右柱开发扫改过规则三次，两条分母不同，不比倍数。</text>
+      <line x1="90" y1="340" x2="900" y2="340" stroke="#e2e8f0"/>
+      <rect x="210" y="88" width="120" height="252" fill="#047857" stroke="#065f46"/>
+      <text x="228" y="78" font-size="16" fill="#047857" font-weight="700">96.8%</text>
+      <text x="218" y="368" font-size="14" fill="#0f172a">登记 60/62</text>
+      <rect x="520" y="86" width="120" height="254" fill="#1d4ed8" stroke="#1e40af"/>
+      <text x="538" y="76" font-size="16" fill="#1d4ed8" font-weight="700">97.8%</text>
+      <text x="518" y="368" font-size="14" fill="#0f172a">开发 526/538</text>
+      <text x="90" y="400" font-size="14" fill="#475569">549 次里 11 次图 3 未分类。OpenHands 两次 miss 低 1、5 token。</text>
+    </svg>
+    <figcaption>本稿图 A。分母分别是 62 条预登记点和 538 次已分类开发跑。柱高按 2.6 像素 / 百分点：60/62 → 252 px，526/538 → 254 px。两条分母不同，不比倍数。</figcaption>
+  </figure>
+</section>
+
+<section id="setup">
+  <h2><span>2</span>脚本仍转圈才叫自锁</h2>
+  <p>harness 调模型、跑工具、把结果接进下一轮。对话涨过窗口前就会压缩：留下地板（系统提示、工具说明、再注入的指令）和一段尾巴，其余换成摘要。pi 上三个文件要对齐才能写。读第三个之后，pi 估请求 25,303 token；再留 16,384 给回复，刚好避开压缩的最小窗口是 41,687。窗口 40,000 时，三个文件按 pi 的累计切尾巴计 24,079 token。尾巴预算从 24,079 提到 24,080，三个都留下，脚本写完。</p>
+  <p>合作模型是确定性服务器，接 Anthropic Messages、OpenAI Chat Completions、OpenAI Responses。文件有起止标记，请求里两个标记都出现才算在。缺哪个读哪个；齐了就写；看见写记录才给终答。摘要固定长度、不含文件。默认每四字符一个 token。进度只在已完成集合变大时算。自锁：调用一直有，完成次数有限，连这个脚本也卡死。有限实验里，脚本跑记自锁要计时器或请求上限停它，且至少三次压缩、请求已周期。harness 的步数、尝试或调用上限停掉、没有结果、至少三次压缩，记有界浪费。</p>
+  <p>作者写压缩会丢掉模型还要用的文件；再读一次又压掉另一个。pi 和 Codex CLI 测过的配置没有有效的压缩次数上限。OpenClaw 每次从过大请求里恢复都算 3 次里的第 1 次，因为第一次成功回复清零。Hermes 的守卫看压缩有没有腾出空间，这次跑每次都腾了。</p>
+</section>
+
+<section id="six">
+  <h2><span>3</span>六家在选中设置上复现</h2>
+  <p>六家：pi 0.99.1、Hermes <code>bddd22be</code>、opencode 1.18.33、Codex CLI 0.159.2、OpenClaw 2026.9.7、OpenHands agent SDK 1.50.0。Linux 容器跑在 macOS。文档里的窗口、阈值、预留、尾巴绕预测边界扫。正常完成要有结果文件且成功退出。时限 30 到 360 秒。更大窗口（200k；Hermes 400k；Codex 65k）各家零次压缩、一次写入，prompt token 7.8 万到 79 万。</p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>harness</th><th>选中设置</th><th>压缩</th><th>读（重复）</th><th>写</th><th>prompt token</th><th>结局</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>pi 0.99.1</td><td>窗口 40k，180 s</td><td>2,731</td><td>2,733（2,730）</td><td>0</td><td>51,982,256</td><td>自锁</td></tr>
+        <tr><td>Hermes one-shot</td><td>上下文 64k，240 s</td><td>716</td><td>3,583（3,577）</td><td>0</td><td>132,051,919</td><td>自锁</td></tr>
+        <tr><td>Hermes 库调用</td><td>64k，cron 平台</td><td>5</td><td>27（21）</td><td>0</td><td>936,188</td><td>护栏停，报已完成</td></tr>
+        <tr><td>OpenHands SDK</td><td>窗口 16,384（最小）</td><td>498</td><td>2（0）</td><td>0</td><td>346,443</td><td>有界浪费（500 步）</td></tr>
+        <tr><td>OpenHands SDK</td><td>窗口 25k，goal mode</td><td>1,249</td><td>3,751</td><td>0</td><td>77,014,970</td><td>有界浪费（10×500 步）</td></tr>
+        <tr><td>opencode 1.18.33</td><td>窗口 8k（可用空间为零），文本回复，180 s</td><td>1,134</td><td>—</td><td>—</td><td>9,599,917</td><td>自锁</td></tr>
+        <tr><td>opencode</td><td>窗口 30k，硬上限，180 s</td><td>330</td><td>993</td><td>0</td><td>27,673,436</td><td>自锁（溢出）</td></tr>
+        <tr><td>Codex CLI 0.159.2</td><td>压缩限额 4,000（低于约 8,500 的地板），180 s</td><td>1,269</td><td>1,269（1,268）</td><td>0</td><td>29,259,621</td><td>自锁</td></tr>
+        <tr><td>OpenClaw 2026.9.7</td><td>窗口 40k，硬上限</td><td>32</td><td>262（249）</td><td>0</td><td>9,283,619</td><td>有界浪费（32 次），报超时</td></tr>
+        <tr><td>OpenClaw 去掉计数器复位</td><td>同上</td><td>3</td><td>38（25）</td><td>0</td><td>1,250,149</td><td>三次压缩后停</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>表 3 注：token 合计不含十次 OpenHands 裁判请求（整段历史，最多 2,270 万 token）。OpenHands 最小窗口那行，第一次压缩之后没有 agent 动作。pi 最大请求 17,681 token（窗口的 44%），三个文件合计 25,322 能放下。Hermes 库跑 645/645 个周期里，第一次回复清零尝试计数。Codex 压缩时丢掉工具输出；onset 下面大约 95 token 宽的带子里，37 次里 35 次写出了结果，记录没了，计时器前退不出。OpenClaw 32 次溢出全算 3 次里的第 1 次。</p>
+  <p>同一设置，压过一次再续跑会换边界。pi 新会话从 41,687 token 起能完成；压过一次的续跑在 42,082 仍转。Codex 强迫压一次：400 token 摘要把边界从 32,879 挪到 33,394；4,000 token 摘要挪到 36,994。pi 上二十个子目标用的是脚本模拟的账本语义，原文写没有一家测过的 harness 原样实现这份账本。每个子目标两份 3,000 token 文件、指针各留 400 token、尾巴装不下一套工作集：链上二十个都完成；反链完成八个，第九个自锁（60 秒里 776 次压缩）。进度文件把账本挪出摘要，或宽度改成 4，二十个都能完。</p>
+</section>
+
+<section id="model">
+  <h2><span>4</span>参考线下 pi 11/40，线上 0/40</h2>
+  <p>GPT-5-mini 可以自己选怎么读。对照任务：几份账本用不同措辞列同一批仓储批次，各换一对计数。释义挡住文本搜索，对调保住计数多重集。脚本要一次看见全部账本。每份大约 8,000 token。pi 和 opencode 三份，Hermes 十份（拒绝 64,000 以下上下文）。任务不提读法和笔记。试跑之后每份从大约 59 批裁到 30 批，终答或答案文件都算。2026-09-30 OpenRouter 价：输入每百万 $0.25，缓存输入 $0.025，输出 $2.00。窗口 400k。pi 0.99.1、opencode 1.18.33、Hermes <code>bddd22be</code> 经 OpenRouter 调 <code>openai/gpt-5-mini</code>。回复没写快照日期。未设温度、top-p、种子。opencode 和 Hermes 要 medium 推理，pi 不要。</p>
+  <p>参考 θ<sub>ref</sub> 来自脚本校准。pi 是最后一次读之后的估计（26,680 token）。opencode 是第一个完成设置（24,015），比脚本 onset 高 1 token。Hermes 扫上下文长度（137,514）。同一 20 个任务（种子 1–20）跑 0.5、0.8、1.25、2 倍 θ<sub>ref</sub>。看门狗：八个 epoch 没有新信息，或 60 次请求。主网格 13 次自锁里 12 次撞 epoch 上限，1 次撞请求上限。</p>
+  <figure>
+    <svg viewBox="0 0 980 460" width="980" height="460" role="img" aria-label="GPT-5-mini 在参考线下和线上的自锁次数">
+      <rect x="0" y="0" width="980" height="460" fill="#ffffff"/>
+      <text x="32" y="34" font-size="18" fill="#0f172a" font-weight="700">GPT-5-mini：pi 线下 11/40，同一家线上 0/40</text>
+      <text x="32" y="58" font-size="14" fill="#475569">每柱分母 40。柱高 8 像素 / 次。线下是 0.5 和 0.8 倍 θref，线上是 1.25 和 2 倍。三家阈值含义不同，不并成分母。</text>
+      <line x1="70" y1="340" x2="930" y2="340" stroke="#e2e8f0"/>
+      <rect x="100" y="252" width="56" height="88" fill="#be123c" stroke="#9f1239"/>
+      <text x="108" y="242" font-size="16" fill="#be123c" font-weight="700">11</text>
+      <text x="108" y="364" font-size="14" fill="#0f172a">pi</text>
+      <text x="100" y="382" font-size="14" fill="#0f172a">线下</text>
+      <rect x="200" y="340" width="56" height="0" fill="#047857" stroke="#065f46"/>
+      <text x="216" y="330" font-size="16" fill="#047857" font-weight="700">0</text>
+      <text x="208" y="364" font-size="14" fill="#0f172a">pi</text>
+      <text x="200" y="382" font-size="14" fill="#0f172a">线上</text>
+      <rect x="370" y="324" width="56" height="16" fill="#b45309" stroke="#92400e"/>
+      <text x="386" y="314" font-size="16" fill="#b45309" font-weight="700">2</text>
+      <text x="354" y="364" font-size="14" fill="#0f172a">opencode</text>
+      <text x="370" y="382" font-size="14" fill="#0f172a">线下</text>
+      <rect x="500" y="340" width="56" height="0" fill="#047857" stroke="#065f46"/>
+      <text x="516" y="330" font-size="16" fill="#047857" font-weight="700">0</text>
+      <text x="484" y="364" font-size="14" fill="#0f172a">opencode</text>
+      <text x="500" y="382" font-size="14" fill="#0f172a">线上</text>
+      <rect x="670" y="340" width="56" height="0" fill="#1d4ed8" stroke="#1e40af"/>
+      <text x="686" y="330" font-size="16" fill="#1d4ed8" font-weight="700">0</text>
+      <text x="662" y="364" font-size="14" fill="#0f172a">Hermes</text>
+      <text x="670" y="382" font-size="14" fill="#0f172a">线下</text>
+      <rect x="800" y="340" width="56" height="0" fill="#047857" stroke="#065f46"/>
+      <text x="816" y="330" font-size="16" fill="#047857" font-weight="700">0</text>
+      <text x="792" y="364" font-size="14" fill="#0f172a">Hermes</text>
+      <text x="800" y="382" font-size="14" fill="#0f172a">线上</text>
+      <text x="70" y="430" font-size="14" fill="#475569">Hermes 线下 0/40 自锁，40 次里 0 次做对（25 无答案，15 错）。</text>
+    </svg>
+    <figcaption>本稿图 B。<a href="https://arxiv.org/html/2612.29384">原文 §5.4</a>：线下 pi 11/40、opencode 2/40、Hermes 0/40（合计 13/120）；线上三家各 0/40。柱高 8 像素 / 次。θref 三家各测各的量，不并成分母。</figcaption>
+  </figure>
+  <p>pi 线上 40 次里 39 次做对，38 次一次请求里放下三份账本；没有任何一次超过两个 epoch 没有新信息。线下 21/40 做对，这 21 次里 20 次从未三份同屏，附录 F 写这 21 次也出现过 2 到 7 个 epoch 没有新信息。11 次自锁按看门狗停：读了再压，一到三步一次压缩，没有写（成功差和自锁差都 p&lt;0.001）。Hermes 十份账本：线下 40 次里 39 次压缩，0 次做对（25 无答案，15 错）；线上 40 次里 36 次从不压缩，23 次做对（p&lt;10<sup>−8</sup>）。opencode 在最后一次读之后还继续干，所以直到 1.25 θ<sub>ref</sub> 每次答之前都压。不压缩 14 次里 13 次对；压缩 66 次里 35 次对（p=0.02）。可用输入为零时，opencode 三次全自锁。</p>
+  <p>Codex CLI 0.159.2 另测 GPT-6-luna：声明窗口 8,000（在地板下面）两次都自锁；272k 窗口、压缩限额 4,000，每次工具步都压，三次都做完。</p>
+  <div class="note">冻结的外部监视器看新工具调用和新的「工具+参数」写入。K=3。留出设置上停掉全部 48 次脚本自锁，放过全部 48 次对照。自锁上转发 token 比无守卫少 86.8% 到 99.8%。开发里 28 次会压且能完成的对照放过 24 次；4 次 pi 历史带上沿被提前停。GPT-5-mini 硬模式：pi 参考线下 10/10 停，转发无守卫跑的 32% prompt token；那 10 个种子的无守卫跑是 6 成功、1 自锁、2 其他上限、1 错答。模型重新采样，停掉的那些会不会成功，原文写分不开。</div>
+</section>
+
+<section id="yours">
+  <h2><span>5</span>你的运行位</h2>
+  <p>稿件推断，不在原文检验里，也不进标题。压缩阈值、回复预留、尾巴预算是可配的。这篇的 onset 从源码和一次校准跑读出来，换文件个数或大小之前先登记。你的运行位如果只看「压缩有没有腾出空间」或「这次请求有没有成功」，对照的是 Hermes 每次都腾空、OpenClaw 成功回复清零：脚本仍转。</p>
+  <p>稿件推断。重复读、重复压缩、没有新写入，pi 上 GPT-5-mini 参考线下 11/40 转到停（0.5 和 0.8 倍 θ<sub>ref</sub> 合计，原文没拆哪一档）。同一批种子线上 0/40（1.25 和 2 倍）。评测如果只在远高于校准参考的窗口上跑，对照的是这家线上那 0/40，看不见这条缝。opencode 线下另有 2/40，Hermes 0/40 自锁但 0 次做对；三家 θ<sub>ref</sub> 各测各的量，不并成分母。</p>
+  <p>稿件推断。独立子目标把完成清单写进摘要，pi 上宽度 20 的反链完成 8 个之后在第 9 个自锁。链上 20 个都完成。技能记录如果把已做事项逐条塞回摘要，对照的是这条联合负载。</p>
+</section>
+
+<section id="miss">
+  <h2><span>6</span>这篇没测到的</h2>
+  <ul>
+    <li>预印本。export API published 2026-12-17T18:49Z。arXiv list/new 显示 Friday, 18 December 2026。本稿按预印本抄数。</li>
+    <li>脚本要原文同屏。pi 参考线下 GPT-5-mini 21 次成功里 20 次从未三份同屏。分页读没测。截断让文件永远到不了是另一种失败。</li>
+    <li>六家、两种脚本任务形状。仓库任务里 agent 自己发现哪些文件有用，这篇不估现场率。绝对 onset 默认每四字符一个 token。Hermes 系统提示带日期，换日把前一次 onset 挪了 2 token。</li>
+    <li>开发扫改过三条规则。OpenClaw 最初公式冲过 onset。OpenHands 模型扫到一半才完成。Codex 规则后来补了两个量；Codex 按登记预测计分，十次 miss 在登记低了 5 和 10 token 的边界上或刚上面。</li>
+    <li>GPT-5-mini 参考设置的记录写在试跑前，没有独立时间戳。试跑改了题难度和计分。温度、top-p、种子未设。每种子每设置一次。</li>
+    <li>议题语料：20 家公开跟踪器，2025-01-01 到 2026-09-30。类查询 37,104，规则过滤 6,011。语言模型筛成 2,452 条循环相关（2,365 簇；观察循环 2,147，求修 206，守卫误触发 99）。分层审计 60 条：宽口径精确率 85.0%，严口径 61.7%；2,452 不是确认的循环数，重试、重复调用、恢复类原文当上界。每万议题从 2025Q1 的 34.6 到 2026Q3 的 88.3。52 次守卫改动里 46 次随访至少三周可比，目标类型都还有用户报告；13/46 改动后率更低，14 次升超 25%，7 次降超 20%。守卫前后是观察对比，不进标题。</li>
+    <li>测试代码、容器、脚本模型和扫参由语言模型 agent 写和跑。onset 公式也由 agent 从源码推出。部分源码对照手编。</li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2><span>7</span>出处</h2>
+  <p>Xin Xu, Yuxiang Liu, Yang Liu, Jiayu Lu. Self-Induced Livelock in LLM Agent Harnesses. 预印本，<a href="https://arxiv.org/abs/2612.29384">arXiv:2612.29384v1</a>，export API published <time datetime="2026-12-17">2026-12-17</time>T18:49Z。<a href="https://arxiv.org/html/2612.29384">HTML</a>。<a href="https://arxiv.org/pdf/2612.29384">PDF</a>。§1 从摘要、§5.2 抄。§2 从 §1、§4.1–4.2、§5 引言抄。§3 从表 3、§5.1、§5.3 抄。§4 从 §5.4、§6.1 抄。§5 运行位是稿件推断，不进标题。</p>
+  <p>选题时扫过 OpenAI 新闻、Anthropic 新闻/研究、arXiv、HN、GitHub 发布页，这些页没打开进判断。X / Reddit 今日未覆盖。Product Hunt Cloudflare 拦截。</p>
+  <p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 RSI</a> 是谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 全景</a> 是增量在哪一层。<a href="/frontier/2026-11-03-kept-rule-still-violates.html">11-03</a> 写压缩之后规则还在仍违约。<a href="/frontier/2026-12-17-c1-answers-thirty-four.html">12-17</a> 写工具返回看起来正常就会答。本文写压缩阈值可以从源码预告脚本能不能做完：新文件数或大小上，登记预测对上 60/62。</p>
+</section>
+</main>
+</div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+</body>
+</html>

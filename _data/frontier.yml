@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "新文件数或大小上，登记预测对上 60/62"
+  date: "2026-12-18"
+  url: /frontier/2026-12-18-registered-sixty-of-sixty-two.html
+  summary: "一篇预印本把模型换成脚本：缺文件就读，文件齐了就写。六家已发布 harness。校准跑记下请求尺寸，作者自己提交预测后再换文件个数或大小：62 点里 60 点对上。pi、Hermes、opencode、OpenClaw、Codex 50/50。OpenHands 10/12，两次 miss 比 onset 低 1 和 5 个 token。GPT-5-mini 在脚本校准参考线下，pi 11/40 转到停，同一家线上 0/40。"
 - title: "C1 上八种配置合计静默作答 33.9%"
   date: "2026-12-17"
   url: /frontier/2026-12-17-c1-answers-thirty-four.html
