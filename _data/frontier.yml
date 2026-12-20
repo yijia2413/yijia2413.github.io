@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "旧回执标了过期，Llama 仍有 30/36 题按旧单位传参"
+  date: "2026-12-20"
+  url: /frontier/2026-12-20-expired-still-scales.html
+  summary: "一篇预印本让工具换单位，保留函数名和字段名。Llama-3.1-8B-Instruct 的 240 道英文合成题中，36 题通过筛选。保留三笔旧调用，首次调用按旧单位传参的有 30/36。给回执标过期，错的还是同样 30 题。把历史按新单位展示并注明来源，剩下 3/36，都在分改元的题上。"
 - title: "自评 7 分动手答的题上，答对 51%"
   date: "2026-12-19"
   url: /frontier/2026-12-19-rated-seven-fifty-one.html

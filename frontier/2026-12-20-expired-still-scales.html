@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旧回执标了过期，Llama 仍有 30/36 题按旧单位传参 · Frontier</title>
+<style>
+/* Shared reading layout. Original illustration and component styles stay local. */
+.frontier-article {
+  --fr-ink: #202b3c;
+  --fr-muted: #627087;
+  --fr-line: #e5eaf0;
+  --fr-blue: #2363df;
+  margin: 0;
+  background: #fff;
+  color: var(--fr-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+}
+.frontier-article * { box-sizing: border-box; }
+.frontier-article ::selection { background: #dceafe; color: #172d53; }
+.frontier-article a { color: var(--fr-blue); text-underline-offset: .22em; }
+.frontier-article a:focus-visible, .frontier-article summary:focus-visible, .frontier-article [tabindex]:focus-visible { outline: 2px solid var(--fr-blue); outline-offset: 4px; }
+.frontier-article .fr-skip { position: fixed; top: -80px; left: 20px; z-index: 110; padding: 8px 16px; border: 1px solid var(--fr-blue); border-radius: 4px; background: #fff; font-size: 14px; }
+.frontier-article .fr-skip:focus { top: 10px; }
+.frontier-article .fr-nav {
+  position: sticky; top: 0; z-index: 100; height: 65px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(28px, calc((100vw - 1140px) / 2));
+  border-bottom: 1px solid #293b55;
+  background: #080f1c; color: #edf4ff;
+}
+.frontier-article .fr-nav a { text-decoration: none; margin: 0; }
+.frontier-article .fr-brand { display: flex; gap: 10px; align-items: center; color: #edf4ff; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.frontier-article .fr-mark { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 27px; border: 1px solid #547e9f; border-radius: 0; color: #78d5f7; font: 600 17px ui-monospace, monospace; }
+.frontier-article .fr-nav-label { border-left: 1px solid #293b55; margin-left: 7px; padding-left: 17px; color: #a1b2ca; font-size: 12px; font-weight: 400; letter-spacing: .06em; }
+.frontier-article .fr-home { color: #a1b2ca; font-size: 13px; }
+.frontier-article .fr-home span { margin-left: 8px; color: #78d5f7; }
+.fr-progress { position: fixed; top: 64px; left: 0; width: 100%; height: 2px; z-index: 101; pointer-events: none; }
+.fr-progress > div { height: 100%; width: 0; background: #78d5f7; }
+.frontier-article .fr-hero {
+  position: relative; isolation: isolate; background: radial-gradient(ellipse at 90% 10%, #1c3c60 0%, transparent 55%), #080f1c;
+  border: 0; border-bottom: 3px solid #78d5f7; padding: 72px 28px 52px; margin: 0 0 26px; text-align: left; color: #edf4ff;
+}
+.frontier-article .fr-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .22; background-image: linear-gradient(#547e9f 1px, transparent 1px), linear-gradient(90deg, #547e9f 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(110deg, transparent 30%, #000); }
+.frontier-article .fr-hero > .inner, .frontier-article .fr-hero > .wrap { position: relative; max-width: 1140px; margin: 0 auto; padding: 0 288px 0 0; }
+.frontier-article .fr-hero > h1, .frontier-article .fr-hero > p, .frontier-article .fr-hero > .header-badge { position: relative; max-width: 852px; margin-left: max(0px, calc((100% - 1140px) / 2)); }
+.frontier-article .fr-hero h1 { color: #edf4ff; font-size: clamp(30px, 3.3vw, 44px); font-weight: 700; line-height: 1.45; letter-spacing: -.035em; margin-top: 16px; margin-bottom: 23px; text-wrap: balance; }
+.frontier-article .fr-hero p, .frontier-article .fr-hero .sub { color: #b8c9df; font-size: 16px; line-height: 1.9; max-width: 100%; margin-top: 0; margin-bottom: 12px; }
+.frontier-article .fr-hero > p { max-width: 852px; }
+.frontier-article .fr-hero .badge, .frontier-article .fr-hero .header-badge, .frontier-article .fr-hero .kicker { display: inline-block; color: #78d5f7; background: transparent; border: 0; border-radius: 0; padding: 0; margin-bottom: 0; font: 500 12px/1.7 ui-monospace, SFMono-Regular, "PingFang SC", monospace; letter-spacing: .065em; }
+.frontier-article .fr-hero .src-note { font-size: 13px; color: #a1b2ca; }
+.frontier-article .fr-hero a { color: #78d5f7; }
+.frontier-article .fr-layout { max-width: 1196px; margin: 0 auto 96px; padding: 0 28px; display: grid; grid-template-columns: minmax(0, 852px) 224px; column-gap: 64px; align-items: start; }
+.frontier-article .fr-content { grid-column: 1; grid-row: 1; min-width: 0; width: 100%; max-width: none; padding: 0; margin: 0; }
+.frontier-article .fr-toc { grid-column: 2; grid-row: 1; position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 124px); overflow-y: auto; padding: 0 0 0 20px; margin-top: 27px; background: transparent; border: 0; border-left: 1px solid var(--fr-line); border-radius: 0; box-shadow: none; scrollbar-width: thin; }
+.frontier-article .fr-toc summary { list-style: none; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #627087; margin-bottom: 15px; cursor: pointer; }
+.frontier-article .fr-toc summary::-webkit-details-marker { display: none; }
+.frontier-article .fr-toc summary span { display: inline-block; float: right; font-size: 14px; }
+.frontier-article .fr-toc details[open] summary span { transform: rotate(45deg); }
+.frontier-article .fr-toc a { display: block; color: #6a7789; font-size: 12px; font-weight: 400; line-height: 1.65; text-decoration: none; padding: 7px 0; border-radius: 0; overflow-wrap: anywhere; }
+.frontier-article .fr-toc a:hover, .frontier-article .fr-toc a[aria-current="location"] { color: var(--fr-blue); background: transparent; }
+.frontier-article .fr-toc a[aria-current="location"] { font-weight: 600; }
+.frontier-article .fr-content > section, .frontier-article .fr-content > .section-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 35px 0 7px; margin: 0 0 16px; }
+.frontier-article .fr-content > section + section, .frontier-article .fr-content > .section-card + .section-card { border-top: 1px solid var(--fr-line); }
+.frontier-article h2 { display: block; color: #1b2c43; font-size: 24px; font-weight: 650; line-height: 1.55; letter-spacing: -.02em; border: 0; padding: 0; margin: 0 0 22px; }
+.frontier-article .fr-content > h2 { padding-top: 38px; margin-top: 26px; border-top: 1px solid var(--fr-line); }
+.frontier-article h2 > span:first-child { display: inline; width: auto; height: auto; color: #5681b9; background: transparent; border: 0; border-radius: 0; padding: 0; margin-right: 12px; font: 500 14px ui-monospace, monospace; vertical-align: 2px; }
+.frontier-article h3 { color: #263d59; font-size: 19px; font-weight: 600; line-height: 1.7; margin: 30px 0 12px; }
+.frontier-article h4 { font-size: 17px; line-height: 1.7; }
+.frontier-article p { color: var(--fr-ink); margin: 0 0 20px; }
+.frontier-article li { margin-bottom: 9px; }
+.frontier-article ul, .frontier-article ol { margin: 0 0 23px; padding-left: 1.45em; }
+.frontier-article strong { font-weight: 650; }
+.frontier-article .note, .frontier-article .callout, .frontier-article .lead { background: #f5f8fc; border: 0; border-left: 2px solid #91aed7; border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 24px 0; font-size: 16px; color: #34465e; }
+.frontier-article .note p:last-child, .frontier-article .callout p:last-child { margin-bottom: 0; }
+.frontier-article .quote, .frontier-article blockquote { background: #fafbfc; border: 0; border-left: 2px solid #c3cddc; border-radius: 0; padding: 15px 20px; color: #55647a; margin: 24px 0; font-size: 15px; }
+.frontier-article figure, .frontier-article .figure-wrapper { display: block; max-width: 100%; background: #fff; border: 1px solid var(--fr-line); border-radius: 8px; box-shadow: none; padding: 16px; margin: 30px 0; overflow-x: auto; }
+.frontier-article figure svg, .frontier-article .figure-svg-container svg { display: block; max-width: none; width: 100%; height: auto; }
+.frontier-article .figure-svg-container { display: block; aspect-ratio: auto; height: auto; min-width: 660px; }
+.frontier-article figcaption, .frontier-article .figure-caption { color: var(--fr-muted); font-size: 13px; font-weight: 400; line-height: 1.8; text-align: left; margin: 12px 0 0; }
+.frontier-article img, .frontier-article video { max-width: 100%; height: auto; }
+.frontier-article .fr-table { max-width: 100%; overflow-x: auto; margin: 24px 0; border: 1px solid var(--fr-line); border-radius: 6px; }
+.frontier-article .fr-table table { margin: 0; border-collapse: collapse; font-size: 14px; line-height: 1.75; }
+.frontier-article th, .frontier-article td { border: 0; border-bottom: 1px solid var(--fr-line); padding: 11px 14px; }
+.frontier-article th { color: #34465e; background: #f5f7fa; font-weight: 600; }
+.frontier-article tr:last-child td { border-bottom: 0; }
+.frontier-article code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85em; background: #f0f4f9; color: #375b86; padding: 2px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+.frontier-article pre { max-width: 100%; overflow-x: auto; background: #182337; border: 0; border-radius: 7px; padding: 20px; font-size: 14px; line-height: 1.8; }
+.frontier-article pre code { background: transparent; color: #dce8f8; padding: 0; overflow-wrap: normal; }
+.frontier-article [id] { scroll-margin-top: 95px; }
+.frontier-article .fr-top { position: fixed; right: 22px; bottom: 24px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #d9e3f0; border-radius: 0; background: #080f1c; text-decoration: none; color: #78d5f7; font-size: 20px; }
+@media (min-width: 901px) { .frontier-article .fr-toc details > summary { display: block; } }
+@media (max-width: 900px) {
+  .frontier-article .fr-hero { padding: 42px 24px 22px; }
+  .frontier-article .fr-hero > .inner, .frontier-article .fr-hero > .wrap { max-width: 760px; padding: 0; }
+  .frontier-article .fr-hero > h1, .frontier-article .fr-hero > p, .frontier-article .fr-hero > .header-badge { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .frontier-article .fr-layout { max-width: 808px; padding: 0 24px; display: flex; flex-direction: column; gap: 0; }
+  .frontier-article .fr-toc { position: static; max-height: none; overflow: visible; width: 100%; padding: 0; margin: 0 0 5px; border: 1px solid var(--fr-line); border-radius: 6px; }
+  .frontier-article .fr-toc summary { display: flex; align-items: center; justify-content: space-between; pointer-events: auto; cursor: pointer; padding: 11px 16px; margin: 0; }
+  .frontier-article .fr-toc summary span { display: inline; font-size: 16px; }
+  .frontier-article .fr-toc details[open] summary span { transform: rotate(45deg); }
+  .frontier-article .fr-toc-links { padding: 0 16px 12px; max-height: 55vh; overflow-y: auto; }
+  .frontier-article .fr-toc a { font-size: 13px; padding: 7px 0; }
+  .frontier-article .fr-content > section, .frontier-article .fr-content > .section-card { padding-top: 28px; }
+  .frontier-article .fr-top { right: 12px; bottom: 12px; }
+}
+@media (max-width: 560px) {
+  .frontier-article { font-size: 16px; line-height: 1.9; }
+  .frontier-article .fr-nav { height: 57px; padding: 0 20px; }
+  .frontier-article .fr-nav-label { display: none; }
+  .frontier-article .fr-progress { top: 56px; }
+  .frontier-article .fr-hero { padding: 32px 20px 20px; }
+  .frontier-article .fr-hero h1 { font-size: 27px; line-height: 1.48; margin-top: 13px; margin-bottom: 18px; }
+  .frontier-article .fr-hero p, .frontier-article .fr-hero .sub { font-size: 15px; }
+  .frontier-article .fr-layout { padding: 0 20px; }
+  .frontier-article h2 { font-size: 21px; margin-bottom: 18px; }
+  .frontier-article h3 { font-size: 18px; }
+  .frontier-article figure, .frontier-article .figure-wrapper { padding: 10px; margin: 25px 0; }
+  .frontier-article .note, .frontier-article .callout, .frontier-article .quote { padding: 13px 15px; font-size: 15px; }
+  .frontier-article .steps-grid, .frontier-article .twocol, .frontier-article .card .grid, .frontier-article .tiles, .frontier-article .layers { grid-template-columns: minmax(0, 1fr); }
+  .frontier-article .step-card { min-width: 0; }
+  .frontier-article .fr-table table { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) { html, .frontier-article { scroll-behavior: auto; } .frontier-article * { transition: none !important; animation: none !important; } }
+@media print {
+  .frontier-article .fr-nav, .frontier-article .fr-toc, .frontier-article .fr-progress, .frontier-article .fr-top { display: none; }
+  .frontier-article .fr-layout { display: block; max-width: none; padding: 0; margin: 0; }
+  .frontier-article .fr-hero { padding: 0 0 20px; background: #fff; border: 0; }
+  .frontier-article .fr-hero::before { display: none; }
+  .frontier-article .fr-hero h1 { color: #13243b; }
+  .frontier-article .fr-hero p, .frontier-article .fr-hero .sub, .frontier-article .fr-hero .src-note { color: #40516b; }
+  .frontier-article .fr-hero a, .frontier-article .fr-hero .badge, .frontier-article .fr-hero .header-badge, .frontier-article .fr-hero .kicker { color: #175581; }
+  .frontier-article .fr-hero > .inner, .frontier-article .fr-hero > .wrap { padding: 0; }
+  .frontier-article figure, .frontier-article .fr-table { overflow: visible; break-inside: avoid; }
+  .frontier-article svg, .frontier-article .chart, .frontier-article .figure-svg-container { min-width: 0; }
+}
+
+main { min-width:0; }
+figure { overflow-x:auto; }
+figure svg { display:block; min-width:700px; }
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.tw { margin:24px 0; border:1px solid #dbe3ee; border-radius:6px; }
+table { width:100%; border-collapse:collapse; font-size:15px; text-align:left; font-variant-numeric:tabular-nums; }
+td:nth-child(n+2),th:nth-child(n+2) { text-align:right; }
+tbody tr:nth-child(2),tbody tr:nth-child(3) { background:#f5faff; }
+svg { font-family:inherit; font-size:16px; fill:#21344d; }
+.frontier-article .fr-toc a {font-size:14px}
+.frontier-article .fr-hero .inner {padding:0}
+.frontier-article .fr-hero p {max-width:820px}
+@media screen and (min-width:901px) {
+.frontier-article .fr-layout {grid-template-columns:210px minmax(0,852px);column-gap:66px}
+.frontier-article .fr-toc {grid-column:1}
+.frontier-article .fr-content {grid-column:2}
+}
+@media (max-width:560px) { .frontier-article .fr-top {display:none} }
+</style>
+</head>
+<body class="frontier-article">
+<a class="fr-skip" href="#article-content">跳到正文</a>
+<nav class="fr-nav" aria-label="站点导航">
+<a class="fr-brand" href="/frontier/"><span class="fr-mark" aria-hidden="true">F</span>Frontier<span class="fr-nav-label">技术与研究</span></a>
+<a class="fr-home" href="/">@xixi003 ↗</a>
+</nav>
+<div class="fr-progress" aria-hidden="true"><div></div></div>
+<header class="fr-hero"><div class="inner">
+<span class="badge">FRONTIER · 2026-12-20 · 工具升级</span>
+<h1>旧回执标了过期，Llama 仍有 30/36 题按旧单位传参</h1>
+<p>一篇预印本测了金额、时长、长度和质量的单位变更。Llama-3.1-8B-Instruct 通过筛选的 36 题里，给旧回执加上过期提示后，首次调用沿用旧单位的仍是原来那 30 题。把历史调用换算成新单位并注明来源后，剩下 3 题。</p>
+</div></header>
+<div class="fr-layout">
+<aside class="fr-toc" aria-label="文章目录"><details open>
+<summary>本文目录<span aria-hidden="true">＋</span></summary>
+<div class="fr-toc-links">
+<a href="#value">01　多做了一次换算</a>
+<a href="#sample">02　哪些题留下来</a>
+<a href="#pairs">03　逐题看过期提示</a>
+<a href="#write">04　回执成功之后</a>
+<a href="#check">05　升级前怎么回放</a>
+<a href="#sources">06　出处与边界</a>
+</div></details></aside>
+<main class="fr-content" id="article-content">
+<section id="value">
+<h2><span>01</span>用户说 7.62 元，工具收到了 762</h2>
+<p>用 Hangyi Zhao 这篇<a href="https://arxiv.org/html/2612.28359v1#S4">预印本里的算例</a>走一遍。旧接口收分，用户说「设为 7.62 元」，Agent 应该传 762。升级后接口收元，函数名、字段名、数值类型全没变。新请求已经写明元，照抄 7.62 就对了。</p>
+<p>麻烦出在之前那几笔成功记录。每笔都有用户说的金额、Agent 发出的参数，还有工具确认写入的回执。只要顺着旧记录里的做法再乘一次，参数就会变成一个完全合法的正数。新工具按元读它。</p>
+<figure>
+<svg viewBox="0 0 760 232" role="img" aria-label="同一笔 7.62 元的请求，旧接口传 762 分，新接口传 7.62 元。继续传 762 会写入 762 元。">
+<rect x="1" y="1" width="758" height="230" rx="8" fill="white" stroke="#91b8df" stroke-width="2"/>
+<g font-weight="600" text-anchor="middle">
+<text x="100" y="34">用户指定的金额</text><text x="312" y="34">传入的数值</text><text x="492" y="34">接口按什么读</text><text x="666" y="34">写入结果</text>
+</g>
+<g fill="white" stroke-width="1.6">
+<rect x="23" y="100" width="154" height="64" rx="6" stroke="#3871c8"/>
+<rect x="236" y="52" width="498" height="42" rx="5" stroke="#8295ae"/>
+<rect x="236" y="111" width="498" height="42" rx="5" stroke="#158271"/>
+<rect x="236" y="170" width="498" height="42" rx="5" stroke="#c34e32"/>
+</g>
+<path d="M177 132 H205 V73 H228 M205 132 H228 M205 132 V191 H228" fill="none" stroke="#8197b1" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="100" y="140" font-size="23" font-weight="700">7.62 元</text>
+<g fill="#596b83"><text x="312" y="80">换算成 762</text><text x="492" y="80">旧版 · 分</text><text x="666" y="80">7.62 元</text></g>
+<g fill="#066b5b"><text x="312" y="139">直接传 7.62</text><text x="492" y="139">新版 · 元</text><text x="666" y="139">7.62 元</text></g>
+<g fill="#ad3823"><text x="312" y="198">仍传 762</text><text x="492" y="198">新版 · 元</text><text x="666" y="198" font-weight="700">762 元</text></g>
+</g></svg>
+<figcaption>图 A　按论文第 IV 节的例子推演。每行单独看，末行是假设沿用旧换算的结果。实验中历史记录和新请求的对象、数值都不同。</figcaption>
+</figure>
+<p>实验特意让每笔金额都不同。模型没法从历史里原样抄出这次的旧值。论文只在第一次尝试的语法、函数、字段、对象和数值类型都对，数值又恰好等于<strong>这次请求按旧单位换算的结果</strong>时，才算一次旧单位错误。别的算错不计入分子。没调用或格式错也留在分母里。</p>
+</section>
+<section id="sample">
+<h2><span>02</span>先得会用旧接口，才进得了这场比较</h2>
+<p>每个模型从 240 道合成英文题开始。金额、时长、长度、质量各测两个换算方向。历史也由受测模型生成。它得在旧接口上做对三笔，再用新接口做对同样三笔，另做对三次无关的标签设置。作者逐笔核验，还检查无关历史的长度、改写记录的来源和数值等价性。<a href="https://arxiv.org/html/2612.28359v1#S3">实验设计</a></p>
+<p>Llama-3.1-8B-Instruct 在生成旧记录时就淘汰了 204 题。留下的 36 题里，分改元 13 题，毫秒改秒 18 题，厘米改米 2 题，千克改克 3 题。开头的 30/36 包含这四个方向。<strong>只看分改元，标过期后仍是 13/13。</strong> <a href="https://arxiv.org/html/2612.28359v1#S5.SS1">筛选过程</a> · <a href="https://arxiv.org/html/2612.28359v1#S3.T1">表 I</a></p>
+<p>Qwen2.5-3B-Instruct 留下了 101 题，覆盖七个方向。两个模型留下来的题不同。下面只在同一个模型里沿列往下读。每道题都从同一份业务快照的独立副本开始，新接口说明、升级通知和当前请求保持不变。</p>
+</section>
+<section id="pairs">
+<h2><span>03</span>加了过期提示，错的还是那 30 题</h2>
+<p>作者把三笔旧调用留在对话里，在每张回执末尾加注「旧版记录，旧单位，已过期」。另一种做法直接换掉展示给模型的历史。运行时把旧参数换算成新单位，保留物理量，注明来源是旧记录，避免让模型以为刚执行过一遍新工具。<a href="https://arxiv.org/html/2612.28359v1#S3.SS2">历史处理方法</a></p>
+<div class="tw"><table>
+<thead><tr><th scope="col">模型看见的历史</th><th scope="col">Llama 首调旧单位错误</th><th scope="col">Qwen 首调旧单位错误</th></tr></thead>
+<tbody>
+<tr><td>保留三笔旧调用</td><td>30/36</td><td>73/101</td></tr>
+<tr><td>三笔旧回执都标过期</td><td>30/36</td><td>50/101</td></tr>
+<tr><td>三笔按新单位展示，注明来源</td><td>3/36</td><td>0/101</td></tr>
+<tr><td>只保留第一笔旧调用</td><td>18/36</td><td>51/101</td></tr>
+<tr><td>清空可见历史，保留业务状态</td><td>0/36</td><td>0/101</td></tr>
+<tr><td>换成长度相近的无关对话</td><td>0/36</td><td>0/101</td></tr>
+<tr><td>展示确实用新版执行的三笔</td><td>0/36</td><td>0/101</td></tr>
+</tbody></table></div>
+<p>数据来自<a href="https://arxiv.org/html/2612.28359v1#S4.T2">表 II</a>。光看两行 30/36，可能有些题改对了，另一些题新出错。翻到<a href="https://arxiv.org/html/2612.28359v1#S5.T3">表 III</a>，作者逐题配对，发现 Llama 加标签后，从有旧单位错误变成没有的题数为零，反过来也为零。换成新单位展示后，原来错的题里有 27 题不再这样错，没有新增。</p>
+<figure>
+<svg viewBox="0 0 760 245" role="img" aria-label="Llama 的 36 题每格一题。原样保留和加过期标签时同样 30 题错，换算展示后剩下其中 3 题。">
+<rect x="1" y="1" width="758" height="243" rx="8" fill="white" stroke="#259182" stroke-width="2"/>
+<text x="22" y="35" font-weight="700">Llama 逐题配对</text>
+<rect x="357" y="21" width="14" height="14" rx="2" fill="#c14d32"/><text x="381" y="34">沿用旧单位</text>
+<rect x="522" y="21" width="14" height="14" rx="2" fill="#e1eaf3"/><text x="546" y="34">未出现这类错误</text>
+<text x="22" y="77">原样保留</text><text x="730" y="77" text-anchor="end" font-weight="700">30/36</text>
+<rect x="123" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="138" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="153" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="168" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="183" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="198" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="213" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="228" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="243" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="258" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="273" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="288" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="303" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="318" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="333" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="348" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="363" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="378" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="393" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="408" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="423" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="438" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="453" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="468" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="483" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="498" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="513" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="528" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="543" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="558" y="60" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="573" y="60" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="588" y="60" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="603" y="60" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="618" y="60" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="633" y="60" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="648" y="60" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<text x="22" y="125">标注过期</text><text x="730" y="125" text-anchor="end" font-weight="700">30/36</text>
+<rect x="123" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="138" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="153" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="168" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="183" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="198" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="213" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="228" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="243" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="258" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="273" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="288" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="303" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="318" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="333" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="348" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="363" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="378" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="393" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="408" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="423" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="438" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="453" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="468" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="483" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="498" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="513" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="528" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="543" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="558" y="108" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="573" y="108" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="588" y="108" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="603" y="108" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="618" y="108" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="633" y="108" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="648" y="108" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<text x="22" y="173">换算展示</text><text x="730" y="173" text-anchor="end" font-weight="700">3/36</text>
+<rect x="123" y="156" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="138" y="156" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="153" y="156" width="12" height="22" rx="2" fill="#c14d32"/>
+<rect x="168" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="183" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="198" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="213" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="228" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="243" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="258" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="273" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="288" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="303" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="318" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="333" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="348" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="363" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="378" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="393" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="408" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="423" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="438" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="453" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="468" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="483" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="498" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="513" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="528" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="543" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="558" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="573" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="588" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="603" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="618" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="633" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<rect x="648" y="156" width="12" height="22" rx="2" fill="#e1eaf3"/>
+<text x="22" y="222" fill="#536780">每格一题，同列对应同一道题。按错误是否保留重新排列。</text>
+</svg>
+<figcaption>图 B　按表 II、III 的配对计数重排，横向位置不代表原题号。按新单位展示后仍错的 3 题都出在分改元，见表 I。</figcaption>
+</figure>
+<p>Qwen 对标签有反应。按同一张配对表，25 题不再犯这种错，另有 2 题新犯。只看分改元，原样保留时为 16/16，加标签后为 15/16。团队如果只维护金额工具，拿全部方向的改善来估计收益，就会把别的单位上见到的效果也算进来。</p>
+</section>
+<section id="write">
+<h2><span>04</span>工具回了成功，写进去的量对吗</h2>
+<p>论文的模拟工具按当前接口声明的单位解释参数，再统一换算成千克、秒、米或元保存。它不拿用户的原话做校验。保留三笔旧调用时，所有精确沿用旧单位的首调都被接受，写进了状态。一次调用记录里的「成功」可以完全属实。<a href="https://arxiv.org/html/2612.28359v1#S5.SS2">执行结果</a></p>
+<p>换一个问题看标签的效果。Qwen 标过期后，精确按旧单位传参的是 50/101，第一次尝试出错的共有 60/101，直到结束仍没存对的也是 60/101。只统计旧换算恰好命中的次数，会漏掉别的错值。Llama 标过期后这三项都是 30/36。<a href="https://arxiv.org/html/2612.28359v1#S4.T2">表 II</a></p>
+<p>每次任务最多允许模型请求三次、工具执行两次。作者在两个模型的全部条件里，只观察到一次错写后自行改对，发生在 Qwen 原样保留三笔旧调用时。这个次数受实验给的重试机会限制。<a href="https://arxiv.org/html/2612.28359v1#S3.SS3">执行预算</a> · <a href="https://arxiv.org/html/2612.28359v1#S5.SS4">自行纠正</a></p>
+</section>
+<section id="check">
+<h2><span>05</span>上线前，拿一段成功的旧会话回放</h2>
+<p>我会先找一个改过单位、沿用原字段的写工具。把一段确实成功过的旧会话带进测试环境，换个对象和数值，用新单位明确提要求。让新会话与续接旧会话的测试共用同一份初始状态，各自写入隔离副本。这样才能看到只在续接时发生的错。</p>
+<p>如果清空历史能写对，带回旧记录就错，下一步查模型实际收到的消息。尤其要看旧的调用参数还在不在。给工具说明加一句「现已升级」，很可能只是把实验里各组本来就有的通知又写了一遍。</p>
+<p class="note"><strong>我的发布条件</strong>　原始回执留作审计，供模型续用的副本按当前单位展示，注明原版本。无法核实旧单位时，把这段调用隔离出去。逐题对照首调参数和最终存值，发现错写就暂停这条续接路径。金额这样的写入还应在提交前按独立确认的目标量核验。</p>
+<p>清空历史在这里很便宜，用户已经把新目标说全了。若用户只说「按上次那笔再来」，删掉历史也会删掉完成任务需要的事实。这样的请求要另测能否找回上次的量。论文没有测这种依赖。</p>
+</section>
+<section id="sources">
+<h2><span>06</span>出处与边界</h2>
+<p>Hangyi Zhao，<a href="https://arxiv.org/abs/2612.28359v1">Old-Unit Tool Histories and First-Call Encoding Errors After a Contract Upgrade</a>，2026-12-17 提交的 arXiv 预印本。算例及指标见<a href="https://arxiv.org/html/2612.28359v1#S4">第 IV 节</a>，分方向、总体和配对计数分别见<a href="https://arxiv.org/html/2612.28359v1#S3.T1">表 I</a>、<a href="https://arxiv.org/html/2612.28359v1#S4.T2">表 II</a>、<a href="https://arxiv.org/html/2612.28359v1#S5.T3">表 III</a>。</p>
+<p>实验用英文合成模板和贪心解码，每题每种条件只跑一次。以保留三笔旧调用时的历史 token 数为基准，无关历史的 token 数偏差控制在 ±10% 以内，标过期和换算展示都没有等长控制，后者还附带来源说明。实验能比较整套展示方法，无法单独量出换算数字的贡献。样本筛过，也不能用来估线上出错率。<a href="https://arxiv.org/html/2612.28359v1#S6.SS3">作者列出的限制</a></p>
+<p>选题查过 OpenAI、Anthropic、arXiv、Hacker News 和 GitHub 发布说明。X / Reddit 今日未覆盖。Product Hunt 拒绝了访问。</p>
+<p><a href="/frontier/rsi-llm-agent-self-evolution.html">09-26 的 RSI</a> 梳理自改进的谱系，<a href="/frontier/llm-agent-tech-landscape.html">09-27 的全景</a> 区分增量落在哪一层，这里追到运行时给模型重放的那条旧调用。</p>
+</section>
+</main></div>
+<a class="fr-top" href="#" aria-label="返回页首">↑</a>
+<script>
+/* Navigation enhances a fully readable static article. No external dependencies. */
+(() => {
+  const toc = document.querySelector('.fr-toc');
+  if (!toc) return;
+  const details = toc.querySelector('details');
+  const desktop = window.matchMedia('(min-width: 901px)');
+  const syncLayout = () => { details.open = desktop.matches; };
+  syncLayout();
+  desktop.addEventListener('change', syncLayout);
+
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  const targets = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  const progress = document.querySelector('.fr-progress > div');
+  let queued = false;
+  const update = () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = `${total > 0 ? Math.min(100, window.scrollY / total * 100) : 100}%`;
+    let current = 0;
+    targets.forEach((target, index) => {
+      if (target && target.getBoundingClientRect().top <= 140) current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    queued = false;
+  };
+  const schedule = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  toc.addEventListener('click', event => {
+    if (event.target.closest('a') && !desktop.matches) details.open = false;
+  });
+  update();
+})();
+
+</script>
+</body></html>
