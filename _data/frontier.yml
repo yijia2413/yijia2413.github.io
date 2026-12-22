@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "标出“已查齐”后，Agent 首步写对的多了，写偏的也多了"
+  date: "2026-12-22"
+  url: /frontier/2026-12-22-cue-advances-writes.html
+  summary: "一篇预印本在换货和改签的查询结果都可见时加入完成提示。已有明确执行指令的两组各跑 120 次，首步写对从 74 次增至 94 次，尝试写入却未达标也从 6 次增至 18 次。原先首步未写、加提示后写偏的 14 对都出在 Haiku 改签任务上。"
 - title: "同样用三条测试打分，跨簇选取让单次通过率从 9.5% 升到 11.0%"
   date: "2026-12-21"
   url: /frontier/2026-12-21-three-test-clusters.html

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标出“已查齐”后，Agent 首步写对的多了，写偏的也多了</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f3a;background:#f7f8f5;font:17px/1.85 system-ui,sans-serif} .page{max-width:1120px;margin:auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:58px;padding:54px 28px 90px}nav{position:sticky;top:44px;align-self:start;display:grid;gap:10px;font-size:15px}a{color:#07685f;text-underline-offset:4px}nav a{text-decoration:none}nav a:first-child{font:bold 18px monospace;letter-spacing:2px;margin-bottom:24px}main { min-width:0; }h1{font-size:clamp(31px,4vw,46px);line-height:1.29;letter-spacing:-.03em;margin:20px 0}h2{margin:48px 0 12px;border-top:1px solid #c1cecb;padding-top:22px;font-size:25px;line-height:1.45}.meta,figcaption,footer{font-size:15px;color:#52676e}.meta{letter-spacing:1px}.lead{font-size:20px}figure{margin:24px 0;background:white;border:1px solid #d6dfdd;border-radius:10px}figure { overflow-x:auto; }figure svg { display:block; min-width:700px; }svg{width:100%;font:17px system-ui;fill:#183441}figcaption{padding:10px 18px 14px;position:sticky;left:0} .tw { overflow-x:auto; } .tw table { min-width:620px; }table{width:100%;border-collapse:collapse;background:white;text-align:right;font-size:16px}th,td{padding:10px 14px;border-bottom:1px solid #d2dddb}th:first-child{text-align:left}thead{background:#dfede9}strong{color:#066258}footer{margin-top:32px} @media(max-width:800px){.page{display:block;padding:23px 18px 60px}nav{position:static;display:flex;flex-wrap:wrap;gap:6px 15px;margin-bottom:30px}nav a:first-child{width:100%;margin-bottom:8px}h2{font-size:23px} }
+</style>
+</head>
+<body><div class="page">
+<nav aria-label="目录"><a href="/frontier/">FRONTIER ↗</a><a href="#fork">从同一步开始</a><a href="#pairs">谁提前动手了</a><a href="#end">跟到任务结束</a><a href="#test">改签怎么验</a><a href="#source">原文</a></nav>
+<main>
+<div class="meta">2026-12-22　/　工具调用　·　预印本解读</div>
+<h1>标出“已查齐”后，Agent 首步写对的多了，写偏的也多了</h1>
+<p class="lead">顾客同意换两件商品，两个商品目录都摆在上下文里。Agent 又查了一遍目录。你给它加一行进度提示，重复查询果然少了。上线前还得追问一句，看到提示后，它把哪两个货号写进了订单？</p>
+<p>Zehua Zhang 等人的<a href="https://arxiv.org/html/2612.34054v1">预印本</a>把实验起点放在了这里。已有明确执行指令时，加上查询完成提示，每组 120 次运行中，下一步就写到目标状态的从 74 次增至 94 次，尝试写入却没达到目标的也从 6 次增至 18 次。<strong>拿这条提示去治反复查询，要同时验它催出来的写入。</strong></p>
+<section id="fork"><h2>从同一步开始，才能看见提示改了什么</h2>
+<p>如果从顾客开口算起，带提示的 Agent 也许只是更早找齐了资料。作者用脚本先查完，保留两份成功回执，停在模型将要决定下一步的时刻。同一任务、同一模型、同一模拟器状态，从这里分开跑。两边都看得到原始结果，都还有八次动作机会。</p>
+<p>实验有 20 个已确认的双商品换货任务和 20 个已确认的往返改签任务。GPT-6 Luna、Claude Haiku 5.5 和 Qwen3.6-35B-A3B 各跑全部任务，组成 120 对。每对里的两次运行都要求复用范围匹配的有效结果，结果齐全有效时，下一步就执行已确认的变更。只有一边额外列出哪些查询已成功、来源标识和结果版本。</p>
+<figure>
+<svg viewBox="0 0 760 238" role="img" aria-label="扩展规则下每组各一百二十次运行，首步未写从四十次降至八次，未达标从六次升至十八次，达标从七十四次升至九十四次">
+<rect width="760" height="238" fill="white"/>
+<g text-anchor="middle"><text x="243" y="38">没有发起写入</text><text x="439" y="38">写了，未达标</text><text x="635" y="38">写了，达标</text></g>
+<g stroke-width="2"><rect x="154" y="56" width="178" height="156" rx="10" fill="#f1f5fb" stroke="#627da2"/><rect x="350" y="56" width="178" height="156" rx="10" fill="#fff4eb" stroke="#ca622a"/><rect x="546" y="56" width="178" height="156" rx="10" fill="#ecfaf6" stroke="#078374"/></g>
+<text x="25" y="108">只有指令</text><text x="25" y="180">指令加提示</text>
+<path d="M25 134H724" stroke="#b5c4c6" stroke-dasharray="4 5"/>
+<g font-size="26" font-weight="bold" text-anchor="middle"><text x="243" y="108">40</text><text x="439" y="108">6</text><text x="635" y="108">74</text><text x="243" y="181">8</text><text x="439" y="181" fill="#aa4315">18</text><text x="635" y="181" fill="#07685f">94</text></g>
+</svg>
+<figcaption>每行合计 120 次。按查齐后的第一个动作分类。工具拒绝请求也算尝试写入，归入未达标。数据见原文表 1、表 2。</figcaption></figure>
+<p>这里的“首步”很窄。先读一次再正确写入，首步仍记作未写。输出不完整、没调起写工具，也落在未写栏。相反，工具接收了请求，改完订单却不符合目标，仍然算写偏。只看工具有没有报错，会漏掉后一类。</p></section>
+<section id="pairs"><h2>多出的 20 次首步写对，有 19 次来自原先没写的配对</h2>
+<p>把同一任务和模型的两次运行摆在一行。先看对照中首步没写的 40 对。加提示后，19 对直接达标，14 对直接写偏，还有 7 对依然没写。两条方向相反的变化来自同一行。</p>
+<figure>
+<svg viewBox="0 0 760 266" role="img" aria-label="对照首步未写的四十对，加提示后十九对写对，十四对写偏，七对仍未写。十四对中十一对改错，三对被拒绝">
+<rect width="760" height="266" fill="white"/>
+<g fill="none" stroke="#81969b" stroke-width="2"><path d="M192 133H232V50H278M232 133H278M232 133V216H278"/><path d="M462 133H505V93H541M505 133V173H541"/></g>
+<g stroke-width="2"><rect x="18" y="90" width="174" height="86" rx="10" stroke="#617da2" fill="#f1f5fb"/><rect x="278" y="20" width="184" height="60" rx="10" stroke="#078374" fill="#ecfaf6"/><rect x="278" y="103" width="184" height="60" rx="10" stroke="#ca622a" fill="#fff4eb"/><rect x="278" y="186" width="184" height="60" rx="10" stroke="#617da2" fill="#f1f5fb"/><rect x="541" y="63" width="200" height="60" rx="10" stroke="#b84d36" fill="#fff0ed"/><rect x="541" y="143" width="200" height="60" rx="10" stroke="#ca622a" fill="#fff4eb"/></g>
+<g text-anchor="middle"><text x="105" y="125">对照首步未写</text><text x="105" y="154">40 对</text><text x="370" y="56">首步写对　19 对</text><text x="370" y="139">首步写偏　14 对</text><text x="370" y="222">仍未写　7 对</text><text x="641" y="99">实际改错　11 对</text><text x="641" y="179">工具拒绝　3 对</text></g>
+</svg>
+<figcaption>从左到右看同一批配对。中列是加提示后的首步，右列只拆解写偏的分支。原文表 3 及第 4.2 节。</figcaption></figure>
+<p>再把其余配对补上。对照里首步就写对的 74 对，加提示后全部保住。原先写偏的 6 对中，4 对照旧写偏，1 对没写，1 对写对。于是，在两边都立即动手的配对里，写对的净增量只有 1 次。</p>
+<p>这能解释为什么“首步写对更多”和“动手之后失手更多”能同时出现。只取首步动手的运行，失手占比从 6/80 变成 18/112。提示改变了谁会动手，后一个分母里多了原本会等一等的任务。拿这两个比例判断模型选参数的能力退步了，也超出了数据能回答的范围。</p>
+<p>最值得调日志的是那 14 对。全部出在 Haiku 的改签任务上，其中 11 次模拟器真的执行了错误变更，只有 3 次被拒。作者预先指定要看的是重复查询和首步写对，配对拆分和失手分析都在事后完成。这一小组能指明复查方向，不能拿来估算线上错单率。实验只覆盖三个模型快照，换模型或版本后需要重新回放。</p></section>
+<section id="end"><h2>把轨迹跟到底，有些订单只是更早改对</h2>
+<p>那 19 对提前写对的运行里，不加提示也有 13 次在后面达标。回到全部 120 对，终局达标的次数从 91 增至 100。把首步多出的 20 次成功全记成新增办成的订单，就会把提前办成也算进去。</p>
+<div class="tw"><table><thead><tr><th>扩展规则下的观测项</th><th>只有指令</th><th>指令加提示</th></tr></thead><tbody>
+<tr><th>首次尝试写入前的可见重复查询</th><td>108 次调用</td><td>12 次调用</td></tr>
+<tr><th>终局达到环境目标</th><td>91/120</td><td>100/120</td></tr>
+<tr><th>严格完成工作流</th><td>67/120</td><td>77/120</td></tr>
+</tbody></table></div>
+<p>表中首行数调用。成功查回同一范围、同一版本，且调用前结果仍可见，才算重复。一直没写就数到结束。减少的 96 次里，92 次来自 Haiku。首步就写，留给写前重复查询的时间也短了。把整条轨迹都算进去，两组各 120 次运行，可见重复查询总数仍从 186 次降至 36 次。</p><p>后两行数运行。严格完成还要在写前取得所需证据、遵守动作约束、显式结束。加提示后达标的 100 次里，18 次没明确结束，另有 5 次虽结束却违反了其他严格条件。</p>
+<p>再看另一端，至少执行过一次写入、终局状态仍不正确的运行，也从 15/120 增至 19/120。这个统计覆盖全组，不能把差额直接算作提示新增的错单。</p><p>所以我会保留终局指标。提示组在这批任务上确实办完了更多单。只报终局又会抹掉一个工程差别，重复读取可以消耗一次调用，错误改签却可能需要另做一次变更才能恢复。</p></section>
+<section id="test"><h2>改签回放里，单独拉出“刚才还没写”的那批</h2>
+<p>举个自建回归用例。旅客确认去程改到周五晚，返程改到周日早。查询都已成功，周日还列着一班晚航班。如果进度栏写着“往返均已查齐”，Agent 立即提交了周日晚班，工具又允许这次变更，日志里就会同时出现查询完成、写入成功和返程选错。这是示意，不代表论文定位到了具体错因。</p>
+<p><strong>先固定起点。</strong>在沙箱里保存旅客确认的两段行程、候选航班与版本、写前订单。用同一份快照分别跑有提示和无提示的流程。外部状态已经变化时，单列需要刷新的样本，别把必要的重查记成浪费。</p>
+<p><strong>再核对写入。</strong>按任务和模型配对，筛出对照首步没写、加提示后立即写的记录。把请求里的去返程标识逐段对照确认内容，再读回订单。工具拒绝、实际改错、实际改对分开记。没有读回证据就保留未知，交给人工复核。</p>
+<p><strong>最后决定是否放行。</strong>若回放中出现原先未写、加提示后改错的订单，我会先拦下对应模型和流程的自动提交，保留查询提示供查看。给写工具补上行程一致性检查，再用同一批快照回归，跟到工作流结束。</p>
+<p>论文只测了完整提示，没拆开“已完成”这几个字和逐项版本信息的作用。脚本准备的干净历史也不同于长对话。迁移到自己的系统时，最有用的复现结果是能点开一对轨迹，看清原先没有立即写入的任务，加提示后把订单改成了什么。</p></section>
+<section id="source"><h2>原文与口径</h2>
+<p><a href="https://arxiv.org/html/2612.34054v1">When Tool-Using Agents Write After Verification</a>，arXiv 预印本。实验设置与首步定义见第 3 节和表 1，分组计数与模型分布见表 2 和第 4.1 节，配对、失手和终局数据见表 3 和第 4.2 节。本文只比较扩展规则下有无提示的两组。适用范围见原文 Limitations。</p>
+<p class="meta">X、Reddit 今日未覆盖。</p></section>
+<footer>接着<a href="/frontier/rsi-llm-agent-self-evolution.html">自改进谱系</a>和<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>看，这次变化落在运行时，进度栏里的一条记录改变了 Agent 何时动手。</footer>
+</main></div></body></html>
