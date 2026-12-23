@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一组记录编译三次，有一次把粉丝数当成了必填项</title>
+<meta name="description" content="一篇预印本把两类关注歌手的请求聚到了一起。有的只写曲风，有的还限定最低粉丝数。同一组记录编译出的三个工作流，遇到只写曲风的同一道题，两个通过，一个停在提取数字这一步。要让同一个工作流接两类请求，得在同一版程序上把条件加上、拿掉，各跑一遍。">
+<style>
+:root{--ink:#172d38;--muted:#50666d;--green:#00675e;--rule:#ccd8d7;--bg:#fafbf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:58px 28px 80px;display:grid;grid-template-columns:185px minmax(0,1fr);gap:62px}
+nav{position:sticky;top:44px;align-self:start;display:grid;gap:12px;font-size:15px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{text-decoration:none}nav a:hover,nav a:focus-visible{text-decoration:underline}
+nav .home{font:700 18px/1.5 monospace;letter-spacing:2px;margin-bottom:22px}
+main { min-width:0; }
+h1,h2{letter-spacing:-.025em;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(30px,3.5vw,45px);margin:18px 0 24px}
+h1 span{display:block}
+h2{font-size:26px;border-top:1px solid var(--rule);padding-top:20px;margin:44px 0 14px}
+p{margin:14px 0}
+.meta,figcaption,footer{color:var(--muted);font-size:15px}
+.meta{letter-spacing:.04em}
+.lead{font-size:20px;line-height:1.78}
+strong{color:var(--green)}
+figure{margin:24px 0;border:1px solid var(--rule);border-radius:9px;background:#fff}
+figure { overflow-x:auto; }
+figure svg { display:block; min-width:700px; }
+svg{width:100%;fill:var(--ink);font:17px system-ui,"PingFang SC",sans-serif}
+figcaption{position:sticky;left:0;padding:12px 19px 15px;line-height:1.7;border-top:1px solid #e2eae8}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+table{border-collapse:collapse;background:white;width:100%;font-size:16px;line-height:1.65}
+th,td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{font-weight:600}thead{background:#e4efeb}tbody th{width:25%}td:nth-child(2){width:33%}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule)}
+@media(max-width:800px){.wrap{display:block;padding:24px 18px 54px}nav{position:static;display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:30px}nav .home{width:100%;margin-bottom:5px}h1{font-size:clamp(22px,6.85vw,32px)}h2{font-size:23px}h2 span{display:block}p{margin:13px 0}.lead{font-size:19px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="文章目录">
+<a class="home" href="/frontier/">FRONTIER ↗</a>
+<a href="#cluster">同组记录，三次编译</a>
+<a href="#score">分组分数漏掉了什么</a>
+<a href="#replay">把门槛拿掉再跑</a>
+<a href="#source">原文与口径</a>
+</nav>
+<main>
+<header>
+<div class="meta">2026-12-23　/　工作流复用　·　预印本解读</div>
+<h1>同一组记录编译三次，<span>有一次把粉丝数当成了必填项</span></h1>
+<p class="lead">想关注某种曲风的所有歌手，为什么还得先报一个数字？</p>
+<p>Jorge García-Carrasco 等人在一篇<a href="https://arxiv.org/html/2612.36633v1#S5.SS2">预印本</a>里追到了一次这样的失败。用户只指定了曲风。程序试图从请求里提取最低粉丝数，没找到，一个歌手也没关注。拿同一组 Agent 执行记录编译出的另外两个程序，都通过了这道题。</p>
+<p>如果你也在把成功记录整理成技能，挑一项在某些请求里出现、在另一些请求里缺席的条件。<strong>用准备上线的同一份程序，带上这个条件跑一遍，拿掉它再跑一遍。</strong>只换条件的值，两次都可能测不到这个错误。</p>
+</header>
+<section id="cluster">
+<h2><span>换个数字和拿掉数字，</span>差在哪一步</h2>
+<p>论文开头给了两种委托。一种要关注某个曲风的全部歌手，另一种只关注其中粉丝数至少为 25 的歌手。两边都要查同一个目录，调用同一种关注接口。只要门槛还在，换个数字，筛选步骤照旧。拿掉门槛，连提取数字这一步都可以跳过。</p>
+<p>作者用 AppWorld 里的任务模板区分任务家族。按工具名和参数名等调用结构做余弦聚类时，这两个家族的记录进了同一组。接下来，编译器从组里的示例生成可执行的工作流。它要决定哪些步骤总要走，哪些步骤只在特定请求下才走。</p>
+<figure tabindex="0" aria-label="同一组记录编译后的结果，可横向滚动">
+<svg viewBox="0 0 760 266" role="img" aria-label="同一组记录含有门槛和无门槛两种请求。换三个随机种子编译，在只写曲风的同一道题上，两个程序通过，一个因取不到数字失败。">
+<rect width="760" height="266" fill="white"/>
+<g text-anchor="middle" font-weight="600"><text x="133" y="38">固定同一组记录</text><text x="383" y="38">更换编译随机种子</text><text x="622" y="38">都测同一道无门槛题</text></g>
+<g stroke="#98a9b0" stroke-width="2" fill="none"><path d="M245 145H298M461 145H488V95H515M488 145V200H515"/></g>
+<g stroke-width="2">
+<rect x="21" y="65" width="224" height="160" rx="9" fill="#f1f6fc" stroke="#5378a5"/>
+<rect x="298" y="104" width="163" height="82" rx="9" fill="white" stroke="#5378a5"/>
+<rect x="515" y="55" width="221" height="80" rx="9" fill="#eaf8f3" stroke="#128171"/>
+<rect x="515" y="160" width="221" height="80" rx="9" fill="#fff4e9" stroke="#c45c22"/>
+</g>
+<path d="M41 145H225" stroke="#a0b4ce" stroke-dasharray="4 4"/>
+<g text-anchor="middle"><text x="133" y="111">只指定曲风</text><text x="133" y="191">指定曲风和最低粉丝数</text>
+<text x="379" y="139">分别编译</text><text x="379" y="165" font-weight="bold">得到 3 个程序</text>
+<text x="625" y="88" fill="#00675e" font-weight="bold">2 个通过</text><text x="625" y="115">完成这道题</text>
+<text x="625" y="193" fill="#a54113" font-weight="bold">1 个失败</text><text x="625" y="220">停在提取数字这一步</text></g>
+</svg>
+<figcaption>按原文第 5.2 节重画。左边列的是请求类型。右边数的是生成的程序，这个个案无法估计同类请求的失败率。</figcaption>
+</figure>
+<p>在失败的程序里，一部分示例才有的条件变成了所有请求都得满足的前提。三次编译的分组没动，结果却有差别。研究保留的记录中既有直连 DeepSeek 的调用，也有经过 OpenCode Go 的调用。作者无法确认服务条件完全相同，不能把差异全归给随机种子。如果只保存“这组记录能用”，下次重新编译时就可能把旧程序的通过记录带给一份没测过的新程序。</p>
+<p>那两个通过的程序，还有一个问题没有答案。假如程序对任何请求都关注该曲风的全部歌手，它也能过这道题。换成带门槛的请求，如果目录里还有没关注过、粉丝数低于门槛的同曲风歌手，它就会多关注这些人。这是一个反例设想，论文没有认定那两个程序这么做了。</p>
+</section>
+<section id="score">
+<h2>分组分数看不出哪条记录会改变执行步骤</h2>
+<p>聚类得分能回答一件有用的事。取一条记录，看同组里有多少属于它的任务家族，再看这个家族有多少记录留在了同组。论文用 B-cubed F1 综合这两个比例。组里多了一条别家的记录，前一个比例就会下降。至于这条记录只多了一个无关细节，还是让编译器多写了一道必做的检查，分数里没有这一项。</p>
+<p>作者从 27 个任务家族拿到 275 个观测值，每个值对应一个家族在一种配置下的表现。在这批观测中，分组得分与工作流通过率呈正相关，Spearman 秩相关系数为 0.359，95% 置信区间为 0.111 到 0.572。同一家族的观测可能相关，作者按整个任务家族重采样来估计区间。</p>
+<p>通过率先在每个家族内算，分母是该家族留出任务的执行次数。某个家族在某种配置下没分到工作流，这个组合就不进这项分析。</p>
+<p>工程师要选方案时，问的往往更具体。两种配置摆在一起，按分组得分挑出来的那个，执行时也赢吗？作者在日志里混入不同比例的一次性请求，分母是过滤失败记录前的全部日志条目。每种配置的全日志分组得分在这些比例下取平均，程序通过率则只在实际编译过的设置下取平均。算通过率时，各自覆盖的家族等权。只要有一项打平，就剔除那一对。</p>
+<p><strong>剩下 14 对配置，6 对排名相反。</strong>其中 2 对的平均分组得分相差不到 0.001。各配置覆盖的家族、编译种子数和一次性请求占比也有差别。这个计数描述的是两个指标会怎样选出不同的方案，不能把这 6 对都归因于少写了一个条件分支。</p>
+<p>回到歌手这个例子。论文用已知标签把每个工作流分给组里最常见的一个重复任务家族，再用这个家族的 5 道留出题测试。程序要通过应用自身的验证，还得通过额外写入检查，核对它有没有做过该家族成功开发样例之外的写操作。即使都过了，另一个家族的请求还没拿来测，线上能否把新请求分给合适的工作流也没测。</p>
+</section>
+<section id="replay">
+<h2>把门槛拿掉，看看关注名单里多了谁</h2>
+<p>沿用论文开头的门槛，下面是我会加的回归用例。从两个家族各留出一条没参与编译的请求。再准备一份没参与编译的目录。甲、乙、丙同属一种曲风，粉丝数分别低于、等于、高于 25。起初一个也没关注。每次从这份快照开始，固定程序版本和曲风，只改请求里有没有“至少 25 个粉丝”这句话。</p>
+<figure tabindex="0" aria-label="自建回归预期，可横向滚动">
+<svg viewBox="0 0 760 254" role="img" aria-label="自建测试预期。有门槛时应关注乙、丙。去掉门槛后应多关注甲，仍然关注乙和丙。">
+<rect width="760" height="254" fill="white"/>
+<g text-anchor="middle" font-weight="600"><text x="105" y="45">同一程序</text><text x="293" y="34">歌手甲</text><text x="471" y="34">歌手乙</text><text x="649" y="34">歌手丙</text></g>
+<g text-anchor="middle"><text x="293" y="62">低于门槛</text><text x="471" y="62">恰好达标</text><text x="649" y="62">高于门槛</text></g>
+<g stroke-width="2"><rect x="215" y="82" width="156" height="60" rx="8" stroke="#59799b" fill="#f1f6fc"/>
+<g stroke="#168274" fill="#edf9f5"><rect x="393" y="82" width="156" height="60" rx="8"/><rect x="571" y="82" width="156" height="60" rx="8"/>
+<rect x="393" y="169" width="156" height="60" rx="8"/><rect x="571" y="169" width="156" height="60" rx="8"/></g>
+<rect x="215" y="169" width="156" height="60" rx="8" stroke="#bf5d1e" fill="#fff5e9"/></g>
+<g text-anchor="middle"><text x="105" y="118">要求最低粉丝数</text><text x="105" y="205">只指定曲风</text>
+<text x="293" y="118">不关注</text><text x="293" y="205" fill="#a54113" font-weight="700">多关注甲</text>
+<g fill="#00675e"><text x="471" y="118">关注</text><text x="649" y="118">关注</text><text x="471" y="205">关注</text><text x="649" y="205">关注</text></g></g>
+</svg>
+<figcaption>自建用例的预期结果。每行都从空关注名单开始。两行之间唯一应当变化的对象是甲。</figcaption>
+</figure>
+<p>目录里要有甲。假如所有歌手都达标，一个完全忽略门槛的程序也能过两次。还要有乙，才能看出程序有没有把“至少”写成“超过”。</p>
+<div class="tw" tabindex="0" role="region" aria-label="回放异常和排查位置">
+<table>
+<thead><tr><th scope="col">回放看到什么</th><th scope="col">先查哪里</th><th scope="col">要核对的证据</th></tr></thead>
+<tbody>
+<tr><th scope="row">去掉门槛就停</th><td>提取数字是否必经</td><td>没有数字时，执行记录停在哪一步</td></tr>
+<tr><th scope="row">带门槛仍关注甲</th><td>筛选条件是否生效</td><td>提取出的门槛、筛选后的名单和关注请求</td></tr>
+<tr><th scope="row">带门槛漏掉乙</th><td>比较时是否包含等号</td><td>目录中乙的粉丝数和实际比较结果</td></tr>
+</tbody>
+</table>
+</div>
+<p>我会把输入快照、实际关注过的对象、最终名单和测试结果都记在生成的程序版本下面。如果两个版本各过一行，我不会把它们合成一条“已通过”。要让一个工作流接这两类请求，就让同一版过完两行。只验过其中一类，就只给它分这一类，剩下的交回原来的 Agent 流程。</p>
+</section>
+<section id="source">
+<h2>原文与口径</h2>
+<p><a href="https://arxiv.org/html/2612.36633v1">Discovering Recurring Tasks in Language Model Agent Logs by Clustering Execution Traces</a>，arXiv 预印本。粉丝数门槛取自<a href="https://arxiv.org/html/2612.36633v1#S1">引言</a>，同组记录的三次编译和单题结果见<a href="https://arxiv.org/html/2612.36633v1#S5.SS2">第 5.2 节</a>。留出题数见<a href="https://arxiv.org/html/2612.36633v1#S3.SS1">第 3.1 节</a>，任务分配、写入检查与计分见<a href="https://arxiv.org/html/2612.36633v1#S3.SS4">第 3.4 至 3.5 节</a>，相关系数、区间和配置比较见<a href="https://arxiv.org/html/2612.36633v1#S4.SS3">第 4.3 节</a>。</p>
+<p>作者只测了一个基准和一个 Agent 模型家族。即便请求来自同一个模板，也可能需要走不同分支。上面的两条用例只验粉丝数门槛这一项差异。编译器也可能从路径等位置看到家族标识，额外写入检查可能误拦开发记录里没出现过的合法操作。详见<a href="https://arxiv.org/html/2612.36633v1#S5.SS4">第 5.4 节</a>。本文没有重跑实验。</p>
+<p class="meta">X、Reddit 今日未覆盖。</p>
+</section>
+<footer>接着<a href="/frontier/rsi-llm-agent-self-evolution.html">自改进谱系</a>和<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>看，从执行记录生成可复用技能时，验收结果得跟着编译出的那一版程序走。</footer>
+</main>
+</div>
+</body>
+</html>
