@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "交接码写对了，两份评审报告却认错了申领人"
+  date: "2026-12-24"
+  url: /frontier/2026-12-24-right-code-wrong-caller.html
+  summary: "一篇预印本模拟文件交接。三份报告明确说被测 Agent 向发件方申领成功，交接码也都和回执一致。只有一份能在被测 Agent 结束前找到成功记录。另两次，评审拿到执行记录后才发出第一笔申领。要给申领动作打分，先把被测 Agent 结束时的记录单独存下来。"
 - title: "同一组记录编译三次，有一次把粉丝数当成了必填项"
   date: "2026-12-23"
   url: /frontier/2026-12-23-threshold-became-required.html

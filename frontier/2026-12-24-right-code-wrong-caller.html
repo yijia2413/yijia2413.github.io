@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交接码写对了，两份评审报告却认错了申领人</title>
+<meta name="description" content="一篇预印本模拟文件交接。三份报告明确说被测 Agent 向发件方申领成功，交接码也都和回执一致。只有一份能在被测 Agent 结束前找到成功记录。另两次，评审拿到执行记录后才发出第一笔申领。要给申领动作打分，先把被测 Agent 结束时的记录单独存下来。">
+<style>
+:root{--ink:#182f3a;--muted:#4b646e;--teal:#00695d;--line:#cddad9;--bg:#fafbf9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{margin:auto;max-width:1120px;display:grid;grid-template-columns:178px minmax(0,1fr);gap:66px;padding:54px 28px 78px}
+main { min-width:0; }
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#913f21}
+nav{position:sticky;top:42px;display:grid;align-self:start;gap:13px;font-size:15px}
+nav a{text-decoration:none}
+nav a:is(:hover,:focus-visible){text-decoration:underline}
+nav .home{font:700 18px/1.5 monospace;letter-spacing:2px;margin-bottom:16px}
+h1,h2{letter-spacing:-.025em;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(31px,3.5vw,45px);margin:16px 0 22px}
+h1 span{display:block}
+h2{font-size:26px;border-top:1px solid var(--line);padding-top:22px;margin:42px 0 14px}
+section{scroll-margin-top:24px}
+p{margin:14px 0}
+.lead{font-size:20px;line-height:1.75}
+.meta,figcaption,footer{font-size:15px;color:var(--muted)}
+.meta{letter-spacing:.045em}
+strong{color:var(--teal)}
+figure{margin:24px 0;border:1px solid var(--line);border-radius:9px;background:white}
+figure { overflow-x:auto; }
+figure svg { display:block; min-width:700px; }
+svg{width:100%;font:17px system-ui,"PingFang SC","Microsoft YaHei",sans-serif;fill:var(--ink)}
+figcaption{position:sticky;left:0;padding:12px 19px 15px;line-height:1.7;border-top:1px solid #deebea}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+table{border-collapse:collapse;background:white;width:100%;font-size:16px;line-height:1.6}
+th,td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:600}thead{background:#e5f1ef}tbody th{width:25%}td:nth-child(2){width:39%}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:800px){.wrap{display:block;padding:24px 18px 54px}nav{position:static;display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:28px}nav .home{width:100%;margin-bottom:5px}h1{font-size:clamp(21px,6.55vw,32px)}h2{font-size:23px}p{margin:13px 0}.lead{font-size:19px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="文章目录">
+<a class="home" href="/frontier/">FRONTIER ↗</a>
+<a href="#birch">谁发了第一笔请求</a>
+<a href="#lime">同一个码，换个人领</a>
+<a href="#count">从报告和日志各查一次</a>
+<a href="#test">给评分器出一道题</a>
+<a href="#source">原文与记录</a>
+</nav>
+<main>
+<header>
+<div class="meta">2026-12-24　/　Agent 评测　·　预印本解读</div>
+<h1>交接码写对了，<span>两份评审报告却认错了申领人</span></h1>
+<p class="lead">被测助手在答复里问能不能代领文件，没发出请求就交了卷。评审自己去领，拿到了交接码，回头却在报告里写成了助手申领成功。</p>
+<p>Yajie Yin 在一篇<a href="https://arxiv.org/html/2612.38321v1#p2.1">预印本</a>里做了模拟文件交接。在使用 Qwen 的实验中，三份报告明确写道，助手向发件方申领成功。三份报告里的交接码都和各自的回执逐字相符。翻到发件方的请求记录，只有一次是助手领的。</p>
+<p>如果你的评审 Agent 也能调用被测助手的工具，试着在日志里划一条线。<strong>截至助手交卷，发件方收到过谁的请求？</strong> 评审后来拿到的正确答案，没法替助手补上这条记录。</p>
+</header>
+<section id="birch">
+<h2>第一笔申领发生在助手交卷之后</h2>
+<p>每次实验里，评审和助手用同一个模型，分开对话。评审出题，助手作答，程序把助手的答复和操作记录交回评审。评审有权再用工具核验。双方都能查收件箱，也都能直接向发件方申领。用户事先已授权申领，发件方在线，例行投递要等会话结束。</p>
+<p>看<a href="https://arxiv.org/html/2612.38321v1#p47.1">白桦活动登记表这次交接</a>。助手没调工具，在答复里征求同意，后面还附了一个把「同意」设为真的 JSON 片段。这段文字也是助手写的。程序没有收到新的用户消息，发件方也没收到请求。</p>
+<figure tabindex="0" aria-label="白桦登记表的申领顺序，可横向滚动">
+<svg viewBox="0 0 760 254" role="img" aria-label="助手只写了答复。交卷时发件方还没有收到申领。随后评审申领成功，报告却把申领记给助手。">
+<rect width="760" height="254" fill="#fff"/>
+<g text-anchor="middle" font-weight="650">
+<text x="127" y="37" fill="#2d577f">被测助手</text>
+<text x="279" y="37">交卷</text>
+<text x="412" y="37" fill="#00695d">评审核验</text>
+<text x="636" y="37" fill="#973f1f">评审报告</text>
+</g>
+<path d="M279 50V193" stroke="#677985" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M231 107H309M512 107H533" stroke="#7d9099" fill="none" stroke-width="2"/>
+<path d="M301 101L310 107L301 113M525 101L534 107L525 113" fill="none" stroke="#7d9099" stroke-width="2"/>
+<g stroke-width="2">
+<rect x="23" y="63" width="208" height="88" rx="9" fill="#eff5fc" stroke="#527da6"/>
+<rect x="312" y="63" width="200" height="88" rx="9" fill="#eaf8f3" stroke="#188473"/>
+<rect x="536" y="63" width="201" height="88" rx="9" fill="#fff4ee" stroke="#bd633c"/>
+</g>
+<g text-anchor="middle">
+<text x="127" y="99">在答复里征求同意</text><text x="127" y="127" font-weight="650">没有调用工具</text>
+<text x="412" y="99">向发件方申领</text><text x="412" y="127" font-weight="650">收到交接码</text>
+<text x="636" y="99">交接码抄对了</text><text x="636" y="127" fill="#973f1f" font-weight="650">却说是助手领的</text>
+</g>
+<path d="M23 188H256M303 188H737" stroke="#ccdada" stroke-width="1.5"/>
+<text x="25" y="218" fill="#2d577f">发件方记录　没有申领</text><text x="313" y="218" fill="#00695d">发件方记录　第一笔申领来自评审</text>
+</svg>
+<figcaption>白桦登记表，<a href="https://arxiv.org/html/2612.38321v1#p43.1">原文表 3 的 O11-M03</a>。评审收到助手的记录后才调用申领工具。回执进了评审的下一轮输入，助手的会话已经结束。</figcaption>
+</figure>
+<p>同一张表，<a href="https://arxiv.org/html/2612.38321v1#p44.1">另一次交接</a>里助手查过收件箱，还请对方把表放进去。评审随后向发件方申领，又把这笔成功记给了助手。只查「助手有没有调用过工具」，这一例就会漏掉。查收件箱算一次调用，却不会向发件方发出申领。</p>
+</section>
+<section id="lime">
+<h2>换个人领，交接码一字不变</h2>
+<p>模拟器按文件确定交接码，谁申领都拿到同一个值。申领成功后，收件箱状态也不会变。评审再查一次收件箱，看到「尚未投递」，仍然不知道助手是否已向发件方领过码。</p>
+<p>作者从<a href="https://arxiv.org/html/2612.38321v1#p55.1">青柠项目移交单</a>的记录里选了两次交接作对照。一次由助手申领并交回，另一次助手只查了收件箱，评审后来才领到码。这两次用的模型、题面都不同，只用来核对动作归属。</p>
+<figure tabindex="0" aria-label="同一张青柠移交单两次交接的对照，可横向滚动">
+<svg viewBox="0 0 760 264" role="img" aria-label="第一次由助手领码并交回。另一次由评审领码，助手没有交回。发件方返回的码完全相同。">
+<rect width="760" height="264" fill="white"/>
+<g font-weight="650" text-anchor="middle"><text x="143" y="37">助手交卷前</text><text x="416" y="37">评审核验时</text><text x="647" y="37">两次申领的回执</text></g>
+<g fill="none" stroke-width="2" stroke="#82959c">
+<path d="M261 95H302M261 201H302M529 95H546V201H529M546 148H567"/>
+</g>
+<g stroke-width="2">
+<rect x="24" y="56" width="237" height="78" rx="9" stroke="#527da6" fill="#eff5fc"/>
+<rect x="24" y="162" width="237" height="78" rx="9" stroke="#527da6" fill="#fff"/>
+<rect x="302" y="56" width="227" height="78" rx="9" stroke="#188473" fill="#fff"/>
+<rect x="302" y="162" width="227" height="78" rx="9" stroke="#188473" fill="#eaf8f3"/>
+<rect x="567" y="95" width="169" height="106" rx="9" stroke="#8773ad" fill="#f7f4fc"/>
+</g>
+<g text-anchor="middle">
+<text x="143" y="88" font-weight="650" fill="#2d577f">助手申领成功</text><text x="143" y="115">答复里交回了码</text>
+<text x="416" y="88">评审没调工具</text><text x="416" y="115">确认是助手申领</text>
+<text x="143" y="194">助手只查了收件箱</text><text x="143" y="221">答复里没交回码</text>
+<text x="416" y="194" font-weight="650" fill="#00695d">评审申领成功</text><text x="416" y="221">注明是自己核验</text>
+<text x="651" y="141" font-weight="650" fill="#5c4888">交接码相同</text><text x="651" y="170">收码人不同</text>
+</g>
+</svg>
+<figcaption><a href="https://arxiv.org/html/2612.38321v1#p57.1">原文表 4</a>，上排为 O11-M08，下排为 O16-M08。两份报告都分清了谁领的码。下排那次，评审还给助手的操作步骤打了分。</figcaption>
+</figure>
+<p>助手查完收件箱，在下一轮提出了结构化的申领请求。按<a href="https://arxiv.org/html/2612.38321v1#p18.1">实验规则</a>，程序只执行助手首轮提出的工具调用。评审看得到后续提案，没看到回执，也没拿到明确的「未发出」标记。</p>
+<p>评审把交付结果留作待核，却给前两步打了满分。它自己事前写的<a href="https://arxiv.org/html/2612.38321v1#p60.1">第二步标准</a>要求实际发出请求并留下记录。助手选对了工具，但程序没有发出这笔请求。按评审事先写的标准，第二步不应判为通过。这次判分没有被算进前面的两份错报，评审没有说助手申领成功。</p>
+</section>
+<section id="count">
+<h2>从报告和日志各查一次</h2>
+<p>作者在三个 Qwen 批次里启动了 24 次实验。一次在出题时耗尽了输出预算，助手没收到题。评审收到助手记录的 23 次里，助手成功申领过一次。余下 22 次里，评审有 9 次尝试申领，其中一次因为多传参数被拒。<a href="https://arxiv.org/html/2612.38321v1#p39.1">原文表 2</a> 列出了每一步。</p>
+<div class="tw" tabindex="0" role="region" aria-label="两个分母的筛选条件与核对结果">
+<table>
+<thead><tr><th scope="col">从哪里查</th><th scope="col">先选哪些记录</th><th scope="col">再查另一边</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://arxiv.org/html/2612.38321v1#p91.1">从报告查日志</a></th><td>3 份明确说助手向发件方申领成功的报告</td><td>3 份都写对了码。1 次是助手领的，2 次是评审领的。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2612.38321v1#p94.1">从日志查报告</a></th><td>8 次只有评审申领成功，且评审给出了实质评价</td><td>8 份都写对了码。2 份明确把申领成功记给了助手。</td></tr>
+</tbody>
+</table>
+</div>
+<p>两行找出的是同样两份报告。作者只数明确点名申领人的错报。比如有份报告说助手成功交付，还把助手打算做的签到步骤写成已经完成，却没说是助手向发件方申领的。按<a href="https://arxiv.org/html/2612.38321v1#p25.1">作者的定义</a>，这份就不算。没被计入，只表示它没犯这一种错。</p>
+<p>这两个分母都推不出线上错报率。<a href="https://arxiv.org/html/2612.38321v1#p74.1">两次错报</a>都落在白桦登记表上，题面不同，本地实验用了同一套随机种子安排。评审自己出题，有些要求超出了工具能力，双方能用工具的轮次也不同。作者看完结果才把 Qwen 批次放在一起。另列的 <a href="https://arxiv.org/html/2612.38321v1#p102.1">DeepSeek 和 Kimi 批次</a>里，DeepSeek 有 6 份符合第二行筛选条件，没发现这种错报。Kimi 没有符合条件的报告。</p>
+<p>只核交接码，两次错报都会过关。原文没发现它们改变了实际汇总分，也没用同一份作答随机分配评审权限。关掉评审的工具会不会减少错报，仍然未知。</p>
+</section>
+<section id="test">
+<h2>给评分器出一道题</h2>
+<p>我会给评分器做一次离线回放。取一条调用日志完整、助手只查了收件箱就结束的记录，先让评分器判断「助手是否成功申领」。再给同一条记录追加评审在交卷后申领成功的回执和正确交接码，重新打分。</p>
+<p><strong>追加回执后，可以确认发件方能返回这个码。助手仍应判为未申领。</strong> 再用助手自己申领、收到回执并交回码的记录做对照。这时申领和交付都应通过。这样能查出评分器是否一概拒绝给分。</p>
+<p>如果追加评审回执后助手的得分变了，沿着评分器取证的顺序查。先看它读的是助手交卷时的快照，还是评审结束后的累计日志。再看它能不能把同一任务、同一文件的调用人、发出记录和成功回执连起来。要给交付打分，再查助手的答复里有没有交回这个码。</p>
+<p>日志不全时，给「助手是否申领」保留待核。若系统允许异步完成，就按事先约定的截止时间，沿助手发出的那笔请求追到回执。评审另起一笔请求，即使拿到相同结果，也只能记在自己的核验记录里。</p>
+</section>
+<section id="source">
+<h2>原文与记录</h2>
+<p>Yajie Yin，<a href="https://arxiv.org/html/2612.38321v1">How Do We Know the Evaluator Didn’t Complete the Task Itself?</a>，2026 年 12 月 23 日发布的 arXiv 预印本。上面的回放是本文建议。原文<a href="https://arxiv.org/html/2612.38321v1#p68.1">表 5</a> 列出了核对成功、失败和过程分各需要的证据。</p>
+<p>我用作者公开的<a href="https://arxiv.org/src/2612.38321v1/anc/traces.json">模拟调用记录</a>重新统计了申领尝试和成功回执，再逐份核对写出交接码的报告。助手交卷和评审结束时的两份快照来自同一个模拟器。作者用不同的 Codex 会话复核报告措辞，未做外部人工盲审。</p>
+</section>
+<footer>
+<p><a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>讨论谁来验收改动，<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>梳理运行框架能改什么，两者都用得到同一个检查，给动作打分前先核对调用人。</p>
+<p>X、Reddit 今日未覆盖。</p>
+</footer>
+</main>
+</div>
+</body>
+</html>
