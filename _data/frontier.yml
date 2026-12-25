@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "旧偏移量把完整的 JSON 切成了两段"
+  date: "2026-12-25"
+  url: /frontier/2026-12-25-stale-offset-splits-json.html
+  summary: "LiteLLM 把同一批 32 条 Bedrock Converse 回复交给三个版本处理。只有发布前的开发版切开了其中 30 份 JSON。网关用答案换掉计划句时，留下了按计划句长度计算的偏移量。另两条回复原本就没有 JSON，换哪个版本都只返回纯文本。"
 - title: "交接码写对了，两份评审报告却认错了申领人"
   date: "2026-12-24"
   url: /frontier/2026-12-24-right-code-wrong-caller.html

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旧偏移量把完整的 JSON 切成了两段</title>
+<meta name="description" content="LiteLLM 把同一批 32 条 Bedrock Converse 回复交给三个版本处理。只有发布前的开发版切开了其中 30 份 JSON。网关用答案换掉计划句时，留下了按计划句长度计算的偏移量。另两条回复原本就没有 JSON，换哪个版本都只返回纯文本。">
+<style>
+:root{--ink:#152f40;--ink2:#465e6b;--muted:#506674;--line:#d3deda;--bg:#fafbf9;--soft:#edf4f1;--teal:#006c60;--rust:#ad411e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{display:grid;grid-template-columns:176px minmax(0,1fr);gap:60px;max-width:1112px;margin:0 auto;padding:52px 28px 80px}
+main { min-width:0; }
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+nav{align-self:start;position:sticky;top:48px;display:grid;gap:14px;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+nav .home{font:700 18px/1.6 monospace;letter-spacing:2px;margin-bottom:15px}
+section{scroll-margin-top:20px}
+h1,h2{line-height:1.38;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(31px,3.33vw,43px);margin:15px 0 22px}
+h2{font-size:26px;border-top:1px solid var(--line);padding-top:23px;margin:40px 0 15px}
+p{margin:14px 0}
+.lead{font-size:20px;line-height:1.78}
+.meta,figcaption,footer,.note{color:var(--muted);font-size:15px}
+.meta{letter-spacing:.06em}
+strong{color:var(--teal)}
+code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+code{font-size:.94em;overflow-wrap:anywhere}
+p code,li code{background:#eaf0f2;border-radius:4px;padding:1px 4px}
+figure{background:white;border-radius:9px;margin:22px 0;border:1px solid #84b4ab}
+figure { overflow-x:auto; }
+figure svg { display:block; min-width:700px; }
+svg{width:100%;font-size:17px;fill:var(--ink)}
+figcaption{position:sticky;left:0;border-top:1px solid #e1ebe7;padding:11px 18px 13px;line-height:1.7}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+table{border-collapse:collapse;background:white;width:100%;font-size:16px;line-height:1.65}
+th,td{padding:12px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-weight:600}thead{background:var(--soft)}tbody th{width:23%}td:nth-child(2){width:33%}
+.demo{background:#fff;border:1px solid var(--line);border-radius:9px;margin:20px 0;padding:19px 21px}
+.demo h3{font-size:17px;margin:0 0 12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{cursor:pointer;color:var(--ink);background:#fff;border:1px solid #98aeae;padding:7px 14px;border-radius:6px;font-weight:600;font-family:inherit;font-size:15px;line-height:1.6}
+button[aria-pressed="true"]{color:#fff;border-color:var(--teal);background:var(--teal)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #1677bb;outline-offset:3px}
+.output{display:grid;gap:8px}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 13px;background:#f4f7f8;border-radius:5px}
+.piece code{font-size:16px;white-space:pre-wrap}
+.piece b{color:var(--rust);font-size:15px}
+.piece.ok b{color:var(--teal)}
+.demo .note{margin:12px 0 0}
+ul{padding-left:1.25em}li{margin:10px 0}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:7px}
+@media(max-width:750px){
+figure::before,.tw::before{content:"左右滑动查看全图  ↔";display:block;position:sticky;left:0;text-align:right;color:var(--teal);padding:6px 14px 2px;font-size:14px}
+.tw::before{content:"左右滑动查看完整表格  ↔";padding:0 0 6px}
+}
+@media(max-width:875px){
+.wrap{display:block;padding:24px 18px 52px}
+nav{position:static;display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:26px}nav .home{width:100%;margin-bottom:3px}
+h1{font-size:clamp(26px,7.45vw,34px)}h2{font-size:23px}p{margin:13px 0}.lead{font-size:19px}
+.demo{padding:15px}.piece{grid-template-columns:minmax(0,1fr);gap:4px}.piece code{font-size:15px}button{padding:7px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="文章目录">
+<a class="home" href="/frontier/">FRONTIER ↗</a>
+<a href="#replay">同一批回复</a>
+<a href="#offset">切口落在字段名里</a>
+<a href="#fix">什么时候保留位置</a>
+<a href="#check">怎么写回归测试</a>
+<a href="#sources">原文与代码</a>
+</nav>
+<main>
+<header>
+<div class="meta">2026-12-25　/　Agent 工程　·　结构化输出</div>
+<h1>旧偏移量把完整的 JSON 切成了两段</h1>
+<p class="lead">Claude 要在林茨和格拉茨之间选个仓库地址。按要求，它先权衡两地，写一句计划，再思考并核算数字，最后给出 JSON。应用收到两条 <code>message</code>，单独解析哪条都报错。</p>
+<p>遇到这种报错，我会先找网关收到的那份原始回复。<strong>如果里面的答案还是一个完整的对象，先查谁把它拆成了两条消息。</strong> 在 LiteLLM 的这次故障里，切口的位置取决于一句已经从正文里移走的计划有多长。</p>
+</header>
+<section id="replay">
+<h2>让三个版本读同一批回复</h2>
+<p>LiteLLM 把不同模型的回复转换成应用使用的接口格式。项目在 <a href="https://github.com/BerriAI/litellm/pull/61342">修复记录</a> 里给了一组对照。开发者录下 Amazon Bedrock Converse 的 32 条回复，交给三个版本的网关各读一遍。回放这一步不用让 Claude 重新回答，连它怎么措辞都固定了。</p>
+<figure tabindex="0" aria-label="按网关版本比较录制回复的处理结果，可横向滚动">
+<svg viewBox="0 0 760 252" role="img" aria-labelledby="replay-title">
+<title id="replay-title">同一批 32 条回复，旧版切开 0 条，开发版切开 30 条，修复后切开 0 条。每版都有 2 条原本没给 JSON。</title>
+<defs>
+<pattern id="cells" width="14" height="26" patternUnits="userSpaceOnUse"><path d="M1 0V26" stroke="white" stroke-width="2"/></pattern>
+</defs>
+<g font-size="16">
+<rect x="24" y="23" width="17" height="17" rx="3" fill="#157f72"/><text x="50" y="37">JSON 未切开</text>
+<rect x="219" y="23" width="17" height="17" rx="3" fill="#c6502a"/><text x="245" y="37">JSON 切成两段</text>
+<rect x="434" y="23" width="17" height="17" rx="3" fill="#becbd2"/><text x="460" y="37">原回复没有 JSON</text>
+<text x="732" y="37" text-anchor="end" font-weight="700">切开数</text>
+</g>
+<g transform="translate(0 60)">
+<text x="24" y="19" font-weight="600">v1.115.0</text>
+<text x="24" y="40" font-size="16" fill="#506674">上一正式版</text>
+<g transform="translate(165 6)"><rect width="420" height="27" fill="#157f72"/><rect x="420" width="28" height="27" fill="#becbd2"/><rect width="448" height="27" fill="url(#cells)"/></g>
+<text x="732" y="27" class="mono" font-size="21" text-anchor="end" font-weight="700" fill="#006c60">0 / 32</text>
+</g>
+<g transform="translate(0 122)">
+<text x="24" y="19" font-weight="600">修复前</text>
+<text x="24" y="40" font-size="16" fill="#506674" class="mono">e9219a78380</text>
+<g transform="translate(165 6)"><rect width="420" height="27" fill="#c6502a"/><rect x="420" width="28" height="27" fill="#becbd2"/><rect width="448" height="27" fill="url(#cells)"/></g>
+<text x="732" y="27" class="mono" font-size="21" text-anchor="end" font-weight="700" fill="#ad411e">30 / 32</text>
+</g>
+<g transform="translate(0 184)">
+<text x="24" y="19" font-weight="600">修复后</text>
+<text x="24" y="40" font-size="16" fill="#506674" class="mono">7d79080ab64</text>
+<g transform="translate(165 6)"><rect width="420" height="27" fill="#157f72"/><rect x="420" width="28" height="27" fill="#becbd2"/><rect width="448" height="27" fill="url(#cells)"/></g>
+<text x="732" y="27" class="mono" font-size="21" text-anchor="end" font-weight="700" fill="#006c60">0 / 32</text>
+</g>
+</svg>
+<figcaption>每格代表一条录制回复，按结果排放。三行末尾的灰格是同样的两条纯文本。它们在三个版本里都没有被切开，也都交不出 JSON。</figcaption>
+</figure>
+<p>切开 30 条的是发布前的开发版。上一个正式版 v1.115.0 没有这个问题，修复随 <a href="https://github.com/BerriAI/litellm/releases/tag/v1.115.1">v1.115.1</a> 发布。拿这批回放能定位到网关处理回复的过程，不能据此估算线上有多少请求受影响。</p>
+<p>再看另一组数据。开发者用修复后的代码，通过非流式 <code>/v1/responses</code> 实际调用 Bedrock Converse 上的 Claude Opus 5.6。<strong>8 次里没有一次切开答案，只有 6 次拿到单条可解析的 JSON。</strong> 另 2 次 Claude 没有给出 JSON。应用同样拿不到可用的对象，这时再改切分逻辑也补不出答案。</p>
+</section>
+<section id="offset">
+<h2>从计划句末尾到字段名中间</h2>
+<p>在这条非流式路径里，模型先思考，写计划，再思考，最后用 <code>json_tool_call</code> 提交结构化答案。为了还原书写顺序，LiteLLM 给后一个思考块记下 <code>text_offset</code>，表示它前面已经写了多少正文。只要正文还在，网关就知道该把思考块插回哪里。</p>
+<p>用项目的<a href="https://github.com/BerriAI/litellm/blob/v1.115.1/tests/unit/llms/bedrock/chat/test_converse_thinking_written_order.py#L176-L223">单元测试</a>看得最清楚。计划是 <code>My plan</code>，连空格共 7 个字符。结构化答案选了林茨，置信度低。网关把工具参数转成 JSON 文本，用它替换计划句。出错的版本留下了 7 这个位置。</p>
+<figure tabindex="0" aria-label="同一个偏移量落在新旧两份正文的不同位置，可横向滚动">
+<svg viewBox="0 0 760 270" role="img" aria-labelledby="cut-title">
+<title id="cut-title">My plan 在第七个字符后结束。换成 JSON 后，同一位置落在 answer 的 e 和 r 之间。</title>
+<text x="25" y="36" font-weight="700">替换前</text>
+<text x="142" y="36" fill="#506674">计划句结束，接着是第二个思考块</text>
+<rect x="142" y="54" width="224" height="50" rx="5" fill="#f1f8fc" stroke="#3179a1" stroke-width="1.7"/>
+<rect x="386" y="54" width="194" height="50" rx="5" fill="#fff" stroke="#3179a1" stroke-width="1.7"/>
+<text x="483" y="86" text-anchor="middle" fill="#215d84">思考块</text>
+<text x="142" y="142" class="mono" fill="#ad411e" font-weight="bold">text_offset = 7</text>
+<text x="389" y="142" font-size="16" fill="#ad411e">正文换了，位置没变</text>
+<text x="25" y="197" font-weight="700">替换后</text>
+<rect x="142" y="164" width="224" height="50" rx="5" fill="#fff4ed" stroke="#c6502a" stroke-width="1.7"/>
+<rect x="368" y="164" width="352" height="50" rx="5" fill="white" stroke="#c6502a" stroke-width="1.7"/>
+<g class="mono" font-size="23" text-anchor="middle">
+<text x="158" y="87">M</text><text x="190" y="87">y</text><text x="222" y="87">␣</text><text x="254" y="87">p</text><text x="286" y="87">l</text><text x="318" y="87">a</text><text x="350" y="87">n</text>
+<text x="158" y="197">{</text><text x="190" y="197">"</text><text x="222" y="197">a</text><text x="254" y="197">n</text><text x="286" y="197">s</text><text x="318" y="197">w</text><text x="350" y="197">e</text><text x="382" y="197">r</text><text x="414" y="197">"</text><text x="446" y="197">:</text><text x="478" y="197">"</text><text x="510" y="197">L</text><text x="542" y="197">i</text><text x="574" y="197">n</text><text x="606" y="197">z</text><text x="638" y="197">"</text><text x="670" y="197">,</text><text x="702" y="197">…</text>
+</g>
+<path d="M366 47V223" stroke="#ad411e" stroke-width="2.2" stroke-dasharray="5 4"/>
+<text x="142" y="249" fill="#ad411e">切口落在字段名 answer 里面，左边到 e，右边从 r 开始。</text>
+</svg>
+<figcaption>空格用 ␣ 标出。下行是按测试对象写出的紧凑 JSON，图中省略尾部。这是切分原理示意，现场请求的计划句长度可以不同。</figcaption>
+</figure>
+<p>等 <code>/v1/responses</code> 按书写顺序组装输出，网关读到这个位置，就把第二个思考块放进了字段名中间。思考块前后的文本各成了一条 <code>message</code>。这时应用无论取第一条还是最后一条，都只拿到半截对象。这里有个条件，旧位置得落在新正文中间。如果计划句比新正文还长，切分函数会把位置限制在正文末尾，便看不到这种断法。</p>
+<div class="demo" id="demo" hidden>
+<h3>用同一份答案试两次</h3>
+<div class="controls" role="group" aria-label="选择如何处理计划句的偏移量">
+<button type="button" data-mode="keep" aria-pressed="true" aria-controls="result">沿用旧位置</button>
+<button type="button" data-mode="clear" aria-pressed="false" aria-controls="result">清除旧位置</button>
+</div>
+<div id="result" class="output" aria-live="polite" aria-atomic="true"></div>
+<p class="note">每行代表一条消息的正文。浏览器按上图的规则模拟切分，逐行调用 <code>JSON.parse</code>。演示只用测试里的对象，不请求模型。</p>
+</div>
+</section>
+<section id="fix">
+<h2>为什么不能把所有偏移量都删掉</h2>
+<p>修复落在网关决定如何处理工具参数的那一步。<strong>要看原来的字还在不在。</strong> <a href="https://github.com/BerriAI/litellm/pull/61365">Converse 修复说明</a>把两种情形分开了。</p>
+<div class="tw" tabindex="0" role="region" aria-label="替换和追加两种分支对照，可横向滚动">
+<table>
+<thead><tr><th scope="col">这轮用了哪些工具</th><th scope="col">网关怎么写正文</th><th scope="col">计划句后的位置怎么办</th></tr></thead>
+<tbody>
+<tr><th scope="row">只有 JSON 工具</th><td>计划句另存，正文换成 JSON。</td><td>清除思考块上的旧偏移量，保留思考块。答案可以整条发出。</td></tr>
+<tr><th scope="row">还调用了应用提供的工具</th><td>保留原正文，把 JSON 追加到末尾。</td><td>保留偏移量。计划句还在原处，思考块依然可以排在它后面。</td></tr>
+</tbody>
+</table>
+</div>
+<p>同一个错误还会被接口的返回格式遮住。开发者在另一组修复前的实调中，用非流式 <code>/v1/chat/completions</code> 走 Converse，4 次都拿到了有效 JSON，4 次的第二个思考块上也都留着过期的偏移量。这个接口用一条 <code>content</code> 返回正文，没按那个位置拆开它。只断言这条字符串能解析，回归测试就会放过错误。</p>
+</section>
+<section id="check">
+<h2>把断言写到 Agent 取答案的地方</h2>
+<p>如果你的网关也会重写正文，我建议给它留一条固定输入。沿用上面的计划句和答案，在同一次测试里检查两个地方。</p>
+<p><strong>在网关换完正文时，</strong>检查对象能否还原成原来的字段和值，两个思考块是否还在，旧位置是否已经清掉。再加一次应用自己的工具调用，走追加分支，检查原文和位置是否一起保留。</p>
+<p><strong>在 Agent 读回复时，</strong>用它实际消费的非流式接口取出消息。对这道只要一份 JSON 的题，断言只有一条正文消息，单独解析就能得到原对象。测试里如果先把所有消息拼起来再解析，恰好会把上面的切口接回去。</p>
+<p>上表只讨论非流式 Converse。流式请求走另一套解码逻辑。回移记录还列出一个已知问题，流式请求同时指定 JSON 格式和应用自己的工具时，仍可能打乱书写顺序。</p>
+<p>最后，把包含思考块的整轮回复传回 Claude，再跑下一轮。项目记录里，计划句移出正文后，后一个思考块的签名可能通不过校验，服务返回 HTTP 400。v1.115.0 就有这个问题。能读出本轮的 JSON，只验到了应用收答案这一步。</p>
+</section>
+<section id="sources">
+<h2>原文与代码</h2>
+<ul>
+<li><a href="https://github.com/BerriAI/litellm/releases/tag/v1.115.1">LiteLLM v1.115.1 发布说明</a>及<a href="https://api.github.com/repos/BerriAI/litellm/releases/tags/v1.115.1">发布记录</a>。发布日期、AWS Bedrock 条目和回移清单。</li>
+<li><a href="https://github.com/BerriAI/litellm/pull/61342">回移 PR #61342</a>。展开 Details，见 Affected release、Screenshots / Proof of Fix 和 After。三个版本、32 条回放、仓库选址请求和修复后 8 次实调见此处。流式混用工具的限制见 Caveats。</li>
+<li><a href="https://github.com/BerriAI/litellm/pull/61365">Converse 修复 PR #61365</a>。User Flow 和 Proof of Fix 给出消息顺序、偏移量 7 的回归测试和 Chat Completions 的 4 次对照。回传 400 的签名校验原因见本 PR 的 Caveats。两份 PR 使用不同的提交，实调次数分开计算。</li>
+<li>v1.115.1 的<a href="https://github.com/BerriAI/litellm/blob/v1.115.1/tests/unit/llms/bedrock/chat/test_converse_thinking_written_order.py#L176-L223">测试输入与断言</a>、<a href="https://github.com/BerriAI/litellm/blob/v1.115.1/litellm/llms/bedrock/chat/converse_transformation.py#L3348-L3370">位置记录</a>、<a href="https://github.com/BerriAI/litellm/blob/v1.115.1/litellm/llms/bedrock/chat/converse_transformation.py#L3723-L3779">替换和追加</a>、<a href="https://github.com/BerriAI/litellm/blob/v1.115.1/litellm/litellm_core_utils/prompt_templates/factory.py#L3505-L3524">切分函数</a>与<a href="https://github.com/BerriAI/litellm/blob/v1.115.1/litellm/responses/litellm_completion_transformation/transformation.py#L4394-L4470">消息组装</a>。回放与实调数字来自项目记录，文中演示和测试建议由本文给出。</li>
+</ul>
+</section>
+<footer>
+<p>X、Reddit 今日未覆盖。</p>
+<p>把网关的这次改动放回 Agent 系统里看，<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>讨论能力增量落在哪一层，<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>讨论改完后凭什么验收。</p>
+</footer>
+</main>
+</div>
+<script>
+(() => {
+  const demo = document.getElementById('demo');
+  const output = document.getElementById('result');
+  const buttons = demo.querySelectorAll('button');
+  const answer = JSON.stringify({answer:'Linz', confidence:'low'});
+  const offset = 'My plan'.length;
+  function render(mode) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    const parts = mode === 'keep' ? [answer.slice(0, offset), answer.slice(offset)] : [answer];
+    output.replaceChildren();
+    for (const part of parts) {
+      const row = document.createElement('div');
+      row.className = 'piece';
+      const code = document.createElement('code');
+      code.textContent = part;
+      const status = document.createElement('b');
+      try {
+        JSON.parse(part);
+        status.textContent = '解析成功';
+        row.classList.add('ok');
+      } catch {
+        status.textContent = '解析失败';
+      }
+      row.append(code, status);
+      output.append(row);
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => render(button.dataset.mode));
+  render('keep');
+  demo.hidden = false;
+})();
+</script>
+</body>
+</html>
