@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两套提示各修好 8 份补丁，只有 4 份重合</title>
+<meta name="description" content="MiniMax M2.5 接手的 67 份补丁都修好了原问题，又弄坏了旧功能。两套提示下各有 8 份通过全部指定测试。按补丁编号配对，只有 4 份两边都过。只在一边通过的 8 份，另一边全被记为无效编辑，测试跳过。">
+<style>
+:root{--ink:#192e3c;--muted:#4e6472;--line:#d6e0e1;--teal:#006956;--blue:#295794;--rust:#a04423}
+*{box-sizing:border-box}
+html{scroll-padding-top:26px}
+body{margin:0;background:white;color:var(--ink);font:17px/1.88 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#86b4ac}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ce8743;outline-offset:3px}
+.wrap{max-width:1156px;margin:0 auto;padding:54px 32px 78px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:64px}
+nav{align-self:start;position:sticky;top:44px;font-size:14px}
+nav a{text-decoration:none;color:var(--muted);display:block;padding:7px 0}
+nav a:hover{color:var(--teal);text-decoration:underline}
+nav .brand{padding:2px 0 21px;font:bold 17px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--teal);border-bottom:1px solid var(--line);margin-bottom:14px}
+nav .brand:before{content:"";display:inline-block;width:9px;height:16px;background:var(--teal);vertical-align:-2px;margin-right:10px;box-shadow:4px -4px #addbca}
+main { min-width:0; }
+header{border-top:3px solid var(--teal);padding-top:17px}
+.kicker{font-size:14px;letter-spacing:.045em;color:var(--muted);font-weight:600}
+time{font-variant-numeric:tabular-nums}
+h1,h2,strong{color:#102d39}
+h1{margin:16px 0 22px;font-size:clamp(32px,3.1vw,41px);line-height:1.36;letter-spacing:-.025em;text-wrap:balance}
+h1 span{color:var(--teal);white-space:nowrap}
+h2{font-size:26px;line-height:1.48;margin:44px 0 14px;letter-spacing:-.02em;text-wrap:pretty}
+p{margin:14px 0}
+.lead{font-size:20px;line-height:1.82;margin-bottom:20px}
+code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+code{color:#284558;background:#f2f5f6;padding:1px 4px;border-radius:3px}
+figure { overflow-x:auto; }
+figure{margin:24px 0 21px;background:white;border:1px solid #bdd4d0;border-radius:7px;padding:0}
+figcaption{font-size:14px;line-height:1.7;color:var(--muted);background:#f6f9f9;border-top:1px solid #e2eae9;padding:12px 18px;position:sticky;left:0}
+figure svg { display:block; min-width:700px; }
+svg{width:100%;height:auto;fill:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+svg .small{font-size:16px;fill:var(--muted)}
+svg .bold{font-weight:700}
+svg .id{font:600 18px ui-monospace,monospace}
+svg .pass{fill:var(--teal);font-weight:700}
+svg .skip{fill:var(--rust);font-weight:600}
+svg .cell{font-size:24px;font-weight:700}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;line-height:1.6}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f3f7f7;color:var(--muted);font-weight:600}
+td:first-child,td:nth-child(2){font:14px/1.7 ui-monospace,monospace}
+td.ok{color:var(--teal);font-weight:600}
+td.na{color:var(--rust)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 13px}
+[hidden]{display:none}
+button{color:#294759;cursor:pointer;border:1px solid #b6c8ce;border-radius:5px;line-height:1.6;font-family:inherit;font-weight:600;font-size:14px;background:white;padding:9px 14px}
+button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+.note{font-size:14px;line-height:1.75;color:var(--muted);margin:10px 0}
+aside{border-left:3px solid #a8bebd;padding:0 0 0 17px;font-size:16px;color:#38505c;margin:22px 0}
+footer{font-size:15px;border-top:1px solid var(--line);margin-top:42px;color:#435963}
+footer h2{margin-top:28px;font-size:22px}
+footer ul{padding-left:1.35em}
+li{margin:10px 0}
+footer li::marker{color:#609389}
+.end{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:25px;padding:17px 0 0}
+.hint{display:none}
+@media(max-width:960px){
+.wrap{padding:26px 24px 52px;display:block;max-width:860px}
+nav{position:static;display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+nav .brand{margin:0;padding:5px 0;border:0;font-size:15px}
+nav a{padding:4px 0}
+}
+@media(max-width:760px){
+.wrap{padding:15px 17px 44px}
+body{font-size:16px;line-height:1.85}
+nav{gap:0 17px;font-size:13px}
+nav .brand{width:100%;padding-bottom:6px}
+header{padding-top:14px}
+h1{font-size:clamp(25px,7.3vw,32px);line-height:1.44;margin:12px 0 15px}
+h1 span{display:block}
+.kicker{font-size:13px}
+.lead{font-size:18px;line-height:1.77}
+h2{font-size:22px;margin-top:34px}
+.hint{display:inline;color:var(--teal)}
+figcaption{padding:10px 12px}
+figure{margin:18px 0}
+.filters{gap:6px}
+button{font-size:13px;padding:9px 10px}
+}
+@media print{
+nav,.filters,.end,.hint{display:none}
+.wrap{display:block;padding:0}
+figure,table{break-inside:avoid}
+figure svg,.tw table{min-width:0}
+tbody[hidden]{display:table-row-group}
+}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/">FRONTIER</a>
+<a href="#django">同一道 Django 题</a>
+<a href="#pairs">按补丁配对</a>
+<a href="#check">下一轮怎么查</a>
+<a href="#sources">原文与数据</a>
+</nav>
+<main>
+<header>
+<div class="kicker"><time datetime="2026-12-26">2026-12-26</time>　/　编码 Agent　/　预印本复核</div>
+<h1>两套提示各修好 8 份补丁，<span>只有 4 份重合</span></h1>
+<p class="lead">给 MiniMax M2.5 换一套修复提示，成绩从 <strong>8/67</strong> 变成了 <strong>8/67</strong>。按补丁编号核对，成功名单上少了 4 份，又添了 4 份。<strong>这 8 份只在一边修好，另一边全都跳过了测试。</strong></p>
+</header>
+<p>这批补丁来自预印本 <a href="https://arxiv.org/html/2612.41320v1">Repair-the-Repair 实验</a>。它们都有个麻烦的共同点。工单要求修的功能已经通过了目标测试，原先能过的旧测试却有了失败项。接手的 Agent 得保住前一笔修复，再把坏掉的旧功能救回来。两组指定测试全过，才算完整修好。</p>
+<section id="django">
+<h2>同一道 Django 题，两份补丁对调了结果</h2>
+<p>Django 的 <a href="https://github.com/django/django/pull/13660">shell 命令曾在执行带嵌套作用域的代码时崩溃</a>。看这道题的两份候选补丁。编号 <code>0011</code> 和 <code>0016</code> 都改了 <code>shell.py</code>，给执行命令和读取标准输入的两处 <code>exec</code> 传入空字典。后者还带了一份复现脚本。它们是交给模型看的起始材料。</p>
+<p>通用提示给出工单、候选补丁和局部源码。另一套提示把局部源码那一栏换成改了哪些符号、补丁影响了什么和相关的代码结构，下文叫它“影响提示”。作者发布的两份模板都要求修复回归、保住原修复，也都要求从基线源码里照抄要替换的片段。</p>
+<figure tabindex="0" aria-label="同一工单的两份候选补丁，可横向滚动">
+<svg viewBox="0 0 760 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle ddesc">
+<title id="dtitle">Django 同一工单下的两份候选补丁</title>
+<desc id="ddesc">通用提示在 0011 跳过测试、0016 完整修好。影响提示下的结果恰好相反。</desc>
+<rect width="760" height="256" fill="white"/>
+<g class="bold"><text x="25" y="37">候选补丁</text><text x="441" y="37" text-anchor="middle">通用提示</text><text x="644" y="37" text-anchor="middle">影响提示</text></g>
+<path d="M24 54H736" stroke="#c8d5db"/>
+<g fill="#fff6ef" stroke="#ce805e" stroke-width="1.5"><rect x="349" y="72" width="184" height="69" rx="5"/><rect x="552" y="160" width="184" height="69" rx="5"/></g>
+<g fill="#effaf5" stroke="#30947e" stroke-width="1.5"><rect x="552" y="72" width="184" height="69" rx="5"/><rect x="349" y="160" width="184" height="69" rx="5"/></g>
+<g class="id"><text x="25" y="99">PCRR-0011</text><text x="25" y="187">PCRR-0016</text></g>
+<g class="small"><text x="25" y="126">修改 shell.py</text><text x="25" y="214">同样修改 shell.py，另附复现脚本</text></g>
+<g text-anchor="middle">
+<g class="skip"><text x="441" y="113">无效编辑 · 未测</text><text x="644" y="201">无效编辑 · 未测</text></g>
+<g class="pass"><text x="644" y="113">两组测试都过</text><text x="441" y="201">两组测试都过</text></g>
+</g>
+</svg>
+<figcaption><span class="hint">左右滑动看全图。 </span>从工单 django__django-13660 选出这两份。每行固定同一份候选补丁，横着看两套提示的结果。</figcaption>
+</figure>
+<p>如果报表只记工单号和“有没有修好过”，这道题两边都能打勾。只看图中这两份，通用提示修好的是 <code>0016</code>，影响提示修好的是 <code>0011</code>。至于那份复现脚本有没有左右回答，实验没有单独增删它来验证。</p>
+</section>
+<section id="pairs">
+<h2>没修好，先看跑没跑测试</h2>
+<p>预印本的样本是从 43 张 SWE-bench 工单筛出的 67 份候选补丁。同一工单可以贡献多份。作者在每份补丁上用每套提示各生成一次，不给模型看中途的测试结果再改。</p>
+<p>我把作者的 <a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/results/minimax_m2_5_anchored_results.csv">MiniMax 逐条结果</a>按 <code>pcrr_id</code> 配对，把未成功的记录拆开。能应用编辑、但至少一组指定测试没过，记作“测试未全过”。另一类标为 <code>INVALID</code>，测试状态是 <code>SKIPPED</code>，两组测试的结果栏都是空的。</p>
+<figure tabindex="0" aria-label="两套提示的配对计数，可横向滚动">
+<svg viewBox="0 0 760 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mtitle mdesc">
+<title id="mtitle">按候选补丁编号配对的结果，单位为份</title>
+<desc id="mdesc">每行是通用提示结果，每列是影响提示结果。与完整修好相对的两个测试未全过格子都是零。</desc>
+<rect width="760" height="332" fill="white"/>
+<g class="bold" fill="#295794"><text x="24" y="42">通用提示 ↓</text><text x="220" y="42">影响提示 →</text></g>
+<path d="M212 55H731" stroke="#99b2c7"/>
+<g text-anchor="middle" class="bold"><text x="295" y="84">完整修好</text><text x="471" y="84">测试未全过</text><text x="647" y="84">无效编辑</text></g>
+<g class="bold"><text x="24" y="139">完整修好</text><text x="24" y="211">测试未全过</text><text x="24" y="283">无效编辑</text></g>
+<rect x="212" y="102" width="166" height="60" rx="5" fill="#e8f7f2" stroke="#218c78" stroke-width="1.6"/>
+<g fill="#fff3eb" stroke="#c97955" stroke-width="1.6"><rect x="564" y="102" width="166" height="60" rx="5"/><rect x="212" y="246" width="166" height="60" rx="5"/></g>
+<g fill="white" stroke="#6a8eb8" stroke-dasharray="5 4" stroke-width="1.6"><rect x="388" y="102" width="166" height="60" rx="5"/><rect x="212" y="174" width="166" height="60" rx="5"/></g>
+<g fill="#f5f7f9" stroke="#c6d2dd">
+<rect x="388" y="174" width="166" height="60" rx="5"/><rect x="564" y="174" width="166" height="60" rx="5"/>
+<rect x="388" y="246" width="166" height="60" rx="5"/><rect x="564" y="246" width="166" height="60" rx="5"/>
+</g>
+<g class="cell" text-anchor="middle">
+<text x="295" y="141" class="pass">4</text><text x="471" y="141" fill="#295794">0</text><text x="647" y="141" class="skip">4</text>
+<text x="295" y="213" fill="#295794">0</text><text x="471" y="213">14</text><text x="647" y="213">8</text>
+<text x="295" y="285" class="skip">4</text><text x="471" y="285">16</text><text x="647" y="285">17</text>
+</g>
+</svg>
+<figcaption><span class="hint">左右滑动看全图。 </span>每份候选补丁只进一格，合计 67 份。绿色是两边都修好，橙色是只有一边修好。蓝色虚框表示一边修好、另一边测了却没全过。</figcaption>
+</figure>
+<p>先看首行。通用提示修好的 8 份里，影响提示也修好 4 份，另外 4 份都被记为无效编辑。再看首列，反过来也一样。<strong>两个蓝色虚框里都是零。</strong> 这批记录里，找不到一份补丁在一边全过、另一边跑了测试却没全过。</p>
+<p>下表列出至少在一边修好的候选补丁。切换分组，可以逐个核对编号。</p>
+<div class="filters" role="group" aria-label="按修复结果筛选" hidden>
+<button type="button" aria-pressed="true" data-show="generic" aria-controls="ledger">只在通用提示下</button>
+<button type="button" aria-pressed="false" data-show="effect" aria-controls="ledger">只在影响提示下</button>
+<button type="button" aria-pressed="false" data-show="both" aria-controls="ledger">两边都修好</button>
+</div>
+<div class="tw" tabindex="0" role="region" aria-label="成功名单，手机可左右滑动">
+<table id="ledger" aria-live="polite" aria-label="至少一边完整修好的候选补丁">
+<thead><tr><th scope="col">候选编号</th><th scope="col">工单</th><th scope="col">通用提示</th><th scope="col">影响提示</th></tr></thead>
+<tbody id="generic">
+<tr><td>0016</td><td>django__django-13660</td><td class="ok">完整修好</td><td class="na">未测</td></tr>
+<tr><td>0028</td><td>matplotlib__matplotlib-24149</td><td class="ok">完整修好</td><td class="na">未测</td></tr>
+<tr><td>0032</td><td>psf__requests-863</td><td class="ok">完整修好</td><td class="na">未测</td></tr>
+<tr><td>0057</td><td>sympy__sympy-20442</td><td class="ok">完整修好</td><td class="na">未测</td></tr>
+</tbody>
+<tbody id="effect">
+<tr><td>0001</td><td>django__django-11039</td><td class="na">未测</td><td class="ok">完整修好</td></tr>
+<tr><td>0009</td><td>django__django-13028</td><td class="na">未测</td><td class="ok">完整修好</td></tr>
+<tr><td>0011</td><td>django__django-13660</td><td class="na">未测</td><td class="ok">完整修好</td></tr>
+<tr><td>0058</td><td>sympy__sympy-24066</td><td class="na">未测</td><td class="ok">完整修好</td></tr>
+</tbody>
+<tbody id="both">
+<tr><td>0014</td><td>django__django-13660</td><td class="ok">完整修好</td><td class="ok">完整修好</td></tr>
+<tr><td>0030</td><td>psf__requests-2317</td><td class="ok">完整修好</td><td class="ok">完整修好</td></tr>
+<tr><td>0031</td><td>psf__requests-2674</td><td class="ok">完整修好</td><td class="ok">完整修好</td></tr>
+<tr><td>0037</td><td>pylint-dev__pylint-5859</td><td class="ok">完整修好</td><td class="ok">完整修好</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">表中略去编号前缀 PCRR-。“未测”指这次恢复编辑的测试被跳过，起始补丁入选时已经测过。<span class="hint">左右滑动看全表。</span></p>
+</section>
+<section id="check">
+<h2>先查编辑器有没有改动文件</h2>
+<p>假如你接手的是 <code>0016</code>，有人问“换提示后，哪条旧测试又坏了？”结果表答不上来。影响提示这一行的测试结果是空的。模板还允许模型在找不到安全替换的位置时交空答。仅凭无效标签，分不清模型主动留空、替换片段没对上，还是别的原因。</p>
+<aside><strong>编辑起点也有一处出入。</strong> <a href="https://arxiv.org/html/2612.41320v1#S5.SS0.SSS0.Px3">论文的实验设计</a>写的是在候选状态上应用恢复编辑。公开的 <a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/src/edit_recovery.py">编辑脚本</a>先复制基线仓库，只有 <code>recovery_v3</code> 分支先打候选补丁。这里比较的两个 MiniMax 分支都没走那一步。只凭公开材料，无法确认当时运行的工作区里是哪一版代码。上面的配对只用作者公布的结果标签。</aside>
+<p>我会在回归报表里保留补丁编号。点开编号，先看编辑前的文件版本、模型返回的替换块和应用结果。编辑器成功生成了可测的补丁，再并排看目标测试和旧测试。没有生成可测的补丁，先把原回答交给同一个编辑器回放，查空输出、匹配位置和拒绝原因。</p>
+<p>这批样本专挑修好一处又弄坏一处的补丁。每个条件只生成一次，托管接口也没有固定推理种子。换一轮还会不会是同一批编号，要靠重复跑来回答。眼下能据此改的是排查顺序。<strong>先把无效编辑从测试失败里分出来，再判断模型改坏了什么。</strong></p>
+</section>
+<footer id="sources">
+<h2>原文与数据</h2>
+<ul>
+<li>arXiv 预印本 <a href="https://arxiv.org/html/2612.41320v1#S4">Patch-Conditioned Regression Recovery from Partial Success in Coding Agents</a>。样本数和筛选见基准构建，<a href="https://arxiv.org/html/2612.41320v1#S6.SS2">配对比较</a>给出两边各自独有的成功数，<a href="https://arxiv.org/html/2612.41320v1#A1">附录</a>说明模型、编辑接口和复现限制。</li>
+<li>作者发布的 <a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/results/minimax_m2_5_anchored_results.csv">MiniMax M2.5 结果表</a>是正文数字、两张图和名单的依据。本文按候选编号对齐两条策略记录，分别数出每种结果组合。<code>SUCCESS</code> 为完整修好，<code>INVALID</code> 为无效编辑，其余合为测试未全过。通用提示对应 <code>minimax_generic</code>，影响提示对应 <code>minimax_recovery_v2</code>。</li>
+<li><a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/data/pcrr_v1_manifest.csv">候选编号与文件对照</a>、<a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/data/patches/1b5c4b14e7b186dbdeb26bc08968a397766d32b4bded099cca8be9549ebcfded.diff">0011 补丁</a>、<a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/data/patches/aeed1d5b40758800088ab2b76ea28f4654f0178bd0464337cefcccfbbaf52277.diff">0016 补丁</a>及 <a href="https://github.com/django/django/pull/13660">Django 上游修复</a>。两份候选补丁都可以直接对照 <code>shell.py</code> 的改动。</li>
+<li>两份 MiniMax 模板分别见<a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/prompts/minimax_generic_edit_revision.txt">通用提示</a>和<a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/prompts/minimax_recovery_v2_edit_revision.txt">影响提示</a>。编辑起点见<a href="https://huggingface.co/datasets/DataRepo/pcrr-artifact/raw/02373f547ed37afeec8b7ed6a6e2bc5c664b438d/src/edit_recovery.py">脚本里的 copy_base_repo 和 main</a>。</li>
+</ul>
+<p class="note">X、Reddit 今日未覆盖。</p>
+<p>把这次提示改动放回系统里看，<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>帮你定位改动落在哪一层，<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>接着讨论凭什么保留这次改动。</p>
+<div class="end"><a href="/frontier/">← 返回 Frontier</a><a href="#top">回到页首 ↑</a></div>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.filters')
+const buttons = controls.querySelectorAll('button')
+function showGroup(group) {
+  for (const body of document.querySelectorAll('#ledger tbody')) body.hidden = body.id !== group
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.show === group))
+}
+for (const button of buttons) button.addEventListener('click', () => showGroup(button.dataset.show))
+showGroup('generic')
+controls.hidden = false
+</script>
+</body>
+</html>

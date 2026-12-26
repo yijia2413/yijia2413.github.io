@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "两套提示各修好 8 份补丁，只有 4 份重合"
+  date: "2026-12-26"
+  url: /frontier/2026-12-26-eight-fixes-four-overlap.html
+  summary: "MiniMax M2.5 接手的 67 份补丁都修好了原问题，又弄坏了旧功能。两套提示下各有 8 份通过全部指定测试。按补丁编号配对，只有 4 份两边都过。只在一边通过的 8 份，另一边全被记为无效编辑，测试跳过。"
 - title: "旧偏移量把完整的 JSON 切成了两段"
   date: "2026-12-25"
   url: /frontier/2026-12-25-stale-offset-splits-json.html
