@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>「立即发送」被拒后，第二条消息先跑了</title>
+<meta name="description" content="T3 Code 让 one 和 two 依次排队。尝试把 one 送进当前轮次遭拒后，服务端先启动了 two。修复保留了 one 的排序键。再看一条手动调序的回归用例，就能分清保留相对顺序和记住原来排第几有什么差别。">
+<style id="ks-tokens">
+/* Knowledge Studio | Ant Design | v3 */
+:root{
+ --s2:2px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+ --sz2:2px;--sz4:4px;--sz6:6px;--sz8:8px;--sz12:12px;--sz14:14px;--sz16:16px;--sz18:18px;--sz20:20px;--sz24:24px;--sz28:28px;--sz32:32px;--sz36:36px;--sz40:40px;--sz44:44px;--sz48:48px;--sz56:56px;--sz64:64px;--sz72:72px;--sz80:80px;--sz88:88px;--sz96:96px;--sz104:104px;--sz112:112px;--sz120:120px;--sz128:128px;--sz136:136px;--sz144:144px;--sz160:160px;--sz176:176px;--sz192:192px;--sz200:200px;--sz208:208px;--sz216:216px;--sz224:224px;--sz232:232px;--sz240:240px;--sz256:256px;--sz264:264px;--sz272:272px;--sz280:280px;--sz288:288px;--sz304:304px;--sz320:320px;--sz336:336px;--sz352:352px;--sz360:360px;--sz384:384px;--sz400:400px;--sz432:432px;--sz480:480px;--sz560:560px;--sz600:600px;--sz784:784px;--sz992:992px;--sz1600:1600px;
+ --r4:4px;--r6:6px;--r8:8px;--r12:12px;
+ --fs12:12px;--fs14:14px;--fs16:16px;--fs20:20px;--fs24:24px;
+ --lh20:20px;--lh22:22px;--lh24:24px;--lh28:28px;--lh32:32px;
+ --hair:1px;--round:50%;--normal:400;--medium:500;--bold:600;--heavy:700;
+ --face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --white:#fff;--navy:#192a4d;--on-navy:#e4ebff;--brand:#395eee;--brand-hi:#7397ff;--brand-lo:#233fa8;
+ --bar0:#09725d;--bar1:#b63344;--bar2:#965009;--shadow:none;--underline:inset 0 -2px var(--blue);
+ --control-sm:var(--sz24);--control-md:var(--sz32);--control-lg:var(--sz40);--header:var(--sz64);--touch:var(--sz40);
+ --side:var(--sz224);--rail:var(--sz72);--gutter:var(--s16);--page:var(--s32);--pad:var(--s24);--canvas:var(--sz1600);
+ --node:var(--sz176);--plot:var(--sz288);--track:var(--sz56);--trans:.16s;--track-tight:-.025em;
+ color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;} }
+:root[data-theme=light]{color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;}
+:root[data-theme=dark]{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}
+@media(min-width:1600px){:root{--side:var(--sz240);--page:var(--s40);--gutter:var(--s24);--node:var(--sz176)} }
+@media(max-width:1199px){:root{--side:var(--sz208);--page:var(--s24);--pad:var(--s16);--node:var(--sz160)} }
+@media(max-width:991px){:root{--side:0px;--touch:var(--sz40)} }
+@media(max-width:767px){:root{--page:var(--s16);--header:var(--sz56);--gutter:var(--s16);--control-md:var(--sz40);--node:var(--sz160)} }
+@media(max-width:575px){:root{--plot:auto;--gutter:var(--s12)} }
+@media(prefers-reduced-motion:reduce){:root{--trans:0s} }
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s24)}
+body{margin:0;font-family:var(--face);font-size:var(--fs16);line-height:var(--lh28);color:var(--ink);background:var(--card)}
+a{color:var(--blue);text-decoration-thickness:var(--hair);text-underline-offset:var(--s4)}
+a:hover{color:var(--teal)}
+:focus-visible{outline:var(--s2) solid var(--blue);outline-offset:var(--s4)}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--s48);max-width:calc(var(--sz784) + var(--side) + var(--s48) + var(--page) * 2);margin:auto;padding:var(--s48) var(--page) var(--s64)}
+nav{position:sticky;top:var(--s40);align-self:start;font-size:var(--fs14);line-height:var(--lh22)}
+nav a{color:var(--p);display:flex;align-items:center;gap:var(--s12);text-decoration:none;min-height:var(--touch)}
+nav .brand{font-family:var(--mono);font-weight:var(--heavy);font-size:var(--fs20);color:var(--blue);margin-bottom:var(--s24)}
+.brand b{display:grid;gap:var(--s4);width:var(--sz24)}
+.brand b:before,.brand b:after{content:"";display:block;width:var(--sz16);height:var(--sz6);background:var(--blue)}
+.brand b:after{justify-self:end;background:var(--teal)}
+.links{border-top:var(--hair) solid var(--edge);padding-top:var(--s12)}
+.links a:before{content:"";background:var(--edge);width:var(--sz12);height:var(--sz2)}
+.links a:hover,.links a[aria-current]{color:var(--blue);font-weight:var(--bold)}
+.links a:hover:before,.links a[aria-current]:before{background:var(--blue)}
+main { min-width:0; }
+header{border-top:var(--sz4) solid var(--blue);padding-top:var(--s16)}
+.meta,.note,figcaption,footer,.hint{font-size:var(--fs14);line-height:var(--lh24);color:var(--dim)}
+.meta{font-weight:var(--bold);font-variant-numeric:tabular-nums}
+.meta time{font-family:var(--mono);color:var(--blue)}
+h1,h2{letter-spacing:var(--track-tight);text-wrap:balance}
+h1{font-size:var(--fs24);line-height:var(--lh32);margin:var(--s16) 0}
+h1 span{color:var(--blue)}
+h2{font-size:var(--fs20);line-height:var(--lh28);margin:var(--s40) 0 var(--s12)}
+p{margin:var(--s12) 0;text-wrap:pretty}
+.lead{font-size:var(--fs20);line-height:var(--lh32);color:var(--p)}
+code,samp{font-size:var(--fs16);font-family:var(--mono);font-weight:var(--medium);overflow-wrap:anywhere}
+code{color:var(--blue)}
+samp{color:var(--ink);font-weight:var(--bold)}
+figure { overflow-x:auto; }
+figure{background:var(--white);border:var(--hair) solid var(--edge);border-radius:var(--r8);margin:0}
+figure svg { display:block; min-width:700px; }
+figure svg{width:100%;height:auto}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.chart{margin:var(--s24) 0 var(--s20)}
+figcaption{position:sticky;left:0;padding:var(--s12) var(--s16);color:var(--navy);border-top:var(--hair) solid var(--dot)}
+svg text{font-family:var(--face);font-size:var(--fs16);fill:var(--navy)}
+svg .label{font-weight:var(--heavy)}
+svg .word{font-family:var(--mono);font-size:var(--fs20);font-weight:var(--heavy);text-anchor:middle}
+svg .blue{fill:var(--brand-lo)}
+svg .green{fill:var(--bar0)}
+svg .warn{fill:var(--bar1)}
+svg .light{fill:var(--white)}
+svg .small{font-size:var(--fs16)}
+.hint{display:none}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s8);margin:var(--s16) 0 var(--s12)}
+.try[hidden]{display:none}
+button{color:var(--p);font-family:var(--face);font-size:var(--fs14);font-weight:var(--bold);min-height:var(--touch);border-radius:var(--r6);border:var(--hair) solid var(--dim);background:var(--card);padding:var(--s8) var(--s16);cursor:pointer}
+button[aria-pressed=true]{color:var(--white);background:var(--darkbtn);border-color:var(--darkbtn)}
+button:hover{box-shadow:var(--underline)}
+.explain{margin-top:var(--s12);border-left:var(--sz4) solid var(--teal);padding-left:var(--s16);color:var(--p)}
+.explain.alt{border-color:var(--gold)}
+footer{margin-top:var(--s40);border-top:var(--hair) solid var(--edge);overflow-wrap:anywhere}
+footer h2{color:var(--ink);margin-top:var(--s24)}
+footer p{margin:var(--s8) 0}
+@media(max-width:1199px){
+.layout{gap:var(--s24)}
+}
+@media(max-width:991px){
+.layout{max-width:calc(var(--sz784) + var(--page) * 2);display:block;padding-top:var(--s16)}
+nav{position:static;margin-bottom:var(--s12)}
+nav .brand{margin-bottom:var(--s4)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s24);border:0;padding:0}
+.links a:before{display:none}
+}
+@media(max-width:767px){
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8)}
+.links a{min-height:var(--touch)}
+.hint{display:block;margin:0 0 var(--s8)}
+.lead{font-size:var(--fs16);line-height:var(--lh28)}
+button{padding:var(--s8) var(--s12)}
+h2{margin-top:var(--s32)}
+}
+@media print{
+nav,.try,.hint{display:none}
+.layout{display:block;margin:0;padding:0}
+.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/"><b aria-hidden="true"></b>FRONTIER</a>
+<div class="links">
+<a href="#trace">谁先开始执行</a>
+<a href="#position">回队时排在哪里</a>
+<a href="#move">中途有人调序</a>
+<a href="#check">怎样验收队列</a>
+<a href="#sources">原始记录</a>
+</div>
+</nav>
+<main>
+<header>
+<div class="meta"><time datetime="2026-12-27">2026-12-27</time>　/　T3 Code　·　消息队列</div>
+<h1>「立即发送」被拒后，<span>第二条消息先跑了</span></h1>
+<p class="lead">编程 Agent 正忙。你先给它留了句「把测试配置切到本地」，又发了句「跑一遍测试」。你想让第一条赶紧生效，点了「立即发送」，但当前轮次没接收这条消息。等它忙完，哪条先跑？</p>
+<p>在 T3 Code 修复前的<a href="https://github.com/pingdotgg/t3code/issues/66467">服务端复现</a>里，后排的那条先跑。上面是我举的例子，复现时排队的两条消息分别是 <code>one</code> 和 <code>two</code>。它们都到了，顺序却反了。</p>
+</header>
+<section id="trace">
+<h2>先看谁开工，再看谁先回复</h2>
+<p>点 <strong>Send now</strong>，服务端会尝试把一条排队的消息追加到正在运行的轮次里。T3 Code 把这种追加叫作 <code>steer</code>。服务端测试让提供方明确拒绝这次追加，等当前轮次结束，再逐次检查提供方拿到哪条消息来开新一轮。</p>
+<p>结果先是 <code>two</code>，再是 <code>one</code>。测试里连拒绝都是脚本指定的，乱序发生在模型回答之前。原报告特意把错误的启动顺序写成预期，所以它在旧版上「通过」，恰好复现了故障。</p>
+<p>项目成员 juliusmarminge 随后在 <a href="https://github.com/pingdotgg/t3code/pull/66470#issuecomment-8113847694">Web 端做了对照</a>。两边都用 Antigravity 1.6.4 和 Gemini 4 Neon。趁原命令 <code>sleep 5</code> 等待批准，依次排入 <code>one</code>、<code>two</code>，点前者的立即发送。待审批的命令让适配器拒绝追加。等两条都回到列表，验证者才放行原命令，此后没再碰队列。</p>
+<div class="chart">
+<p class="hint">左右滑动可对照修复前后。</p>
+<figure tabindex="0" aria-labelledby="cap-a">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 224" role="img" aria-labelledby="a-title a-desc">
+<title id="a-title">相同的入队顺序，修复前后的回复顺序相反</title>
+<desc id="a-desc">从上到下读。修复前 one 和 two 的连线交叉，先回 TWO。修复后两条线平行，先回 ONE。</desc>
+<rect width="760" height="224" fill="#fff"/>
+<g transform="translate(16 16)">
+<rect width="356" height="192" rx="8" fill="#fff" stroke="#c9666a" stroke-width="1.5"/>
+<text x="20" y="31" class="label warn">修复前 · 后排先回</text>
+<text x="20" y="63" class="small">入队顺序</text><text x="336" y="63" text-anchor="end" class="small">网页回复</text>
+<path d="M108 96 C165 96 191 154 248 154" fill="none" stroke="#3157d5" stroke-width="4"/>
+<path d="M108 154 C165 154 191 96 248 96" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M108 154 C165 154 191 96 248 96" fill="none" stroke="#09725d" stroke-width="4"/>
+<path d="M239 89l12 7-12 7Z" fill="#09725d"/><path d="M239 147l12 7-12 7Z" fill="#3157d5"/>
+<rect x="20" y="76" width="88" height="40" rx="5" fill="#ebf0ff" stroke="#3157d5"/>
+<rect x="20" y="134" width="88" height="40" rx="5" fill="#e2f7ef" stroke="#09725d"/>
+<rect x="252" y="76" width="84" height="40" rx="5" fill="#09725d"/>
+<rect x="252" y="134" width="84" height="40" rx="5" fill="#3157d5"/>
+<text x="64" y="103" class="word blue">one</text><text x="64" y="161" class="word green">two</text>
+<text x="294" y="103" class="word light">TWO</text><text x="294" y="161" class="word light">ONE</text>
+</g>
+<g transform="translate(388 16)">
+<rect width="356" height="192" rx="8" fill="#fff" stroke="#09725d" stroke-width="1.5"/>
+<text x="20" y="31" class="label green">修复后 · 队首先回</text>
+<text x="20" y="63" class="small">入队顺序</text><text x="336" y="63" text-anchor="end" class="small">网页回复</text>
+<path d="M108 96H242" stroke="#3157d5" stroke-width="4"/>
+<path d="M108 154H242" stroke="#09725d" stroke-width="4"/>
+<path d="M239 89l12 7-12 7Z" fill="#3157d5"/><path d="M239 147l12 7-12 7Z" fill="#09725d"/>
+<rect x="20" y="76" width="88" height="40" rx="5" fill="#ebf0ff" stroke="#3157d5"/>
+<rect x="20" y="134" width="88" height="40" rx="5" fill="#e2f7ef" stroke="#09725d"/>
+<rect x="252" y="76" width="84" height="40" rx="5" fill="#3157d5"/>
+<rect x="252" y="134" width="84" height="40" rx="5" fill="#09725d"/>
+<text x="64" y="103" class="word blue">one</text><text x="64" y="161" class="word green">two</text>
+<text x="294" y="103" class="word light">ONE</text><text x="294" y="161" class="word light">TWO</text>
+</g>
+</svg>
+<figcaption id="cap-a">每列从上往下读。按网页实测记录重画，左图先回 TWO，右图先回 ONE。线只连接消息和回复，不表示耗时。</figcaption>
+</figure>
+</div>
+<p>只看网页回复，可能会猜 <code>two</code> 做得快，抢先答完了。再看前面独立的脚本复现，服务端已经先把 <code>two</code> 交了出去。查这种故障，可以先对比消息入队和新轮次启动的次序。</p>
+</section>
+<section id="position">
+<h2>点按钮时，谁已经在等？</h2>
+<p>旧逻辑取消了 <code>one</code> 原来排队的那次运行，清空它的队列位置。发起追加时，系统记下当时最大的运行序号。等追加被拒，系统给这条消息新建一次运行，把它放到当时已经排着的普通消息后面。</p>
+<p>对一条刚写出来、从未排过队的补充指令，这样安排说得通。你写它之前，<code>two</code> 已经在等了。可这次 <code>one</code> 早就在排队。<strong>问「点按钮时谁已经在等」，答案里有 two。问「one 最初入队时谁排在它前面」，答案里没有 two。</strong> 两个时点之间，正好差了这条消息。</p>
+<p><a href="https://github.com/pingdotgg/t3code/commit/0cb30c08466576549415612c0b6f9b80f3f4e5f6.diff">合并的补丁</a>让原来的运行即使标成 <code>cancelled</code>，也先留下排序键 <code>queuePosition</code>。追加被拒，服务端按消息标识找到原记录，新运行沿用它的排序键和请求时间 <code>requestedAt</code>。<code>one</code> 换了一次运行，仍排在 <code>two</code> 前面。</p>
+</section>
+<section id="move">
+<h2>把消息塞回原来的第二行，还是会错</h2>
+<p>看<a href="https://github.com/pingdotgg/t3code/blob/0cb30c08466576549415612c0b6f9b80f3f4e5f6/apps/server/stories/SteeringAndStop.story.ts#L233-L253">合并代码里的调序用例</a>。队列起初是 <code>one → two → three → four</code>。这次点的是 <code>two</code>。等提供方答复时，列表上只剩 <code>one、three、four</code>。用户把 <code>three</code> 移到 <code>one</code> 前面。随后，追加 <code>two</code> 的请求被拒了。</p>
+<p>此时用户只移动过 <code>three</code>。<strong>没人让 two 越过 one。</strong> 现在第二行该留给 <code>one</code>，所以 <code>two</code> 得排第三。切换下图的排法，看看哪两条会换位。</p>
+<div class="chart">
+<div class="try" role="group" aria-label="比较归队方式" hidden>
+<button type="button" aria-pressed="true" data-mode="relative" aria-controls="return-row explanation">保留相对顺序</button>
+<button type="button" aria-pressed="false" data-mode="index" aria-controls="return-row explanation">按原行号插回</button>
+</div>
+<p class="hint">左右滑动查看完整队列。</p>
+<figure tabindex="0" aria-labelledby="cap-b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 288" role="img" aria-labelledby="b-title b-desc">
+<title id="b-title">用户只把 three 移到了 one 前面</title>
+<desc id="b-desc">two 等待追加结果时从列表中消失。用户移动 three。追加被拒后，回归用例要求按 three、one、two、four 启动。</desc>
+<rect width="760" height="288" fill="#fff"/>
+<text x="24" y="30" class="small">可见队列</text>
+<text x="200" y="30" class="small">队首</text><path d="M246 24H685" stroke="#8391a9"/><path d="M678 20l8 4-8 4" fill="none" stroke="#8391a9"/>
+<text x="736" y="30" class="small" text-anchor="end">队尾</text>
+<g><text x="24" y="73" class="label">原来的顺序</text>
+<rect x="200" y="46" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="264" y="74" class="word base">one</text>
+<rect x="336" y="46" width="128" height="42" rx="6" stroke="#3157d5" fill="#ebf0ff"/><text x="400" y="74" class="word blue">two</text>
+<rect x="472" y="46" width="128" height="42" rx="6" stroke="#09725d" fill="#e2f7ef"/><text x="536" y="74" class="word green">three</text>
+<rect x="608" y="46" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="672" y="74" class="word base">four</text></g>
+<g><text x="24" y="131" class="label">尝试追加 two</text>
+<rect x="200" y="104" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="264" y="132" class="word base">one</text>
+<rect x="336" y="104" width="128" height="42" rx="6" stroke="#09725d" fill="#e2f7ef"/><text x="400" y="132" class="word green">three</text>
+<rect x="472" y="104" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="536" y="132" class="word base">four</text></g>
+<g><text x="24" y="189" class="label">把 three 移到最前</text>
+<rect x="200" y="162" width="128" height="42" rx="6" stroke="#09725d" fill="#e2f7ef"/><text x="264" y="190" class="word green">three</text>
+<rect x="336" y="162" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="400" y="190" class="word base">one</text>
+<rect x="472" y="162" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="536" y="190" class="word base">four</text></g>
+<rect x="608" y="104" width="128" height="100" rx="6" fill="#fff" stroke="#3157d5" stroke-dasharray="5 4"/>
+<text x="672" y="148" class="word blue">two</text><text x="672" y="177" text-anchor="middle" class="small blue">等待答复</text>
+<path d="M24 217H736" stroke="#afbdd3"/>
+<g id="return-row"><text x="24" y="257" class="label">回归用例要求</text>
+<rect x="200" y="230" width="128" height="42" rx="6" stroke="#09725d" fill="#e2f7ef"/><text x="264" y="258" class="word green">three</text>
+<rect x="336" y="230" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="400" y="258" class="word base">one</text>
+<rect x="472" y="230" width="128" height="42" rx="6" stroke="#3157d5" fill="#ebf0ff"/><text x="536" y="258" class="word blue">two</text>
+<rect x="608" y="230" width="128" height="42" rx="6" stroke="#b6c2d8" fill="#f6f8fc"/><text x="672" y="258" class="word base">four</text></g>
+</svg>
+<figcaption id="cap-b">虚线框里是暂时离开队列的消息。合并版测试检查后续启动顺序。按行号插回是本文构造的对照，旧版没有用这个算法。</figcaption>
+</figure>
+<p class="explain" aria-live="polite" id="explanation">保留相对顺序，结果是 three → one → two → four。去掉用户移动的 three，剩下的仍是 one → two → four。</p>
+</div>
+<p>这也是<a href="https://raw.githubusercontent.com/pingdotgg/t3code/0cb30c08466576549415612c0b6f9b80f3f4e5f6/apps/server/src/orchestration-v2/QueuedRunOrder.ts">排序函数</a>给队列位置留出间隔的用处。把 <code>three</code> 移到 <code>one</code> 前，函数会尝试给它一个紧挨着 <code>one</code>、又比它小的键。重排时还会考虑暂时离队但留着位置的记录。即便要调整挤在一起的键，也能保住其余消息的先后关系。</p>
+</section>
+<section id="check">
+<h2>回归测试要等到下一轮开工</h2>
+<p>开头那两句里，先跑测试再改配置，最后可能也有一份测试报告，配置也改过了。只检查报告和配置文件，仍然不知道跑测试时读的是哪份配置。</p>
+<p>我会这样写回归测试。固定好一批普通消息，让提供方明确拒绝一次追加，期间不增删消息。当前轮次结束后，逐次记下新轮次拿到的消息标识。没有人调序时，逐条对照原队列。有人移动过一条时，先核对这条到了指定位置，再从新旧序列里都划掉它。<strong>其余普通消息应该一条不少，顺序也完全相同。</strong></p>
+<p>这里只讨论提供方明确拒绝追加的情况。追加请求成功，当前轮次也可能到结束时还没读到那条消息，<a href="https://raw.githubusercontent.com/pingdotgg/t3code/0cb30c08466576549415612c0b6f9b80f3f4e5f6/apps/server/stories/SteeringAndStop.story.ts">未读消息回队</a>另有测试。明确要求插队的命令另有规则，<a href="https://github.com/pingdotgg/t3code/blob/0cb30c08466576549415612c0b6f9b80f3f4e5f6/apps/server/stories/SteeringAndStop.story.ts#L255-L274">另一个用例</a>就要求被提到队首的 <code>/help</code> 先于归队的 <code>one</code> 启动。</p>
+</section>
+<footer id="sources">
+<h2>原始记录</h2>
+<p><a href="https://github.com/pingdotgg/t3code/issues/66467">问题单 #66467</a> 给出合成消息和服务端启动次序。<a href="https://github.com/pingdotgg/t3code/pull/66470">修复 #66470</a> 的初始说明记录服务端验证，后续的<a href="https://github.com/pingdotgg/t3code/pull/66470#issuecomment-8113847694">网页实测记录</a>对照 4318f1ec 和 7fb6b86c，列出了适配器、模型、命令和回复。这里没有线上发生率数据。</p>
+<p><a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.19-nightly.20261227.6872">12 月 27 日 T3 Code Nightly 预发布说明</a>收录这项修复。<a href="https://github.com/pingdotgg/t3code/commit/0cb30c08466576549415612c0b6f9b80f3f4e5f6.diff">前后代码差异</a>、<a href="https://raw.githubusercontent.com/pingdotgg/t3code/0cb30c08466576549415612c0b6f9b80f3f4e5f6/apps/server/src/orchestration-v2/QueuedRunOrder.ts">队列排序函数</a>和<a href="https://raw.githubusercontent.com/pingdotgg/t3code/0cb30c08466576549415612c0b6f9b80f3f4e5f6/apps/server/stories/SteeringAndStop.story.ts">服务端回归用例</a>可对照阅读。图中的手动调序按测试脚本绘制。</p>
+<p>这次改动落在<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>里的运行框架层，怎样用回归证据决定是否保留改动，见<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>。</p>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.try')
+const row = document.querySelector('#return-row')
+const words = row.querySelectorAll('.word')
+const boxes = row.querySelectorAll('rect')
+const initial = document.querySelector('#explanation').textContent
+function showOrder(alt) {
+  controls.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String((b.dataset.mode === 'index') === alt)))
+  row.querySelector('text').textContent = alt ? '假设按行号插回' : '回归用例要求'
+  const delta = alt ? 136 : 0
+  for (const i of [1,2]) {
+    const x = (i === 1 ? delta : -delta)
+    boxes[i].setAttribute('transform','translate(' + x + ' 0)')
+    words[i].setAttribute('transform','translate(' + x + ' 0)')
+  }
+  const out = document.querySelector('#explanation')
+  out.classList.toggle('alt',alt)
+  out.textContent = alt ? '按旧行号插回，结果是 three → two → one → four。去掉 three，剩下 two → one → four。没人移动 one，它却被 two 超过了。' : initial
+  document.querySelector('#b-desc').textContent = out.textContent
+  const figure = row.closest('figure')
+  const center = (boxes[1].getBoundingClientRect().left + boxes[2].getBoundingClientRect().left + boxes[1].getBoundingClientRect().width) / 2
+  figure.scrollLeft += center - figure.getBoundingClientRect().left - figure.clientWidth / 2
+}
+controls.addEventListener('click', e => {
+  if (e.target.matches('button')) showOrder(e.target.dataset.mode === 'index')
+})
+controls.hidden = false
+const links = Array.from(document.querySelectorAll('.links a'))
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 100).pop() || links[0]
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const target = links.find(a => a.hash === location.hash && document.querySelector(a.hash).getBoundingClientRect().top >= 0)
+  for (const a of links) {
+    if (a === (end ? (target || links.at(-1)) : current)) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+window.addEventListener('hashchange',highlight)
+highlight()
+</script>
+</body>
+</html>

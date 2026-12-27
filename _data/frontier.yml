@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "「立即发送」被拒后，第二条消息先跑了"
+  date: "2026-12-27"
+  url: /frontier/2026-12-27-second-ran-first.html
+  summary: "T3 Code 让 one 和 two 依次排队。尝试把 one 送进当前轮次遭拒后，服务端先启动了 two。修复保留了 one 的排序键。再看一条手动调序的回归用例，就能分清保留相对顺序和记住原来排第几有什么差别。"
 - title: "两套提示各修好 8 份补丁，只有 4 份重合"
   date: "2026-12-26"
   url: /frontier/2026-12-26-eight-fixes-four-overlap.html
