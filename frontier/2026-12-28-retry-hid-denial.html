@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命令被拒后，一次模型重试让告警消失了</title>
+<meta name="description" content="在 OpenClaw v2026.12.20 的一次定时任务测试中，命令被拒，Agent 接着读文件、回复，任务报错并告警。在拒绝和读文件之间插入一次 HTTP 503，模型请求重试成功，命令没再跑，任务却记成了成功。把 503 挪到拒绝之前，告警又回来了。">
+<style id="ks-tokens">
+/* Knowledge Studio | Ant Design | v3 */
+:root{
+ --s2:2px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+ --sz2:2px;--sz4:4px;--sz6:6px;--sz8:8px;--sz12:12px;--sz14:14px;--sz16:16px;--sz18:18px;--sz20:20px;--sz24:24px;--sz28:28px;--sz32:32px;--sz36:36px;--sz40:40px;--sz44:44px;--sz48:48px;--sz56:56px;--sz64:64px;--sz72:72px;--sz80:80px;--sz88:88px;--sz96:96px;--sz104:104px;--sz112:112px;--sz120:120px;--sz128:128px;--sz136:136px;--sz144:144px;--sz160:160px;--sz176:176px;--sz192:192px;--sz200:200px;--sz208:208px;--sz216:216px;--sz224:224px;--sz232:232px;--sz240:240px;--sz256:256px;--sz264:264px;--sz272:272px;--sz280:280px;--sz288:288px;--sz304:304px;--sz320:320px;--sz336:336px;--sz352:352px;--sz360:360px;--sz384:384px;--sz400:400px;--sz432:432px;--sz480:480px;--sz560:560px;--sz600:600px;--sz784:784px;--sz992:992px;--sz1600:1600px;
+ --r4:4px;--r6:6px;--r8:8px;--r12:12px;
+ --fs12:12px;--fs14:14px;--fs16:16px;--fs20:20px;--fs24:24px;
+ --lh20:20px;--lh22:22px;--lh24:24px;--lh28:28px;--lh32:32px;
+ --hair:1px;--round:50%;--normal:400;--medium:500;--bold:600;--heavy:700;
+ --face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --white:#fff;--navy:#192a4d;--on-navy:#e4ebff;--brand:#395eee;--brand-hi:#7397ff;--brand-lo:#233fa8;
+ --bar0:#09725d;--bar1:#b63344;--bar2:#965009;--shadow:none;--underline:inset 0 -2px var(--blue);
+ --control-sm:var(--sz24);--control-md:var(--sz32);--control-lg:var(--sz40);--header:var(--sz64);--touch:var(--sz40);
+ --side:var(--sz224);--rail:var(--sz72);--gutter:var(--s16);--page:var(--s32);--pad:var(--s24);--canvas:var(--sz1600);
+ --node:var(--sz176);--plot:var(--sz288);--track:var(--sz56);--trans:.16s;--track-tight:-.025em;
+ color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;} }
+:root[data-theme=light]{color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;}
+:root[data-theme=dark]{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}
+@media(min-width:1600px){:root{--side:var(--sz240);--page:var(--s40);--gutter:var(--s24);--node:var(--sz176)} }
+@media(max-width:1199px){:root{--side:var(--sz208);--page:var(--s24);--pad:var(--s16);--node:var(--sz160)} }
+@media(max-width:991px){:root{--side:0px;--touch:var(--sz40)} }
+@media(max-width:767px){:root{--page:var(--s16);--header:var(--sz56);--gutter:var(--s16);--control-md:var(--sz40);--node:var(--sz160)} }
+@media(max-width:575px){:root{--plot:auto;--gutter:var(--s12)} }
+@media(prefers-reduced-motion:reduce){:root{--trans:0s} }
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s24)}
+body{margin:0;font-family:var(--face);font-size:var(--fs16);line-height:var(--lh28);color:var(--ink);background:var(--card)}
+a{color:var(--blue);text-decoration-thickness:var(--hair);text-underline-offset:var(--s4)}
+a:hover{color:var(--teal)}
+:focus-visible{outline:var(--s2) solid var(--blue);outline-offset:var(--s4)}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--s48);max-width:calc(var(--sz784) + var(--side) + var(--s48) + var(--page) * 2);margin:auto;padding:var(--s48) var(--page) var(--s64)}
+nav{position:sticky;top:var(--s40);align-self:start;font-size:var(--fs14);line-height:var(--lh22)}
+nav a{color:var(--p);display:flex;align-items:center;gap:var(--s12);text-decoration:none;min-height:var(--touch)}
+nav .brand{font-family:var(--mono);font-weight:var(--heavy);font-size:var(--fs20);color:var(--blue);margin-bottom:var(--s24)}
+.brand b{display:grid;gap:var(--s4);width:var(--sz24)}
+.brand b:before,.brand b:after{content:"";display:block;width:var(--sz16);height:var(--sz6);background:var(--blue)}
+.brand b:after{justify-self:end;background:var(--teal)}
+.links{border-top:var(--hair) solid var(--edge);padding-top:var(--s12)}
+.links a:before{content:"";background:var(--edge);width:var(--sz12);height:var(--sz2)}
+.links a:hover,.links a[aria-current]{color:var(--blue);font-weight:var(--bold)}
+.links a:hover:before,.links a[aria-current]:before{background:var(--blue)}
+main { min-width:0; }
+header{border-top:var(--sz4) solid var(--blue);padding-top:var(--s16)}
+.meta,.note,figcaption,footer,.hint{font-size:var(--fs14);line-height:var(--lh24);color:var(--dim)}
+.meta{font-weight:var(--bold);font-variant-numeric:tabular-nums}
+.meta time{font-family:var(--mono);color:var(--blue)}
+h1,h2{letter-spacing:var(--track-tight);text-wrap:balance}
+h1{font-size:var(--fs24);line-height:var(--lh32);margin:var(--s16) 0}
+h1 span{color:var(--blue)}
+h2{font-size:var(--fs20);line-height:var(--lh28);margin:var(--s40) 0 var(--s12)}
+p{margin:var(--s12) 0;text-wrap:pretty}
+.lead{font-size:var(--fs20);line-height:var(--lh32);color:var(--p)}
+code,samp{font-size:var(--fs16);font-family:var(--mono);font-weight:var(--medium);overflow-wrap:anywhere}
+code{color:var(--blue)}
+samp{color:var(--ink);font-weight:var(--bold)}
+figure { overflow-x:auto; }
+figure{background:var(--white);border:var(--hair) solid var(--edge);border-radius:var(--r8);margin:0}
+figure svg { display:block; min-width:700px; }
+figure svg{width:100%;height:auto}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.chart{margin:var(--s24) 0 var(--s20)}
+figcaption{position:sticky;left:0;padding:var(--s12) var(--s16);color:var(--navy);border-top:var(--hair) solid var(--dot)}
+svg text{font-family:var(--face);font-size:var(--fs16);fill:var(--navy)}
+svg .label{font-weight:var(--heavy)}
+svg .blue{fill:var(--brand-lo)}
+svg .green{fill:var(--bar0)}
+svg .warn{fill:var(--bar1)}
+svg .keep{fill:var(--bar2)}
+svg .id{font-family:var(--mono);font-weight:var(--bold)}
+svg .rowbg{fill:var(--white);stroke:var(--brand-hi)}
+svg .picked .rowbg{fill:var(--on-navy);stroke:var(--brand);stroke-width:var(--sz2)}
+.explain{min-height:calc(var(--lh28) * 2)}
+footer a{overflow-wrap:anywhere}
+.hint{display:none}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s8);margin:var(--s16) 0 var(--s12)}
+.try[hidden]{display:none}
+button{color:var(--p);font-family:var(--face);font-size:var(--fs14);font-weight:var(--bold);min-height:var(--touch);border-radius:var(--r6);border:var(--hair) solid var(--dim);background:var(--card);padding:var(--s8) var(--s16);cursor:pointer}
+button[aria-pressed=true]{color:var(--white);background:var(--darkbtn);border-color:var(--darkbtn)}
+button:hover{box-shadow:var(--underline)}
+.explain{margin-top:var(--s12);border-left:var(--sz4) solid var(--teal);padding-left:var(--s16);color:var(--p)}
+.explain.alt{border-color:var(--gold)}
+footer{margin-top:var(--s40);border-top:var(--hair) solid var(--edge);overflow-wrap:anywhere}
+footer h2{color:var(--ink);margin-top:var(--s24)}
+footer p{margin:var(--s8) 0}
+@media(max-width:1199px){
+.layout{gap:var(--s24)}
+}
+@media(max-width:991px){
+.layout{max-width:calc(var(--sz784) + var(--page) * 2);display:block;padding-top:var(--s16)}
+nav{position:static;margin-bottom:var(--s12)}
+nav .brand{margin-bottom:var(--s4)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s24);border:0;padding:0}
+.links a:before{display:none}
+}
+@media(max-width:767px){
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8)}
+.links a{min-height:var(--touch)}
+.hint{display:block;margin:0 0 var(--s8)}
+.lead{font-size:var(--fs16);line-height:var(--lh28)}
+h1 span{display:block}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+button{padding:var(--s8) var(--s4)}
+button span{display:block}
+button .dot{display:none}
+h2{margin-top:var(--s32)}
+}
+@media print{
+nav,.try,.hint{display:none}
+.layout{display:block;margin:0;padding:0}
+.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/"><b aria-hidden="true"></b>FRONTIER</a>
+<div class="links">
+<a href="#order">把 503 挪到前面</a>
+<a href="#record">拒绝记在哪儿</a>
+<a href="#receipt">谁退出了</a>
+<a href="#report">夜报生成了吗</a>
+<a href="#sources">原始记录</a>
+</div>
+</nav>
+<main>
+<header>
+<div class="meta"><time datetime="2026-12-28">2026-12-28</time>　/　OpenClaw　·　定时任务</div>
+<h1>命令被拒后，<span>一次模型重试让告警消失了</span></h1>
+<p class="lead">网关日志写着 <samp>exec denied: allowlist miss</samp>。同一次定时任务的运行记录写着 <samp>ok</samp>，摘要是「夜报已完成」。那条命令从没跑过。明明设了首次失败就告警，系统却一条也没发。</p>
+<p>这两份记录出自 OpenClaw 的一份<a href="https://github.com/openclaw/openclaw/issues/232793">故障复现报告</a>。在命令被拒和夜报「完成」之间，框架向模型重发了一次请求，收到了回复。调度器在结算整次任务时，已经看不见先前那条拒绝了。</p>
+</header>
+<section id="order">
+<h2>把 503 挪到命令前面，告警又回来了</h2>
+<p>报告人用源码构建了网关，让定时器按计划启动独立任务。网关照常检查命令是否在允许列表里。报告人用本地脚本扮演模型，哪一步调用工具、哪一步返回 HTTP 503，都由脚本指定。这样就能让两次运行在结尾做同样的事。</p>
+<p>先让 Agent 通过 <code>exec</code> 尝试执行一条不在允许列表里的命令。网关拒绝后，脚本让 Agent 用 <code>read</code> 读文件，随后给出文字回复。任务记为 <samp>error</samp>，告警发出。再跑一遍，只在拒绝和读文件之间加一次 503。模型请求重试成功，读文件、回复照旧。任务变成 <samp>ok</samp>，连续错误计数留在 <samp>0</samp>。</p>
+<div class="chart">
+<p class="hint">左右滑动查看两条记录的结尾。</p>
+<figure tabindex="0" aria-labelledby="cap-a">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 244" role="img" aria-labelledby="a-title a-desc">
+<title id="a-title">被拒的命令都没重跑，只有上面这次发出了告警</title>
+<desc id="a-desc">上排命令被拒后读文件再回复，记为失败，发出告警。下排在读文件前遇到 503 并重试模型请求，随后记为成功，没发告警。</desc>
+<rect width="760" height="244" fill="#fff"/>
+<g text-anchor="middle">
+<text x="89" y="35" class="label">命令执行</text>
+<text x="266" y="35" class="label">下一次模型请求</text>
+<text x="456" y="35" class="label">最后的动作</text>
+<text x="651" y="35" class="label">任务记录与告警</text>
+<path d="M158 88H568M158 180H568" stroke="#97b0fa" stroke-width="2" fill="none"/>
+<g fill="#fff" stroke="#b63344" stroke-width="1.6">
+<rect x="20" y="60" width="138" height="56" rx="7"/>
+<rect x="20" y="152" width="138" height="56" rx="7"/>
+</g>
+<text x="89" y="94" class="warn label">exec 被拒</text>
+<text x="89" y="186" class="warn label">exec 被拒</text>
+<rect x="196" y="60" width="140" height="56" rx="7" stroke="#97b0fa" fill="#fff"/>
+<text x="266" y="94">正常返回</text>
+<rect x="196" y="144" width="140" height="72" rx="7" stroke="#3157d5" stroke-width="2" fill="#ebf0ff"/>
+<text x="266" y="174" class="blue label">HTTP 503</text>
+<text x="266" y="198" class="blue">请求重试成功</text>
+<g fill="#fff" stroke="#97b0fa">
+<rect x="374" y="60" width="164" height="56" rx="7"/>
+<rect x="374" y="152" width="164" height="56" rx="7"/>
+</g>
+<text x="456" y="94">读文件，再回复</text>
+<text x="456" y="186">读文件，再回复</text>
+<path d="M559 82l10 6-10 6M559 174l10 6-10 6" fill="#3157d5"/>
+<rect x="570" y="54" width="166" height="68" rx="7" fill="#fff" stroke="#09725d" stroke-width="1.8"/>
+<rect x="570" y="146" width="166" height="68" rx="7" fill="#ffebed" stroke="#b63344" stroke-width="1.8"/>
+<text x="653" y="83" class="green label">error</text><text x="653" y="106" class="green">已告警</text>
+<text x="653" y="175" class="warn label">ok</text><text x="653" y="198" class="warn">漏告警</text>
+</g>
+</svg>
+<figcaption id="cap-a">两次运行都拦下了同一条命令。蓝框标出流程里的差别。按故障报告中 v2026.12.20 的对照重绘。</figcaption>
+</figure>
+</div>
+<p>读文件会不会冲掉之前的错误？报告人删掉了 <code>read</code>，让重试后的模型直接回答。任务仍是 <samp>ok</samp>，仍没告警。再看另一组对照，把 503 放到命令被拒<strong>之前</strong>。这回任务记为 <samp>error</samp>，告警也发了。</p>
+<p>还有一组对照。第一次拒绝后发生 503，重试后再让同一条命令被拒一次，告警也会发出。排查时可以直接问，<strong>最后一次尝试能读到上一次尝试的拒绝吗？</strong></p>
+<p class="note">报告人在 v2026.12.20 和主分支提交 <code>18f0a7275e7</code> 上得到相同的表内结果。全程没用在线模型。报告人预计这种情况少见，因为同一次运行中要先有命令被拒，接着模型请求失败，之后也没再执行命令。问题是在测试中发现的，报告人没收到实际使用中的反馈。线上漏报频率仍然未知。</p>
+</section>
+<section id="record">
+<h2>拒绝要跟着这次任务走</h2>
+<p>一次定时任务可以包含多次模型尝试。v2026.12.20 每次开始新的尝试，都会新建一个对象来记录工具调用的结果。定时任务生成失败信号时，读的是当前尝试里的 <code>attempt.lastToolError</code>。这就解释了 503 放在前后为什么有差别。</p>
+<p>先重试再被拒，最后一份记录里有这条错误。先被拒再重试，拒绝留在上一份记录里。新的一份只看见读文件和回复，或者干脆只看见回复。网关日志里那行拒绝一直都在，调度器做判断时没用到它。</p>
+<p>OpenClaw 在 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.22">v2026.12.22</a> 里保留了每次尝试各记各的做法。框架给定时任务多留了一个跨尝试的字段 <code>pendingCronExecDenial</code>，专门记下尚未解决的命令拒绝。执行类工具报 <code>SYSTEM_RUN_DENIED</code> 或 <code>INVALID_REQUEST</code> 时才往这里写。下一次独立运行从空白开始。</p>
+<p>新版有一条<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/model-fallback.returned-provider-error.e2e.test.ts#:~:text=settles%20%24code">测试</a>很值得照抄。它允许重试后的回复是 <samp>done</samp>，还特意检查模型运行结果中的 <code>meta.failureSignal</code> 为空。同时，它要求任务共享的那份记录里<strong>仍有拒绝</strong>。如果回归测试只查最后一次尝试，漏报就能悄悄回来。</p>
+<p>到调度器这一层，另有一组测试让备用模型回了 <samp>done</samp>。如果备用调用本身没报错，任务仍要报 <samp>error</samp>，理由是命令没通过允许列表检查。如果备用调用也失败，就把这次失败列作主错误，先前的拒绝留在诊断记录里。这里核对的是发布版本的代码与测试断言，没有重跑新版网关的告警投递。</p>
+</section>
+<section id="receipt">
+<h2>同样是退出码 0，得看谁退出了</h2>
+<p>一直保留拒绝也有代价。假如 Agent 换了一条获准的命令，已经把工作补完了，再发失败告警就会误报。可替代命令转到后台后，工具先返回的是 <code>running</code>。它只证明进程启动了。</p>
+<p>看新版的<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/tool-terminal-outcome.test.ts#:~:text=settles%20cron%20recovery">轮询测试</a>。替代进程登记的会话名是 <code>replacement</code>。接着，Agent 用 <code>process</code> 查询进程。下面每种情形里，查询本身都成功了，查到的进程也都已结束。试着换一张回执。</p>
+<div class="chart">
+<div class="try" role="group" aria-label="选择轮询测试中的退出回执" hidden>
+<button type="button" data-case="other" aria-pressed="true">无关进程<span class="dot"> · </span><span>退出 0</span></button>
+<button type="button" data-case="fail" aria-pressed="false">替代进程<span class="dot"> · </span><span>退出 1</span></button>
+<button type="button" data-case="ok" aria-pressed="false">替代进程<span class="dot"> · </span><span>退出 0</span></button>
+</div>
+<p class="explain alt" id="verdict" aria-live="polite">保留拒绝。退出码是 0，但回执写的是 unrelated。这张回执没告诉我们替代进程的结果。</p>
+<p class="hint">左右滑动可追踪这张回执的判定过程。</p>
+<figure tabindex="0" aria-labelledby="cap-b">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="b-title b-desc">
+<title id="b-title">后台进程的退出回执能否清除拒绝</title>
+<desc id="b-desc">无关进程正常退出，保留拒绝。替代进程退出码为 1，保留拒绝。替代进程正常退出且退出码为 0，清除拒绝。</desc>
+<rect width="760" height="260" fill="#fff"/>
+<g text-anchor="middle">
+<rect x="20" y="18" width="720" height="44" rx="6" stroke="#3157d5" fill="#ebf0ff"/>
+<text x="380" y="46" class="label blue">已登记的替代进程　replacement　·　等待退出结果</text>
+<text x="133" y="94" class="label">轮询返回的会话</text>
+<text x="320" y="94" class="label">退出码</text>
+<text x="475" y="94" class="label">判定依据</text>
+<text x="658" y="94" class="label">拒绝记录</text>
+<g id="track-other" class="trace picked">
+<rect class="rowbg" x="20" y="106" width="720" height="40" rx="6"/>
+<text x="133" y="132" class="id">unrelated</text><text x="320" y="132" class="id">0</text>
+<text x="475" y="132">会话不符</text>
+<path d="M548 126h44m-6 -5 6 5-6 5" fill="none" stroke="#965009" stroke-width="2"/>
+<text x="658" y="132" class="keep label">保留</text></g>
+<g id="track-fail" class="trace">
+<rect class="rowbg" x="20" y="154" width="720" height="40" rx="6"/>
+<text x="133" y="180" class="id">replacement</text><text x="320" y="180" class="id">1</text>
+<text x="475" y="180">进程失败</text>
+<path d="M548 174h44m-6 -5 6 5-6 5" fill="none" stroke="#965009" stroke-width="2"/>
+<text x="658" y="180" class="keep label">保留</text></g>
+<g id="track-ok" class="trace">
+<rect class="rowbg" x="20" y="202" width="720" height="40" rx="6"/>
+<text x="133" y="228" class="id">replacement</text><text x="320" y="228" class="id">0</text>
+<text x="475" y="228">匹配且成功</text>
+<path d="M548 222h44m-6 -5 6 5-6 5" fill="none" stroke="#09725d" stroke-width="2"/>
+<text x="658" y="228" class="green label">清除</text></g>
+</g>
+</svg>
+<figcaption id="cap-b">按测试用例重绘。蓝框标出所选回执。各行的起点相同，都是命令被拒后启动了替代进程。三行之间没有先后关系。</figcaption>
+</figure>
+</div>
+<p>退出码也有前提。代码还会核对进程已完成、没有被信号终止、没有超时、收尾没有失败，退出原因若有记录也得是正常退出。另一组测试甚至先清掉了已结束进程的历史记录。任务仍能凭跟踪到的退出结果区分成功与失败。</p>
+</section>
+<section id="report">
+<h2>今晚的夜报生成了吗？</h2>
+<p>后续命令在前台成功执行时，这段代码用<strong>工具名</strong>把它和先前的拒绝关联起来。它没有比较两条命令的参数，也没检查它们是否产生了同一份业务结果。后台轮询多核对了会话，能确认退出的是哪个进程，仍然回答不了夜报写没写好。</p>
+<p>拿夜报举个我会加的回归用例。先把昨晚的报告留在目录里，让今晚的导出命令被拒。Agent 改用同一个 <code>exec</code> 列目录，顺利退出，还看见了那个文件。此时连「命令成功」和「文件存在」都能同时成立。</p>
+<p>我会让导出程序在写完报告后把本次运行标识和报告日期写进产物，验收时打开文件核对。只列目录的那次，验收应该失败。再换成获准的导出方式，等它确实写出今晚的报告，同一条检查就该通过。</p>
+<p><strong>模型请求重试成功，只能证明又收到了回复。要把这次夜报任务标成成功，得拿出今晚的报告。</strong></p>
+</section>
+<footer id="sources">
+<h2>原始记录</h2>
+<p><a href="https://github.com/openclaw/openclaw/issues/232793">OpenClaw 故障报告</a>给出了 v2026.12.20 的测试环境、脚本响应顺序、对照表和两次运行的日志摘录。503 放在命令之前的结果写在表格下方。<a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.22">12 月 28 日发布的 v2026.12.22</a> 在定时任务条目中列出了修复。</p>
+<p>旧版从<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.20/src/agents/embedded-agent-runner/run/run-attempt-dispatch.ts#:~:text=observeToolTerminal">创建工具观察器</a>到<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.20/src/agents/embedded-agent-runner/run/terminal-preparation.ts#:~:text=const%20lastToolError">读取最后的错误</a>。新版可对照<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/embedded-agent-runner/run/run-attempt-dispatch.ts#:~:text=observeToolTerminal">传入任务状态</a>、<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/embedded-agent-runner/run/retry-budget.ts#:~:text=pendingCronExecDenial">共享字段</a>、<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/tool-error-summary.ts#:~:text=isSuccessfulExecExit">成功退出与拒绝码的判定</a>、<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/tool-terminal-outcome.ts#:~:text=const%20sameTool">写入和清除拒绝</a>。</p>
+<p>沿着<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/model-fallback.returned-provider-error.e2e.test.ts#:~:text=settles%20%24code">模型重试测试</a>，可查<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/cron/isolated-agent/run-prompt-executor.ts#:~:text=settleBackgroundRecovery">后台退出回执</a>、<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/cron/isolated-agent/run-finalize.ts#:~:text=carriedExecDenial">调度器给出的最终结果</a>、<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/cron/isolated-agent/run.payload-fallbacks.test.ts#:~:text=reports%20an%20embedded%20denial">备用模型和后台命令测试</a>、<a href="https://raw.githubusercontent.com/openclaw/openclaw/v2026.12.22/src/agents/tool-terminal-outcome.test.ts#:~:text=settles%20cron%20recovery">轮询测试</a>。夜报文件的验收用例是本文建议。</p>
+<p>X、Reddit 今日未覆盖。</p>
+<p>重试和工具调用在运行框架中的位置见<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>，怎样把这次漏报留作以后每次改动都要过的测试，见<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>。</p>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.try')
+const explanation = document.querySelector('#verdict')
+const explanations = {
+  other: explanation.textContent,
+  fail: '保留拒绝。这次查对了 replacement，但它的退出码是 1。轮询成功，替代命令失败。',
+  ok: '清除拒绝。回执属于已登记的 replacement，退出码是 0，测试中也没有其他异常退出信号。'
+}
+controls.hidden = false
+controls.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  const key = button.dataset.case
+  for (const b of controls.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button))
+  for (const row of document.querySelectorAll('.trace')) row.classList.toggle('picked', row.id === 'track-' + key)
+  explanation.textContent = explanations[key]
+  explanation.classList.toggle('alt', key !== 'ok')
+})
+const links = Array.from(document.querySelectorAll('.links a'))
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 100).pop() || links[0]
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const target = links.find(a => a.hash === location.hash && document.querySelector(a.hash).getBoundingClientRect().top >= 0)
+  for (const a of links) {
+    if (a === (end ? (target || links.at(-1)) : current)) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+window.addEventListener('hashchange',highlight)
+highlight()
+</script>
+</body>
+</html>

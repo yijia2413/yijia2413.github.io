@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "命令被拒后，一次模型重试让告警消失了"
+  date: "2026-12-28"
+  url: /frontier/2026-12-28-retry-hid-denial.html
+  summary: "在 OpenClaw v2026.12.20 的一次定时任务测试中，命令被拒，Agent 接着读文件、回复，任务报错并告警。在拒绝和读文件之间插入一次 HTTP 503，模型请求重试成功，命令没再跑，任务却记成了成功。把 503 挪到拒绝之前，告警又回来了。"
 - title: "「立即发送」被拒后，第二条消息先跑了"
   date: "2026-12-27"
   url: /frontier/2026-12-27-second-ran-first.html
