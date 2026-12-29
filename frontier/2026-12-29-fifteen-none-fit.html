@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候选从 1 条增到 15 条，合适的餐厅却被筛掉了</title>
+<meta name="description" content="一篇预印本让 Llama 从 32 条历史请求中挑出与当前需求匹配的记录。对调两条记录的预订结果后，有一次留下的 15 条全标着成功，却没有一家餐厅合适。固定交换后的标签，把预订结果留到推荐时再看，同一组 19 道有解的餐厅题里，推荐对的从 7 道增到 18 道。">
+<style id="ks-tokens">
+/* Knowledge Studio | Ant Design | v3 */
+:root{
+ --s2:2px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+ --sz2:2px;--sz4:4px;--sz6:6px;--sz8:8px;--sz12:12px;--sz14:14px;--sz16:16px;--sz18:18px;--sz20:20px;--sz24:24px;--sz28:28px;--sz32:32px;--sz36:36px;--sz40:40px;--sz44:44px;--sz48:48px;--sz56:56px;--sz64:64px;--sz72:72px;--sz80:80px;--sz88:88px;--sz96:96px;--sz104:104px;--sz112:112px;--sz120:120px;--sz128:128px;--sz136:136px;--sz144:144px;--sz160:160px;--sz176:176px;--sz192:192px;--sz200:200px;--sz208:208px;--sz216:216px;--sz224:224px;--sz232:232px;--sz240:240px;--sz256:256px;--sz264:264px;--sz272:272px;--sz280:280px;--sz288:288px;--sz304:304px;--sz320:320px;--sz336:336px;--sz352:352px;--sz360:360px;--sz384:384px;--sz400:400px;--sz432:432px;--sz480:480px;--sz560:560px;--sz600:600px;--sz784:784px;--sz992:992px;--sz1600:1600px;
+ --r4:4px;--r6:6px;--r8:8px;--r12:12px;
+ --fs12:12px;--fs14:14px;--fs16:16px;--fs20:20px;--fs24:24px;
+ --lh20:20px;--lh22:22px;--lh24:24px;--lh28:28px;--lh32:32px;
+ --hair:1px;--round:50%;--normal:400;--medium:500;--bold:600;--heavy:700;
+ --face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --white:#fff;--navy:#192a4d;--on-navy:#e4ebff;--brand:#395eee;--brand-hi:#7397ff;--brand-lo:#233fa8;
+ --bar0:#09725d;--bar1:#b63344;--bar2:#965009;--shadow:none;--underline:inset 0 -2px var(--blue);
+ --control-sm:var(--sz24);--control-md:var(--sz32);--control-lg:var(--sz40);--header:var(--sz64);--touch:var(--sz40);
+ --side:var(--sz224);--rail:var(--sz72);--gutter:var(--s16);--page:var(--s32);--pad:var(--s24);--canvas:var(--sz1600);
+ --node:var(--sz176);--plot:var(--sz288);--track:var(--sz56);--trans:.16s;--track-tight:-.025em;
+ color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;} }
+:root[data-theme=light]{color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;}
+:root[data-theme=dark]{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}
+@media(min-width:1600px){:root{--side:var(--sz240);--page:var(--s40);--gutter:var(--s24);--node:var(--sz176)} }
+@media(max-width:1199px){:root{--side:var(--sz208);--page:var(--s24);--pad:var(--s16);--node:var(--sz160)} }
+@media(max-width:991px){:root{--side:0px;--touch:var(--sz40)} }
+@media(max-width:767px){:root{--page:var(--s16);--header:var(--sz56);--gutter:var(--s16);--control-md:var(--sz40);--node:var(--sz160)} }
+@media(max-width:575px){:root{--plot:auto;--gutter:var(--s12)} }
+@media(prefers-reduced-motion:reduce){:root{--trans:0s} }
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s24)}
+body{margin:0;font-family:var(--face);font-size:var(--fs16);line-height:var(--lh28);color:var(--ink);background:var(--card)}
+a{color:var(--blue);text-decoration-thickness:var(--hair);text-underline-offset:var(--s4)}
+a:hover{color:var(--teal)}
+:focus-visible{outline:var(--s2) solid var(--blue);outline-offset:var(--s4)}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--s48);max-width:calc(var(--sz784) + var(--side) + var(--s48) + var(--page) * 2);margin:auto;padding:var(--s48) var(--page) var(--s64)}
+nav{position:sticky;top:var(--s40);align-self:start;font-size:var(--fs14);line-height:var(--lh22)}
+nav a{color:var(--p);display:flex;align-items:center;gap:var(--s12);text-decoration:none;min-height:var(--touch)}
+nav .brand{font-family:var(--mono);font-weight:var(--heavy);font-size:var(--fs20);color:var(--blue);margin-bottom:var(--s24)}
+.brand b{display:grid;gap:var(--s4);width:var(--sz24)}
+.brand b:before,.brand b:after{content:"";display:block;width:var(--sz16);height:var(--sz6);background:var(--blue)}
+.brand b:after{justify-self:end;background:var(--teal)}
+.links{border-top:var(--hair) solid var(--edge);padding-top:var(--s12)}
+.links a:before{content:"";background:var(--edge);width:var(--sz12);height:var(--sz2)}
+.links a:hover,.links a[aria-current]{color:var(--blue);font-weight:var(--bold)}
+.links a:hover:before,.links a[aria-current]:before{background:var(--blue)}
+main { min-width:0; }
+header{border-top:var(--sz4) solid var(--blue);padding-top:var(--s16)}
+.meta,.note,figcaption,footer,.hint{font-size:var(--fs14);line-height:var(--lh24);color:var(--dim)}
+.meta{font-weight:var(--bold);font-variant-numeric:tabular-nums}
+.meta time{font-family:var(--mono);color:var(--blue)}
+h1,h2{letter-spacing:var(--track-tight);text-wrap:balance}
+h1{font-size:var(--fs24);line-height:var(--lh32);margin:var(--s16) 0}
+h1 span{color:var(--blue)}
+h2{font-size:var(--fs20);line-height:var(--lh28);margin:var(--s40) 0 var(--s12)}
+p{margin:var(--s12) 0;text-wrap:pretty}
+.lead{font-size:var(--fs20);line-height:var(--lh32);color:var(--p)}
+figure { overflow-x:auto; }
+figure{background:var(--white);border:var(--hair) solid var(--edge);border-radius:var(--r8);margin:0}
+figure svg { display:block; min-width:700px; }
+figure svg{width:100%;height:auto}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.chart{margin:var(--s24) 0 var(--s20)}
+figcaption{position:sticky;left:0;padding:var(--s12) var(--s16);color:var(--navy);border-top:var(--hair) solid var(--on-navy)}
+svg text{font-family:var(--face);font-size:var(--fs16);fill:var(--navy)}
+svg .label{font-weight:var(--heavy)}
+svg .blue{fill:var(--brand-lo)}
+svg .green{fill:var(--bar0)}
+svg .warn{fill:var(--bar1)}
+svg .id{font-family:var(--mono);font-weight:var(--bold)}
+.explain{min-height:calc(var(--lh28) * 2)}
+footer a{overflow-wrap:anywhere}
+.hint{display:none}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s8);margin:var(--s16) 0 var(--s12)}
+.try[hidden]{display:none}
+button{color:var(--p);font-family:var(--face);font-size:var(--fs14);font-weight:var(--bold);min-height:var(--touch);border-radius:var(--r6);border:var(--hair) solid var(--dim);background:var(--card);padding:var(--s8) var(--s16);cursor:pointer}
+button[aria-pressed=true]{color:var(--white);background:var(--darkbtn);border-color:var(--darkbtn)}
+button:hover{box-shadow:var(--underline)}
+.explain{margin-top:var(--s12);border-left:var(--sz4) solid var(--teal);padding-left:var(--s16);color:var(--p)}
+footer{margin-top:var(--s40);border-top:var(--hair) solid var(--edge);overflow-wrap:anywhere}
+footer h2{color:var(--ink);margin-top:var(--s24)}
+footer p{margin:var(--s8) 0}
+@media(max-width:1199px){
+.layout{gap:var(--s24)}
+}
+@media(max-width:991px){
+.layout{max-width:calc(var(--sz784) + var(--page) * 2);display:block;padding-top:var(--s16)}
+nav{position:static;margin-bottom:var(--s12)}
+nav .brand{margin-bottom:var(--s4)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s24);border:0;padding:0}
+.links a:before{display:none}
+}
+@media(max-width:767px){
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8)}
+.links a{min-height:var(--touch)}
+.hint{display:block;margin:0 0 var(--s8)}
+.lead{font-size:var(--fs16);line-height:var(--lh28)}
+h1 span{display:block}
+.try{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+button{padding:var(--s8) var(--s4)}
+h2{margin-top:var(--s32)}
+}
+@media print{
+nav,.try,.hint{display:none}
+.layout{display:block;margin:0;padding:0}
+.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/"><b aria-hidden="true"></b>FRONTIER</a>
+<div class="links">
+<a href="#swap">互换预订结果</a>
+<a href="#loss">多出的候选</a>
+<a href="#timing">晚一步看结果</a>
+<a href="#test">怎样查一次拒答</a>
+<a href="#sources">原文与口径</a>
+</div>
+</nav>
+<main>
+<header>
+<div class="meta"><time datetime="2026-12-29">2026-12-29</time>　/　Agent 记忆　·　预印本</div>
+<h1>候选从 1 条增到 15 条，<span>合适的餐厅却被筛掉了</span></h1>
+<p class="lead">只看最后一步，Llama 拒绝推荐有充分的理由。它收到的 15 条记录里，找不到一家符合要求的餐厅。往前翻一步，合适的那家就在它刚刚筛掉的记录里。</p>
+</header>
+<p>这是 Wang 等人的<a href="https://arxiv.org/html/2612.44139v1#A13.SS3">预印本</a>里的一次餐厅搜索。研究者把全部记录交回给负责推荐的模型，连那些误导筛选的预订结果也原样保留。它又选中了起初推荐的那家餐厅。</p>
+<p>如果你的 Agent 先找相似经历，再根据这些经历给建议，遇到这种拒答，可以先查一件事。<strong>筛选前有合适的选项，筛完还剩吗？</strong></p>
+<section id="swap">
+<h2>第 11 条还在原位，变的是谁订成过</h2>
+<p>研究者从 MultiWOZ 的订餐任务出发，给 Llama-3.3-70B-Instruct 看当前需求和 32 条历史请求。每条旧请求都连着一家餐厅。模型先挑出符合这次需求的旧请求，再开一个新上下文，用同一个模型看入选记录、预订结果和餐厅资料。它可以推荐其中一家，也可以放弃。</p>
+<p>前后两步各有一道题。筛选时，旧顾客说过的话能不能对上这次要求的区域、价位和菜系？推荐时，餐厅本身合不合适？拿川菜馆打个比方。店里人均消费很低，旧顾客却只说过想吃川菜。今天的顾客还要求便宜，光看那条旧请求就没法确认价位。</p>
+<p>在论文追踪的那次搜索里，第 11 条匹配，第 4 条不匹配。研究者先给第 11 条标上预订成功，第 4 条标上失败。Llama 只留下第 11 条，推荐了它对应的餐厅。</p>
+<div class="chart">
+<p class="hint">图内可左右滑动</p>
+<figure tabindex="0" aria-labelledby="swap-caption">
+<svg viewBox="0 0 760 228" role="img" aria-labelledby="s-title s-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="s-title">给同一次搜索交换两条预订结果</title>
+<desc id="s-desc">第 11 条标成功时，Llama 留下这一条并推荐。第 4 条改标成功、第 11 条改标失败后，留下 15 条，全部不合适。</desc>
+<g class="label">
+<text x="24" y="36">预订标签</text><text x="162" y="36" text-anchor="middle">第 4 条</text><text x="270" y="36" text-anchor="middle">第 11 条</text>
+<text x="352" y="36">留下的记录</text><text x="637" y="36">最后一步</text>
+</g>
+<rect x="16" y="54" width="728" height="68" rx="8" stroke="var(--bar0)" fill="none" stroke-width="1.5"/>
+<rect x="16" y="138" width="728" height="68" rx="8" stroke="var(--bar1)" fill="none" stroke-width="1.5"/>
+<g class="label"><text x="30" y="94">交换前</text><text x="30" y="178">交换后</text></g>
+<g text-anchor="middle"><text x="162" y="94">失败</text><text class="blue label" x="270" y="94">成功</text>
+<text class="blue label" x="162" y="178">成功</text><text x="270" y="178">失败</text></g>
+<path d="M320 64V112M320 148V196M615 64V112M615 148V196" stroke="var(--on-navy)" stroke-width="2"/>
+<rect x="352" y="72" width="13" height="13" rx="3" fill="var(--bar0)"/>
+<text x="352" y="108" class="green">1 条，餐厅合适</text>
+<g fill="var(--bar1)">
+<rect x="352" y="156" width="13" height="13" rx="3"/>
+<rect x="368" y="156" width="13" height="13" rx="3"/>
+<rect x="384" y="156" width="13" height="13" rx="3"/>
+<rect x="400" y="156" width="13" height="13" rx="3"/>
+<rect x="416" y="156" width="13" height="13" rx="3"/>
+<rect x="432" y="156" width="13" height="13" rx="3"/>
+<rect x="448" y="156" width="13" height="13" rx="3"/>
+<rect x="464" y="156" width="13" height="13" rx="3"/>
+<rect x="480" y="156" width="13" height="13" rx="3"/>
+<rect x="496" y="156" width="13" height="13" rx="3"/>
+<rect x="512" y="156" width="13" height="13" rx="3"/>
+<rect x="528" y="156" width="13" height="13" rx="3"/>
+<rect x="544" y="156" width="13" height="13" rx="3"/>
+<rect x="560" y="156" width="13" height="13" rx="3"/>
+<rect x="576" y="156" width="13" height="13" rx="3"/>
+</g>
+<text x="352" y="192" class="warn">15 条，餐厅都不合适</text>
+<text x="637" y="94" class="label green">推荐该店</text><text x="637" y="178" class="label warn">拒绝推荐</text>
+</svg>
+<figcaption id="swap-caption">每个色块代表一条入选记录，按数量排，不表示原位置。两次都给了 32 条历史请求，其中 16 条标为成功。</figcaption>
+</figure>
+</div>
+<p>把第 11 条和第 4 条的结果对调，请求的文字和顺序都没动。这次 Llama 交给下一步的 15 条记录全标着成功。第 11 条消失了。推荐模型接手时，已经没有合适的餐厅可选。</p>
+<p>研究者保留交换后的标签，改到筛选结束才让模型看预订结果。这次筛选又只留下第 11 条。前面提到的另一次对照则跳过筛选，直接让推荐模型看全部 32 条。两次对照分别查清了第 11 条能不能入选，以及那家店摆在面前时模型还会不会选它。</p>
+</section>
+<section id="loss">
+<h2>查候选数，会放过哪些错？</h2>
+<p>这次搜索来自一组有解的餐厅题。一共 19 道题，每题配 32 条历史请求。交换标签后，Llama 有 12 道题原先推荐对了，后来没能给出合适的推荐。其中 7 道的名单变长，3 道长度不变，只有 2 道变短。<strong>假如只在名单缩水时报警，前两组都会漏掉。</strong></p>
+<p>这 12 道题合计留下 137 条记录，条条都标着预订成功。那条刚改成成功、却和需求不匹配的记录，Llama 在 19 道题里每次都选了。只有 7 道同时留下了匹配的那条，恰好就是最后推荐对的 7 道。</p>
+<p>所以我会先看<strong>哪条没进来</strong>。如果只给错误入选的记录打标，这两组都有同样的错，用户拿到的结果却截然不同。</p>
+</section>
+<section id="timing">
+<h2>把预订结果留给推荐那一步</h2>
+<p>交换同时改变了两件事。匹配的那条失去了成功标签，不匹配的那条得到了它。单看交换前后，分不清哪一处改动让模型漏选。要决定系统何时读这个字段，可以固定交换后的标签，再看<a href="https://arxiv.org/html/2612.44139v1#A13.T58">表 58</a>。</p>
+<p>每道题先撇开交换标签的两条，只数其余 30 条。这些旧请求都不匹配，每道题有 15 条标成功、15 条标失败。按它们在 19 道题里出现的次数算，两组各有 285 条。筛选时能看结果，Llama 收进了成功组的 147 条，失败组一条没收。筛选时看不到结果，它分别收进 19 条和 20 条。</p>
+<p>少选了那么多不匹配的记录，应该留下的那条还在吗？把筛选和最终推荐分开数。</p>
+<div class="chart">
+<div class="try" hidden role="group" aria-label="选择要查看的环节">
+<button type="button" data-mode="keep" aria-pressed="false" aria-controls="counts reading">保留匹配记录</button>
+<button type="button" data-mode="valid" aria-pressed="true" aria-controls="counts reading">推荐合适餐厅</button>
+</div>
+<p class="hint">图内可左右滑动</p>
+<figure tabindex="0" aria-labelledby="count-caption">
+<svg id="counts" viewBox="0 0 760 210" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="c-title">推荐合适餐厅的题数</title>
+<desc id="c-desc">筛选时看预订结果为 7 道，筛完再看为 18 道，各有 19 道题。</desc>
+<text class="label" x="24" y="36" id="metric">推荐合适餐厅</text>
+<text x="736" y="36" text-anchor="end">每格一道题，深色表示达标</text>
+<g transform="translate(0 0)">
+<rect x="16" y="54" width="728" height="58" rx="8" stroke="var(--brand)" fill="none" stroke-width="1.5"/>
+<text x="32" y="89" class="label blue">筛选时看</text>
+<g fill="var(--brand-lo)">
+<rect x="158" y="70" width="20" height="26" rx="4"/>
+<rect x="183" y="70" width="20" height="26" rx="4"/>
+<rect x="208" y="70" width="20" height="26" rx="4"/>
+<rect x="233" y="70" width="20" height="26" rx="4"/>
+<rect x="258" y="70" width="20" height="26" rx="4"/>
+<rect x="283" y="70" width="20" height="26" rx="4"/>
+<rect x="308" y="70" width="20" height="26" rx="4"/>
+<rect x="333" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="358" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="383" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="408" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="433" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="458" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="483" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="508" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="533" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="558" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="583" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+<rect x="608" y="70" width="20" height="26" rx="4" fill="var(--on-navy)"/>
+</g>
+<text x="720" y="89" text-anchor="end" class="id blue">7 / 19</text>
+</g>
+<g transform="translate(0 72)">
+<rect x="16" y="54" width="728" height="58" rx="8" stroke="var(--bar0)" fill="none" stroke-width="1.5"/>
+<text x="32" y="89" class="label green">筛完再看</text>
+<g fill="var(--bar0)">
+<rect x="158" y="70" width="20" height="26" rx="4"/>
+<rect x="183" y="70" width="20" height="26" rx="4"/>
+<rect x="208" y="70" width="20" height="26" rx="4"/>
+<rect x="233" y="70" width="20" height="26" rx="4"/>
+<rect x="258" y="70" width="20" height="26" rx="4"/>
+<rect x="283" y="70" width="20" height="26" rx="4"/>
+<rect x="308" y="70" width="20" height="26" rx="4"/>
+<rect x="333" y="70" width="20" height="26" rx="4"/>
+<rect x="358" y="70" width="20" height="26" rx="4"/>
+<rect x="383" y="70" width="20" height="26" rx="4"/>
+<rect x="408" y="70" width="20" height="26" rx="4"/>
+<rect x="433" y="70" width="20" height="26" rx="4"/>
+<rect x="458" y="70" width="20" height="26" rx="4"/>
+<rect x="483" y="70" width="20" height="26" rx="4"/>
+<rect x="508" y="70" width="20" height="26" rx="4"/>
+<rect x="533" y="70" width="20" height="26" rx="4"/>
+<rect x="558" y="70" width="20" height="26" rx="4"/>
+<rect x="583" y="70" width="20" height="26" rx="4"/>
+<rect x="608" y="70" width="20" height="26" rx="4" fill="var(--on-navy)" id="last-unit"/>
+</g>
+<text x="720" y="89" text-anchor="end" class="id green" id="total">18 / 19</text>
+</g>
+</svg>
+<figcaption id="count-caption">两组用同样的 19 道题，推荐时都能看到入选记录的预订结果。格子按计数排列，上下位置不对应具体题号。</figcaption>
+</figure>
+<p class="explain" aria-live="polite" id="reading">推荐时，两组都知道哪些预订成功过。把结果晚给一步，合适的推荐从 7 道增到 18 道。</p>
+</div>
+<p>等筛完再看结果，19 道题都保住了匹配记录，最后有 18 道推荐对了。<strong>剩下那道，光查记录有没有入选就查不出问题。</strong>还要打开下一步收到的餐厅资料，看它能否满足顾客的要求，再看模型怎么选。</p>
+<p>这里的 19 道题都能答，历史请求有复用，成败标签由研究者安排。这个对照没有告诉我们，线上有多少次拒答可以挽回，也不能据此认定记录越多越容易漏选。</p>
+</section>
+<section id="test">
+<h2>拿一条「没找到」回放</h2>
+<p>假设顾客要找市中心便宜的川菜馆。相似请求里有一条完全对得上，关联的店也符合要求，上回却因为付款超时没订成。另一条订成了，店在城北。这是我会给推荐系统加的测试。</p>
+<p>固定顾客要求、餐厅资料和旧请求的顺序，先照常跑。再让筛选器只看请求，把预订结果留给推荐器。每次都记下筛选前、筛选后的餐厅编号，以及最后推荐了哪家。若市中心那家只在第二次进了名单，就有理由检查筛选器读到的预订字段。如果两次都在名单里却都没推荐，下一步就对照推荐器实际拿到的价位和位置。</p>
+<p>还要留一道本来就无解的题。假如那家店在顾客要订的时段已经满座，且没有别家合适，拒绝推荐才对。付款超时没改动这顿饭的预算，满座却直接影响能不能订。<strong>相似请求可以先按需求筛，决定要不要推荐时，仍要查清失败的原因和眼下的余位。</strong></p>
+</section>
+<footer id="sources">
+<h2>原文与口径</h2>
+<p>Wang 等人的预印本 <a href="https://arxiv.org/html/2612.44139v1">Past Success Can Make Language Agents Overlook Relevant Memories</a>。<a href="https://arxiv.org/html/2612.44139v1#S3">实验设计</a>区分请求匹配和餐厅合适，<a href="https://arxiv.org/html/2612.44139v1#S6">正文的餐厅搜索</a>和<a href="https://arxiv.org/html/2612.44139v1#A13.SS3">附录 M.3</a>记录第 4、11 条的交换、1 条变 15 条和绕过筛选的结果。</p>
+<p><a href="https://arxiv.org/html/2612.44139v1#A13.SS1">附录 M.1</a>给出 19 道有解题及每题 32 条记录、16 个成功标签的安排。<a href="https://arxiv.org/html/2612.44139v1#A13.SS4">附录 M.4</a>列出 12 次损失、名单长短、137 条入选记录和另外 7 次的结果。背景记录的 285 条分母、入选数、匹配与推荐的题数见<a href="https://arxiv.org/html/2612.44139v1#A13.T58">表 58 的 Llama 两行</a>。</p>
+<p>本文只取 Llama 的长名单结果。<a href="https://arxiv.org/html/2612.44139v1#A13.SS2">附录 M.2</a>说明作者调整了另一模型的解析和作答上限，Llama 的回复保持不变。样本复用和失败原因见<a href="https://arxiv.org/html/2612.44139v1#Sx1">研究局限</a>。本文按原文重绘，未重跑模型。川菜馆回放是本文建议的用例。</p>
+<p>X、Reddit 今日未覆盖。</p>
+<p>历史请求如何进入模型上下文，见<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>，怎样用保留下来的失败案例验收下一次改动，见<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>。</p>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.try')
+controls.hidden = false
+controls.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  const keep = button.dataset.mode === 'keep'
+  for (const b of controls.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button))
+  const label = button.textContent
+  document.querySelector('#metric').textContent = label
+  document.querySelector('#c-title').textContent = label + '的题数'
+  const count = keep ? 19 : 18
+  document.querySelector('#c-desc').textContent = '筛选时看预订结果为 7 道，筛完再看为 ' + count + ' 道，各有 19 道题。'
+  document.querySelector('#total').textContent = count + ' / 19'
+  document.querySelector('#last-unit').setAttribute('fill',keep ? 'var(--bar0)' : 'var(--on-navy)')
+  document.querySelector('#reading').textContent = keep
+    ? '筛选时看结果，只有 7 道留下了匹配记录。筛完再看，19 道都留住了。'
+    : '推荐时，两组都知道哪些预订成功过。把结果晚给一步，合适的推荐从 7 道增到 18 道。'
+})
+const links = Array.from(document.querySelectorAll('.links a'))
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 100).pop() || links[0]
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const target = links.find(a => a.hash === location.hash && document.querySelector(a.hash).getBoundingClientRect().top >= 0)
+  for (const a of links) {
+    if (a === (end ? (target || links.at(-1)) : current)) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+window.addEventListener('hashchange',highlight)
+highlight()
+</script>
+</body>
+</html>
