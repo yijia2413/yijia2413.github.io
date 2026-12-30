@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>去掉星期写错的草稿，两种时间写法的排名反了</title>
+<meta name="description" content="一篇预印本让 Jev 核对 1,300 条英文回复草稿。给工具返回的日期补上星期，比只换算成当地时间多判对 32 条。去掉 122 条日期对、星期错的草稿，保留与它们配对的正确回复，补星期反而少判对 69 条。本文按作者公开的分项准确率还原判对数。">
+<style id="ks-tokens">
+/* Knowledge Studio | Ant Design | v3 */
+:root{
+ --s2:2px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+ --sz2:2px;--sz4:4px;--sz6:6px;--sz8:8px;--sz12:12px;--sz14:14px;--sz16:16px;--sz18:18px;--sz20:20px;--sz24:24px;--sz28:28px;--sz32:32px;--sz36:36px;--sz40:40px;--sz44:44px;--sz48:48px;--sz56:56px;--sz64:64px;--sz72:72px;--sz80:80px;--sz88:88px;--sz96:96px;--sz104:104px;--sz112:112px;--sz120:120px;--sz128:128px;--sz136:136px;--sz144:144px;--sz160:160px;--sz176:176px;--sz192:192px;--sz200:200px;--sz208:208px;--sz216:216px;--sz224:224px;--sz232:232px;--sz240:240px;--sz256:256px;--sz264:264px;--sz272:272px;--sz280:280px;--sz288:288px;--sz304:304px;--sz320:320px;--sz336:336px;--sz352:352px;--sz360:360px;--sz384:384px;--sz400:400px;--sz432:432px;--sz480:480px;--sz560:560px;--sz600:600px;--sz784:784px;--sz992:992px;--sz1600:1600px;
+ --r4:4px;--r6:6px;--r8:8px;--r12:12px;
+ --fs12:12px;--fs14:14px;--fs16:16px;--fs20:20px;--fs24:24px;
+ --lh20:20px;--lh22:22px;--lh24:24px;--lh28:28px;--lh32:32px;
+ --hair:1px;--round:50%;--normal:400;--medium:500;--bold:600;--heavy:700;
+ --face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --white:#fff;--navy:#192a4d;--on-navy:#e4ebff;--brand:#395eee;--brand-hi:#7397ff;--brand-lo:#233fa8;
+ --bar0:#09725d;--bar1:#b63344;--bar2:#965009;--shadow:none;--underline:inset 0 -2px var(--blue);
+ --control-sm:var(--sz24);--control-md:var(--sz32);--control-lg:var(--sz40);--header:var(--sz64);--touch:var(--sz40);
+ --side:var(--sz224);--rail:var(--sz72);--gutter:var(--s16);--page:var(--s32);--pad:var(--s24);--canvas:var(--sz1600);
+ --node:var(--sz176);--plot:var(--sz288);--track:var(--sz56);--trans:.16s;--track-tight:-.025em;
+ color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}}
+:root[data-theme=light]{color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;}
+:root[data-theme=dark]{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}
+@media(min-width:1600px){:root{--side:var(--sz240);--page:var(--s40);--gutter:var(--s24);--node:var(--sz176)}}
+@media(max-width:1199px){:root{--side:var(--sz208);--page:var(--s24);--pad:var(--s16);--node:var(--sz160)}}
+@media(max-width:991px){:root{--side:0px;--touch:var(--sz40)}}
+@media(max-width:767px){:root{--page:var(--s16);--header:var(--sz56);--gutter:var(--s16);--control-md:var(--sz40);--node:var(--sz160)}}
+@media(max-width:575px){:root{--plot:auto;--gutter:var(--s12)}}
+@media(prefers-reduced-motion:reduce){:root{--trans:0s}}
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s24)}
+body{margin:0;font-family:var(--face);font-size:var(--fs16);line-height:var(--lh28);color:var(--ink);background:var(--card)}
+a{color:var(--blue);text-decoration-thickness:var(--hair);text-underline-offset:var(--s4)}
+a:hover{color:var(--teal)}
+:focus-visible{outline:var(--s2) solid var(--blue);outline-offset:var(--s4)}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--s48);max-width:calc(var(--sz784) + var(--side) + var(--s48) + var(--page) * 2);margin:auto;padding:var(--s48) var(--page) var(--s64)}
+nav{position:sticky;top:var(--s40);align-self:start;font-size:var(--fs14);line-height:var(--lh22)}
+nav a{color:var(--p);display:flex;align-items:center;gap:var(--s12);text-decoration:none;min-height:var(--touch)}
+nav .brand{font-family:var(--mono);font-weight:var(--heavy);font-size:var(--fs20);color:var(--blue);margin-bottom:var(--s24)}
+.brand b{display:grid;gap:var(--s4);width:var(--sz24)}
+.brand b:before,.brand b:after{content:"";display:block;width:var(--sz16);height:var(--sz6);background:var(--blue)}
+.brand b:after{justify-self:end;background:var(--teal)}
+.links{border-top:var(--hair) solid var(--edge);padding-top:var(--s12)}
+.links a:before{content:"";background:var(--edge);width:var(--sz12);height:var(--sz2)}
+.links a:hover,.links a[aria-current]{color:var(--blue);font-weight:var(--bold)}
+.links a:hover:before,.links a[aria-current]:before{background:var(--blue)}
+main { min-width:0; }
+header{border-top:var(--sz4) solid var(--blue);padding-top:var(--s16)}
+.meta,.note,figcaption,footer,.hint{font-size:var(--fs14);line-height:var(--lh24);color:var(--dim)}
+.meta{font-weight:var(--bold);font-variant-numeric:tabular-nums}
+.meta time{font-family:var(--mono);color:var(--blue)}
+h1,h2{letter-spacing:var(--track-tight);text-wrap:balance}
+h1{font-size:var(--fs24);line-height:var(--lh32);margin:var(--s16) 0}
+h1 span{color:var(--blue)}
+h2{font-size:var(--fs20);line-height:var(--lh28);margin:var(--s40) 0 var(--s12)}
+p{margin:var(--s12) 0;text-wrap:pretty}
+.lead{font-size:var(--fs20);line-height:var(--lh32);color:var(--p)}
+figure { overflow-x:auto; }
+figure{background:var(--white);border:var(--hair) solid var(--edge);border-radius:var(--r8);margin:0}
+figure svg { display:block; min-width:700px; }
+figure svg{width:100%;height:auto}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.chart{margin:var(--s24) 0 var(--s20)}
+figcaption{position:sticky;left:0;padding:var(--s12) var(--s16);color:var(--navy);border-top:var(--hair) solid var(--on-navy)}
+svg text{font-family:var(--face);font-size:var(--fs16);fill:var(--navy)}
+svg .label{font-weight:var(--heavy)}
+svg .blue{fill:var(--brand-lo)}
+svg .green{fill:var(--bar0)}
+svg .warn{fill:var(--bar1)}
+svg .id{font-family:var(--mono);font-weight:var(--bold)}
+.explain{min-height:calc(var(--lh28) * 2)}
+code{font-family:var(--mono);overflow-wrap:anywhere;color:var(--p)}
+table{width:100%;border-collapse:collapse;font-size:var(--fs14);font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:var(--fs16);font-weight:var(--bold);padding-bottom:var(--s12)}
+th,td{border-bottom:var(--hair) solid var(--line);padding:var(--s12) var(--s8);text-align:right}
+th:first-child{text-align:left}
+thead{background:var(--wash);color:var(--p)}
+tbody tr:nth-child(2){background:var(--row);color:var(--blue)}
+tbody tr:nth-child(3){color:var(--teal)}
+.tw{margin-bottom:var(--s8)}
+footer a{overflow-wrap:anywhere}
+.hint{display:none}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s8);margin:var(--s16) 0 var(--s12)}
+.try[hidden]{display:none}
+button{color:var(--p);font-family:var(--face);font-size:var(--fs14);font-weight:var(--bold);min-height:var(--touch);border-radius:var(--r6);border:var(--hair) solid var(--dim);background:var(--card);padding:var(--s8) var(--s16);cursor:pointer}
+button[aria-pressed=true]{color:var(--white);background:var(--darkbtn);border-color:var(--darkbtn)}
+button:hover{box-shadow:var(--underline)}
+.explain{margin-top:var(--s12);border-left:var(--sz4) solid var(--teal);padding-left:var(--s16);color:var(--p)}
+footer{margin-top:var(--s40);border-top:var(--hair) solid var(--edge);overflow-wrap:anywhere}
+footer h2{color:var(--ink);margin-top:var(--s24)}
+footer p{margin:var(--s8) 0}
+@media(max-width:1199px){
+.layout{gap:var(--s24)}
+}
+@media(max-width:991px){
+.layout{max-width:calc(var(--sz784) + var(--page) * 2);display:block;padding-top:var(--s16)}
+nav{position:static;margin-bottom:var(--s12)}
+nav .brand{margin-bottom:var(--s4)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s24);border:0;padding:0}
+.links a:before{display:none}
+}
+@media(max-width:767px){
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8)}
+.links a{min-height:var(--touch)}
+.hint{display:block;margin:0 0 var(--s8)}
+.lead{font-size:var(--fs16);line-height:var(--lh28)}
+h1 span{display:block}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+button{padding:var(--s8) var(--s4)}
+h2{margin-top:var(--s32)}
+}
+@media print{
+nav,.try,.hint{display:none}
+.layout{display:block;margin:0;padding:0}
+.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/"><b aria-hidden="true"></b>FRONTIER</a>
+<div class="links">
+<a href="#refund">退款是哪天</a>
+<a href="#split">拆开看判对数</a>
+<a href="#cost">正确回复被拦</a>
+<a href="#sources">原文与算法</a>
+</div>
+</nav>
+<main>
+<header>
+<div class="meta"><time datetime="2026-12-30">2026-12-30</time>　/　回复校验 · 预印本</div>
+<h1>去掉星期写错的草稿，<span>两种时间写法的排名反了</span></h1>
+<p class="lead">同一批工具调用记录，交给同一个模型核对回复。给日期补上星期，比只把时间换算到当地多判对 32 条。把星期写错的草稿抽走，补星期反倒少判对 69 条。</p>
+</header>
+<p>这两次计分用的是同一批模型输出。变的只有哪些草稿算进总分。要决定给自家 Agent 的校验器看哪种时间格式，先数数自己的错例里，有多少条日期没写错，偏偏写错了星期。</p>
+<section id="refund">
+<h2>退款发生在周日吗？</h2>
+<p>Kofoworola David-Okesola 在<a href="https://arxiv.org/html/2612.46346v1#S3.F2">预印本的退款示例</a>里给了一笔成功的退款。客服草稿说，钱在 6 月 28 日星期日退了。工具返回的创建时间只有一个数，<code>1814211480</code>。</p>
+<p>按实验用的伦敦时区换算，这笔退款发生在 <strong>2027 年 6 月 28 日星期一</strong>。核对日期会通过。模型还得知道那天是星期几，才能抓到草稿里的错。</p>
+<div class="chart">
+<p class="hint">可左右滑动查看完整对照。</p>
+<figure tabindex="0" aria-label="退款时间的两种写法">
+<svg viewBox="0 0 700 254" role="img" aria-labelledby="example">
+<title id="example">同一笔退款，补星期能直接对照周日，换算当地时间能直接对照日期和钟点。</title>
+<rect x="1" y="1" width="698" height="252" rx="7" fill="white" stroke="var(--brand-hi)" stroke-width="2"/>
+<text x="24" y="36" class="label">草稿说</text><text x="124" y="36">6 月 28 日</text><text x="216" y="36" class="warn label">星期日</text><text x="278" y="36">已退款</text>
+<text x="24" y="77" class="label">工具返回</text><text x="124" y="77" class="id">created = 1814211480</text>
+<path d="M225 89 V104 H175 V120 M225 104 H521 V120" fill="none" stroke="var(--navy)" stroke-width="2"/>
+<g stroke-width="2" fill="white">
+<rect x="16" y="120" width="318" height="115" rx="6" stroke="var(--brand)"/>
+<rect x="349" y="120" width="335" height="115" rx="6" stroke="var(--bar0)"/>
+</g>
+<text x="32" y="150" class="blue label">只补星期</text>
+<text x="32" y="181" class="id">1814211480 <tspan class="blue">(Monday)</tspan></text>
+<text x="32" y="213">星期一和草稿的星期日对不上。</text>
+<text x="365" y="150" class="green label">只换算当地时间</text>
+<text x="365" y="181" class="id">2027-06-28T20:38:00+01:00</text>
+<text x="365" y="213">日期对得上，星期还得另算。</text>
+</svg>
+<figcaption>退款是论文为讲解虚构的例子。图中两种写法由本文按格式化代码推演，原图展示的是另一种组合。这里没有这条草稿的模型判分。</figcaption>
+</figure>
+</div>
+<p>实验用决策模型 Jev 检查草稿有没有编造事实，分数达到 0.5 就标为有错。每种写法都告诉它当前日期、星期、时间和时区。知道今天星期几，和知道退款那天星期几，差了一次日历换算。</p>
+<p>作者的<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/src/jevfmt/formats/engine.py#L190-L209">格式化程序</a>先按当地时区确定星期。选 <code>weekday</code>，就在原值后面补英文星期。选 <code>local</code>，就把时间戳写成带时区偏移的当地时间。程序对工具参数和返回结果都应用相应规则，保留 JSON 结构。</p>
+</section>
+<section id="split">
+<h2>领先的 32 条从哪里来</h2>
+<p>测试集有 650 份工具结果，每份配一条有依据的草稿，再改一处做出一条错误草稿。共 1,300 条，里面有 122 条把星期写错了。作者的<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/scripts/analyze.py#L250-L255">分析脚本</a>另算了一遍去掉这类错误后的准确率。它只拿掉写错的那条，配对的正确草稿照样计分。</p>
+<p>我用<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/results/test/ablation.csv">公开的准确率</a>还原了判对数。把全卷判对数减去剩余 1,178 条里的判对数，就能单看那 122 条。补星期时抓到 113 条，换成当地时间只抓到 12 条。<strong>这一类错题给补星期带来 101 条优势，足够抵掉它在其余草稿上落后的 69 条。</strong></p>
+<div class="chart">
+<p class="hint">可左右滑动查看两侧的差额。</p>
+<figure tabindex="0" aria-label="两种时间写法判对数的差额">
+<svg viewBox="0 0 700 264" role="img" aria-labelledby="diff">
+<title id="diff">以只补星期的判对数减去只换算当地时间的判对数。错星期组多 101 条，其余少 69 条，全卷多 32 条。</title>
+<rect x="1" y="1" width="698" height="262" rx="7" fill="white" stroke="var(--bar0)" stroke-width="2"/>
+<text x="20" y="36" class="label">判对数之差</text>
+<text x="328" y="36" text-anchor="end" class="green label">当地时间领先</text>
+<text x="380" y="36" class="blue label">补星期领先</text>
+<line x1="356" y1="50" x2="356" y2="235" stroke="var(--navy)" stroke-width="2"/>
+<g class="label">
+<text x="20" y="88">星期错 · 122 条</text><text x="20" y="148">其余 · 1,178 条</text><text x="20" y="218">全卷 · 1,300 条</text>
+</g>
+<path d="M20 178H680" stroke="var(--brand-hi)" stroke-dasharray="4 4"/>
+<rect x="356" y="65" width="252.5" height="32" fill="var(--brand)"/>
+<rect x="183.5" y="125" width="172.5" height="32" fill="var(--bar0)"/>
+<rect x="356" y="195" width="80" height="32" fill="var(--brand)"/>
+<text x="620" y="88" class="id blue">+101</text>
+<text x="195" y="148" class="id" style="fill:var(--white)">−69</text>
+<text x="448" y="218" class="id blue">+32</text>
+<text x="356" y="252" text-anchor="middle" class="id">0</text>
+</svg>
+<figcaption>每一行都用同一组草稿比较。横条按净差条数绘制，分组大小不同。全卷的差额等于上面两行相加。</figcaption>
+</figure>
+</div>
+<div class="try" role="group" aria-label="选择计分范围" hidden>
+<button type="button" aria-pressed="true">全卷</button>
+<button type="button" aria-pressed="false">只看星期错</button>
+<button type="button" aria-pressed="false">去掉星期错</button>
+</div>
+<p class="explain" id="reading" aria-live="polite">全卷 1,300 条。只补星期判对 1,184 条，只换算当地时间判对 1,152 条。补星期多判对 32 条。</p>
+<p>还有一个容易漏掉的对照。把原始 JSON 直接交给 Jev，剩余的 1,178 条能判对 1,068 条。只补星期判对 1,071 条，净增 3 条。只换算当地时间判对 1,140 条，净增 72 条。即使都在看时间字段，这两种改法帮到的草稿也很不一样。</p>
+</section>
+<section id="cost">
+<h2>再看被误拦的正确回复</h2>
+<p>假如被标为有错的草稿都要转给人复核，评测还得单列原本能直接发送的回复。只补星期，全卷比原始输入多判对 92 条。拆开看，漏掉的错误草稿少了 105 条，误拦的正确草稿却多了 13 条。</p>
+<div class="chart">
+<p class="hint">表格可左右滑动，末列为全卷判对数。</p>
+<div class="tw" tabindex="0" role="region" aria-label="不同格式下的漏检、误拦和全卷判对数">
+<table>
+<caption>同一批草稿，分别数两类错误</caption>
+<thead><tr><th scope="col">交给模型的写法</th><th scope="col">漏检 / 650 条错稿</th><th scope="col">误拦 / 650 条对稿</th><th scope="col">判对 / 1,300 条</th></tr></thead>
+<tbody>
+<tr><th scope="row">原始 JSON</th><td>162</td><td>46</td><td>1,092</td></tr>
+<tr><th scope="row">只补星期</th><td>57</td><td>59</td><td>1,184</td></tr>
+<tr><th scope="row">只换算当地时间</th><td>133</td><td>15</td><td>1,152</td></tr>
+<tr><th scope="row">星期、当地时间和金额</th><td>16</td><td>18</td><td>1,266</td></tr>
+</tbody>
+</table></div>
+<p class="note">按<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/results/test/ablation.csv">消融实验数据</a>换算，差额都是净变化。计数无法指出具体哪几条改判。最后一行是论文的 <code>readable</code>，同时把金额写成带币种的常用单位。</p>
+</div>
+<p>有条件把星期和当地时间都写出来，就把最后一行也放进回归。它在这几种写法里判对最多，误拦却比只换算当地时间多 3 条。金额也一起改了，不能把这一行的成绩全算给时间。</p>
+<p>这份测试用了合成的工具结果、英文模板和伦敦时区。每条错稿只植入一处错误，类型占比由作者安排，标签抽查也由作者本人完成。校验问题的措辞固定，本文比较的是同一版 Jev。换问法或模型版本后，排名需要重验。实验没测用户实际收到多少错信，也没测人工复核要花多少时间。</p>
+<p>接入客服系统前，可以抽取一批脱敏的退款样本，保留原始工具参数、结果、回复时区和发送前的草稿。先按日常出现的比例回放，再把“日期对、星期错”的单独拿出来。固定校验模型和阈值，分别记下漏放和误拦。遇到接近午夜的退款，先核对按回复采用的时区换算后有没有跨日，再去核星期。否则程序可能很确定地给模型补上了前一天的星期。</p>
+</section>
+<footer id="sources">
+<h2>原文与算法</h2>
+<p><a href="https://arxiv.org/html/2612.46346v1">David-Okesola 的预印本</a> · <a href="https://arxiv.org/html/2612.46346v1#S3.SS1">判定阈值</a> · <a href="https://arxiv.org/html/2612.46346v1#S3.SS3">样本与配对</a> · <a href="https://arxiv.org/html/2612.46346v1#S3.SS4">Jev 1.16 版本</a> · <a href="https://arxiv.org/html/2612.46346v1#S4.SS2">分项实验</a> · <a href="https://arxiv.org/html/2612.46346v1#A2.T3">各类错误分母</a> · <a href="https://arxiv.org/html/2612.46346v1#S6">局限</a>。</p>
+<p>退款时间取自<a href="https://arxiv.org/html/2612.46346v1#S3.F2">原图</a>，按<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/src/jevfmt/formats/engine.py#L349-L397">程序中的时区与输入规则</a>重绘。判对数取<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/results/test/ablation.csv">原始 CSV</a> 的 accuracy 乘 1,300，去掉星期错误后取末列乘 1,178（1,300 减 122）。漏检取 fnr 乘 650，误拦取 fpr 乘 650。均按完整精度计算后取最近整数。<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/scripts/analyze.py#L250-L255">分组代码</a>和<a href="https://raw.githubusercontent.com/kofoworola/jev-format-study/11e631bb1de8ced979fa26873bc18dd908a71f59/src/jevfmt/analysis.py#L65-L74">计分代码</a>可复核。本文重新计数，未重跑模型。</p>
+<p>工具回执怎样进入上下文，见<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>，怎样把误拦的正确回复留作下次回归，见<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>。</p>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.try')
+const options = [...controls.querySelectorAll('button')]
+const reading = document.querySelector('#reading')
+const messages = [reading.textContent,
+'只看星期错的 122 条。只补星期判对 113 条，只换算当地时间判对 12 条。补星期多判对 101 条。',
+'去掉星期错的草稿，剩下 1,178 条。只补星期判对 1,071 条，只换算当地时间判对 1,140 条。补星期少判对 69 条。']
+controls.hidden = false
+options.forEach((button,index) => button.addEventListener('click', () => {
+  options.forEach(other => other.setAttribute('aria-pressed', String(button === other)))
+  reading.textContent = messages[index]
+}))
+const links = Array.from(document.querySelectorAll('.links a'))
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 100).pop() || links[0]
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const target = links.find(a => a.hash === location.hash && document.querySelector(a.hash).getBoundingClientRect().top >= 0)
+  for (const a of links) {
+    if (a === (end ? (target || links.at(-1)) : current)) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+window.addEventListener('hashchange',highlight)
+highlight()
+</script>
+</body>
+</html>
