@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "撤销旧编辑，后续改法不唯一也能修对表"
+  date: "2026-12-31"
+  url: /frontier/2026-12-31-undo-with-ambiguous-edits.html
+  summary: "一篇预印本给出 32 段合成的工作簿编辑历史，每段撤销一笔。用相同的候选操作和模拟答复，要求后续每步只有一种改法，修对 5 份。允许多种改法，只要每步得到同一份工作簿，修对 18 份。等到最后才比较整份工作簿，修对 19 份。"
 - title: "去掉星期写错的草稿，两种时间写法的排名反了"
   date: "2026-12-30"
   url: /frontier/2026-12-30-weekdays-flip-ranking.html

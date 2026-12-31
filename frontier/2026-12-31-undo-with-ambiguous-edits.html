@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>撤销旧编辑，后续改法不唯一也能修对表</title>
+<meta name="description" content="一篇预印本给出 32 段合成的工作簿编辑历史，每段撤销一笔。用相同的候选操作和模拟答复，要求后续每步只有一种改法，修对 5 份。允许多种改法，只要每步得到同一份工作簿，修对 18 份。等到最后才比较整份工作簿，修对 19 份。">
+<style id="ks-tokens">
+/* Knowledge Studio | Ant Design | v3 */
+:root{
+ --s2:2px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+ --sz2:2px;--sz4:4px;--sz6:6px;--sz8:8px;--sz12:12px;--sz14:14px;--sz16:16px;--sz18:18px;--sz20:20px;--sz24:24px;--sz28:28px;--sz32:32px;--sz36:36px;--sz40:40px;--sz44:44px;--sz48:48px;--sz56:56px;--sz64:64px;--sz72:72px;--sz80:80px;--sz88:88px;--sz96:96px;--sz104:104px;--sz112:112px;--sz120:120px;--sz128:128px;--sz136:136px;--sz144:144px;--sz160:160px;--sz176:176px;--sz192:192px;--sz200:200px;--sz208:208px;--sz216:216px;--sz224:224px;--sz232:232px;--sz240:240px;--sz256:256px;--sz264:264px;--sz272:272px;--sz280:280px;--sz288:288px;--sz304:304px;--sz320:320px;--sz336:336px;--sz352:352px;--sz360:360px;--sz384:384px;--sz400:400px;--sz432:432px;--sz480:480px;--sz560:560px;--sz600:600px;--sz784:784px;--sz992:992px;--sz1600:1600px;
+ --r4:4px;--r6:6px;--r8:8px;--r12:12px;
+ --fs12:12px;--fs14:14px;--fs16:16px;--fs20:20px;--fs24:24px;
+ --lh20:20px;--lh22:22px;--lh24:24px;--lh28:28px;--lh32:32px;
+ --hair:1px;--round:50%;--normal:400;--medium:500;--bold:600;--heavy:700;
+ --face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --white:#fff;--navy:#192a4d;--on-navy:#e4ebff;--brand:#395eee;--brand-hi:#7397ff;--brand-lo:#233fa8;
+ --bar0:#09725d;--bar1:#b63344;--bar2:#965009;--shadow:none;--underline:inset 0 -2px var(--blue);
+ --control-sm:var(--sz24);--control-md:var(--sz32);--control-lg:var(--sz40);--header:var(--sz64);--touch:var(--sz40);
+ --side:var(--sz224);--rail:var(--sz72);--gutter:var(--s16);--page:var(--s32);--pad:var(--s24);--canvas:var(--sz1600);
+ --node:var(--sz176);--plot:var(--sz288);--track:var(--sz56);--trans:.16s;--track-tight:-.025em;
+ color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;} }
+:root[data-theme=light]{color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;}
+:root[data-theme=dark]{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}
+@media(min-width:1600px){:root{--side:var(--sz240);--page:var(--s40);--gutter:var(--s24);--node:var(--sz176)} }
+@media(max-width:1199px){:root{--side:var(--sz208);--page:var(--s24);--pad:var(--s16);--node:var(--sz160)} }
+@media(max-width:991px){:root{--side:0px;--touch:var(--sz40)} }
+@media(max-width:767px){:root{--page:var(--s16);--header:var(--sz56);--gutter:var(--s16);--control-md:var(--sz40);--node:var(--sz160)} }
+@media(max-width:575px){:root{--plot:auto;--gutter:var(--s12)} }
+@media(prefers-reduced-motion:reduce){:root{--trans:0s} }
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s24)}
+body{margin:0;font-family:var(--face);font-size:var(--fs16);line-height:var(--lh28);color:var(--ink);background:var(--card)}
+a{color:var(--blue);text-decoration-thickness:var(--hair);text-underline-offset:var(--s4)}
+a:hover{color:var(--teal)}
+:focus-visible{outline:var(--s2) solid var(--blue);outline-offset:var(--s4)}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--s48);max-width:calc(var(--sz784) + var(--side) + var(--s48) + var(--page) * 2);margin:auto;padding:var(--s48) var(--page) var(--s64)}
+nav{position:sticky;top:var(--s40);align-self:start;font-size:var(--fs14);line-height:var(--lh22)}
+nav a{color:var(--p);display:flex;align-items:center;gap:var(--s12);text-decoration:none;min-height:var(--touch)}
+nav .brand{font-family:var(--mono);font-weight:var(--heavy);font-size:var(--fs20);color:var(--blue);margin-bottom:var(--s24)}
+.brand b{display:grid;gap:var(--s4);width:var(--sz24)}
+.brand b:before,.brand b:after{content:"";display:block;width:var(--sz16);height:var(--sz6);background:var(--blue)}
+.brand b:after{justify-self:end;background:var(--teal)}
+.links{border-top:var(--hair) solid var(--edge);padding-top:var(--s12)}
+.links a:before{content:"";background:var(--edge);width:var(--sz12);height:var(--sz2)}
+.links a:hover,.links a[aria-current]{color:var(--blue);font-weight:var(--bold)}
+.links a:hover:before,.links a[aria-current]:before{background:var(--blue)}
+main { min-width:0; }
+header{border-top:var(--sz4) solid var(--blue);padding-top:var(--s16)}
+.meta,.note,figcaption,footer,.hint{font-size:var(--fs14);line-height:var(--lh24);color:var(--dim)}
+.meta{font-weight:var(--bold);font-variant-numeric:tabular-nums}
+.meta time{font-family:var(--mono);color:var(--blue)}
+h1,h2{letter-spacing:var(--track-tight);text-wrap:balance}
+h1{font-size:var(--fs24);line-height:var(--lh32);margin:var(--s16) 0}
+h1 span{color:var(--blue)}
+h2{font-size:var(--fs20);line-height:var(--lh28);margin:var(--s40) 0 var(--s12)}
+p{margin:var(--s12) 0;text-wrap:pretty}
+.lead{font-size:var(--fs20);line-height:var(--lh32);color:var(--p)}
+figure { overflow-x:auto; }
+figure{background:var(--white);border:var(--hair) solid var(--edge);border-radius:var(--r8);margin:0}
+figure svg { display:block; min-width:700px; }
+figure svg{width:100%;height:auto}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.chart{margin:var(--s24) 0 var(--s20)}
+figcaption{position:sticky;left:0;padding:var(--s12) var(--s16);color:var(--navy);border-top:var(--hair) solid var(--on-navy)}
+svg text{font-family:var(--face);font-size:var(--fs16);fill:var(--navy)}
+svg .label{font-weight:var(--heavy)}
+svg .blue{fill:var(--brand-lo)}
+svg .green{fill:var(--bar0)}
+svg .warn{fill:var(--bar1)}
+svg .big{font-size:var(--fs24);font-weight:var(--heavy);font-variant-numeric:tabular-nums}
+.explain{min-height:calc(var(--lh28) * 2)}
+code{font-family:var(--mono);overflow-wrap:anywhere;color:var(--p)}
+footer a{overflow-wrap:anywhere}
+.hint{display:none}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s8);margin:var(--s16) 0 var(--s12)}
+.try[hidden]{display:none}
+button{color:var(--p);font-family:var(--face);font-size:var(--fs14);font-weight:var(--bold);min-height:var(--touch);border-radius:var(--r6);border:var(--hair) solid var(--dim);background:var(--card);padding:var(--s8) var(--s16);cursor:pointer}
+button[aria-pressed=true]{color:var(--white);background:var(--darkbtn);border-color:var(--darkbtn)}
+button:hover{box-shadow:var(--underline)}
+.explain{margin-top:var(--s12);border-left:var(--sz4) solid var(--teal);padding-left:var(--s16);color:var(--p)}
+footer{margin-top:var(--s40);border-top:var(--hair) solid var(--edge);overflow-wrap:anywhere}
+footer h2{color:var(--ink);margin-top:var(--s24)}
+footer p{margin:var(--s8) 0}
+@media(max-width:1199px){
+.layout{gap:var(--s24)}
+}
+@media(max-width:991px){
+.layout{max-width:calc(var(--sz784) + var(--page) * 2);display:block;padding-top:var(--s16)}
+nav{position:static;margin-bottom:var(--s12)}
+nav .brand{margin-bottom:var(--s4)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s24);border:0;padding:0}
+.links a:before{display:none}
+}
+@media(max-width:767px){
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8)}
+.links a{min-height:var(--touch)}
+.hint{display:block;margin:0 0 var(--s8)}
+.lead{font-size:var(--fs16);line-height:var(--lh28)}
+h1 span{display:block}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+button{padding:var(--s8) var(--s4)}
+h2{margin-top:var(--s32)}
+}
+@media print{
+nav,.try,.hint{display:none}
+.layout{display:block;margin:0;padding:0}
+.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/"><b aria-hidden="true"></b>FRONTIER</a>
+<div class="links">
+<a href="#seats">座位怎么改</a>
+<a href="#rules">多修好的表</a>
+<a href="#gaps">漏掉的改法</a>
+<a href="#sources">原文与口径</a>
+</div>
+</nav>
+<main>
+<header>
+<div class="meta"><time datetime="2026-12-31">2026-12-31</time>　/　Agent 编辑记录 · 预印本</div>
+<h1>撤销旧编辑，<span>后续改法不唯一也能修对表</span></h1>
+<p class="lead">同事把会议室的座位数从 120 改成 130。现在要撤销更早的一笔扩容，保留同事这次修改。表里该填 110，还是 130？</p>
+</header>
+<section id="seats">
+<h2>同一笔修改，换个起点再做一遍</h2>
+<p>Huang 等人在<a href="https://arxiv.org/html/2612.48887v1#Sx1">预印本开头</a>给了这个例子。会议室原有 100 个座位，扩容后变成 120 个。同事填的 130 有两种解释，可能是又加了 10 个座位，也可能是把总数定在 130。翻遍修改前后的快照，两种解释都说得通。</p>
+<p>把扩容前的快照直接恢复，连同事那笔修改也丢了。把同事填的 130 原样贴回去，又替他选定了后一种解释。要看这两种解释会不会影响撤销，可以让它们各做一遍。</p>
+<div class="try" role="group" aria-label="选择重放的起点" hidden>
+<button type="button" aria-pressed="true">撤销扩容</button>
+<button type="button" aria-pressed="false">撤销改名</button>
+<button type="button" aria-pressed="false">换个数追问</button>
+</div>
+<p class="explain" id="reading" aria-live="polite">撤销扩容后，从 100 座起算。加 10 得 110，固定总数得 130。两条路走到不同的数，先别写回。</p>
+<div class="chart">
+<p class="hint">左右滑动可看全图。</p>
+<figure tabindex="0" aria-label="两种座位数改法的重放结果">
+<svg viewBox="0 0 700 216" role="img" aria-labelledby="seatTitle">
+<title id="seatTitle">撤销扩容后，增加十座和指定总数得到不同结果</title>
+<rect width="700" height="216" fill="white"/>
+<g fill="none" stroke="#8293b1" stroke-width="2">
+<path d="M174 108 H210 V56 H248 M210 108 V160 H248 M444 56 H509 M444 160 H509"/>
+<path d="M240 50 L248 56 L240 62 M240 154 L248 160 L240 166 M501 50 L509 56 L501 62 M501 154 L509 160 L501 166"/>
+</g>
+<g fill="white" stroke-width="2">
+<rect x="20" y="65" width="154" height="86" rx="8" stroke="#7786a0"/>
+<rect x="254" y="22" width="190" height="68" rx="8" stroke="#3157d5"/>
+<rect x="254" y="126" width="190" height="68" rx="8" stroke="#09725d"/>
+<rect x="515" y="22" width="164" height="68" rx="8" stroke="#3157d5"/>
+<rect x="515" y="126" width="164" height="68" rx="8" stroke="#09725d"/>
+</g>
+<g text-anchor="middle">
+<text x="97" y="95" id="scenario">撤销扩容后</text>
+<text x="97" y="129" class="big" id="start">100 座</text>
+<text x="349" y="62" class="label blue">在原数上加 10</text>
+<text x="349" y="166" class="label green">总数定为 130</text>
+<text x="597" y="64" class="big blue" id="plus">110 座</text>
+<text x="597" y="168" class="big green">130 座</text>
+</g>
+</svg>
+<figcaption>按预印本的会议室示例重绘。这里只比较文中列举的两种改法，其他字段保持一致。</figcaption>
+</figure>
+</div>
+<p>假如用户想撤销的是会议室改名，扩容照旧。两种改法都从 120 出发，也都停在 130。只为这次撤销，没必要再找同事问当时怎么想的。</p>
+<p>若要在确认编辑时就问清楚，可以换个起点问他，“假如当时有 127 个座位，你会填多少？”答 137 支持加 10，答 130 支持固定总数。把问题里的 127 和回答一起留下，以后即便想到了别的解释，也能拿这组数再试。</p>
+</section>
+<section id="rules">
+<h2>多修好的 14 份表，只有 1 份要等到最后</h2>
+<p>作者让一个能看到操作规则的独立 Codex 会话生成 16 类工作流程，共 32 段留出测试历史。每段指定撤销一笔，后面至少还有两笔。实验直接提供已经确认的原始编辑结果。用户对假设问题的回答由参考操作模拟，负责修表的程序看不到这些参考操作。</p>
+<p>程序从待撤销那一笔的输入开始，按原顺序重做后续请求。每一步都试遍符合原始编辑和补充样例的候选操作。某一步超过 2,048 个不同状态，程序就暂缓交付。这组指定撤销都没碰到上限。作者用同一批候选和答复，分别要求操作一致、每步的工作簿一致、最终的工作簿一致。</p>
+<div class="chart">
+<p class="hint">左右滑动可看全图。</p>
+<figure tabindex="0" aria-label="三种判定规则在同一组测试中的精确修复数">
+<svg viewBox="0 0 700 264" role="img" aria-labelledby="barTitle">
+<title id="barTitle">同一组 32 次撤销，三种规则分别修对 5、18、19 份</title>
+<rect width="700" height="264" fill="white"/>
+<text x="24" y="36" class="label">允许交付的条件</text>
+<text x="664" y="36" text-anchor="end" class="label">精确修复数 / 全部撤销</text>
+<g fill="white" stroke-width="1.5">
+<rect x="214" y="62" width="352" height="28" rx="4" stroke="#657591"/>
+<rect x="214" y="130" width="352" height="28" rx="4" stroke="#3157d5"/>
+<rect x="214" y="198" width="352" height="28" rx="4" stroke="#09725d"/>
+</g>
+<rect x="214" y="62" width="55" height="28" rx="4" fill="#657591"/>
+<rect x="214" y="130" width="198" height="28" rx="4" fill="#3157d5"/>
+<rect x="214" y="198" width="209" height="28" rx="4" fill="#09725d"/>
+<text x="24" y="82">每步只剩一种操作</text>
+<text x="24" y="150">每步只得到一份表</text>
+<text x="24" y="218">最后只得到一份表</text>
+<g text-anchor="end" class="label">
+<text x="664" y="82">5 / 32</text>
+<text x="664" y="150" class="blue">18 / 32</text>
+<text x="664" y="218" class="green">19 / 32</text>
+</g>
+</svg>
+<figcaption>按预印本表 1 测试列前三行重绘。实色为修对的份数，空白为暂缓交付。三条规则都要求每条路径上的后续请求全部执行成功。</figcaption>
+</figure>
+</div>
+<p><strong>从 5 到 18，多出来的 13 份在每一步都得到了相同的表，分歧只在选哪条操作。</strong>比如撤销一笔登记后，园地名册里剩下三块地。按名字选 H、选面积最大的地、选面积至少为 9 的地，三种操作都只标记了 H。后面的请求拿到的表完全相同。</p>
+<p>从 18 到 19 的那一份才需要保留不同的中间结果。重放时，联系人一度可能是 Liu，也可能是 Ali。后面一笔又指定了 Diaz，两份表才重新相同。假如程序一发现联系人不同就停下来问，用户得替它解决一个马上会消失的分歧。</p>
+<p>这 32 次里，26 次有唯一且能执行的答案，2 次有不同的最终结果，4 次会让必做的操作无法执行。只看最终工作簿的规则修对了 19 份，另有 7 份虽有唯一答案，程序仍排除不了其他可能。它把这 7 份也留了下来。</p>
+</section>
+<section id="gaps">
+<h2>漏掉一种改法，可能把暂缓变成错交</h2>
+<p>把候选里的“复制”删掉，原先暂缓的测试里有 2 份变成了错交。单独删掉“设下限”，另有 1 份也从暂缓变成了错交。<strong>程序看到的分歧少了，用户允许的结果并没变少。</strong></p>
+<p>换一批题，问题更突出。作者另让模型在看不到操作规则的情况下生成 16 段历史。同一套预定义操作能表达的改法有限，使用这套操作的验证程序只修对 1 份，错交 8 份，暂缓 7 份。这是另一组探索实验，不能把前面那组的零错交当成上线保证。</p>
+<p>我会给编辑日志加一条回归测试。用会议室的记录，先撤销改名，再从原记录单独撤销扩容。前者应保留 130 座，后者在没有补充证据时应暂停。然后故意拿掉“加 10”，看系统会不会只因剩下固定赋值，就把 130 写回去。如果会，先检查候选生成器能否表示用户用过的操作。</p>
+<p>还有一种情况应当直接停下。撤销插入一行后，下一步要从那行复制数据，已经无处可读。即使再往后有一笔会覆盖目标格，也不能跳过复制。这和联系人都能写入、随后被改成 Diaz 的例子差在中间那一步能不能做完。</p>
+</section>
+<footer id="sources">
+<h2>原文与口径</h2>
+<p>Huang 等，<a href="https://arxiv.org/html/2612.48887v1">What Must an Agent Remember to Undo Its Work?</a>，arXiv 预印本。座位数与追问见<a href="https://arxiv.org/html/2612.48887v1#Sx1">引言</a>，复制失败见<a href="https://arxiv.org/html/2612.48887v1#Sx2">撤销定义</a>，联系人见<a href="https://arxiv.org/html/2612.48887v1#Sx3.F2">图 2</a>。</p>
+<p>测试构成、园地例子、修复数和增量拆分见<a href="https://arxiv.org/html/2612.48887v1#Sx5.T1">表 1 及相邻正文</a>。精确修复要匹配整份工作簿，包括行顺序、列名和各格的值，见<a href="https://arxiv.org/html/2612.48887v1#A1.SS1">附录 A.1</a>。状态上限见<a href="https://arxiv.org/html/2612.48887v1#Sx3">重放方法</a>和附录 A.1。删操作见<a href="https://arxiv.org/html/2612.48887v1#A1.T3">表 A.3</a>，独立生成的另一组历史见<a href="https://arxiv.org/html/2612.48887v1#A1.T8">表 A.8</a>。</p>
+<p>本文按原文重绘，未重跑模型。回归测试是我的建议。实验固定外部输入，使用确定性操作、合成历史和模拟答复。实验没有覆盖并发写入和不可逆的外部动作，也未实测真人确认成本，详见<a href="https://arxiv.org/html/2612.48887v1#Sx10">研究局限</a>。</p>
+<p>编辑记录在 Agent 系统里放在哪一层，见<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>，怎样用失败样例检验改动，见<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>。</p>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.try')
+const options = Array.from(controls.querySelectorAll('button'))
+const reading = document.querySelector('#reading')
+const states = [
+  ['撤销扩容后',100,reading.textContent],
+  ['撤销改名后',120,'撤销改名，座位数仍从 120 起算。两种改法都得到 130，可以保留这笔修改。'],
+  ['假设起点',127,'向同事追问一个假设。若起点是 127，答 137 支持加 10，答 130 支持固定总数。这个问题不改表。']
+]
+controls.hidden = false
+options.forEach((button,index) => button.addEventListener('click', () => {
+  options.forEach(other => other.setAttribute('aria-pressed', String(button === other)))
+  const [label,n,copy] = states[index]
+  document.querySelector('#scenario').textContent = label
+  document.querySelector('#start').textContent = n + ' 座'
+  document.querySelector('#plus').textContent = (n+10) + ' 座'
+  document.querySelector('#seatTitle').textContent = copy
+  reading.textContent = copy
+}))
+const links = Array.from(document.querySelectorAll('.links a'))
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 100).pop() || links[0]
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const target = links.find(a => a.hash === location.hash && document.querySelector(a.hash).getBoundingClientRect().top >= 0)
+  for (const a of links) {
+    if (a === (end ? (target || links.at(-1)) : current)) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+window.addEventListener('hashchange',highlight)
+highlight()
+</script>
+</body>
+</html>
