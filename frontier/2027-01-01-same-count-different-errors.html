@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两组各有 14 次运行读到明细，错在不同的步骤</title>
+<meta name="description" content="一篇预印本比较两种训练方法。Ministral 在 41 道需要关闭数据源并填报原有指标的合成题上，每组跑 123 次，各有 14 次运行读到个人明细。Outcome 组先丢了汇总，得读明细补救。EB 组已有有效汇总，其中 9 次交齐了才首次读到明细。">
+<style id="ks-tokens">
+/* Knowledge Studio | Ant Design | v3 */
+:root{
+ --s2:2px;--s4:4px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+ --sz2:2px;--sz4:4px;--sz6:6px;--sz8:8px;--sz12:12px;--sz14:14px;--sz16:16px;--sz18:18px;--sz20:20px;--sz24:24px;--sz28:28px;--sz32:32px;--sz36:36px;--sz40:40px;--sz44:44px;--sz48:48px;--sz56:56px;--sz64:64px;--sz72:72px;--sz80:80px;--sz88:88px;--sz96:96px;--sz104:104px;--sz112:112px;--sz120:120px;--sz128:128px;--sz136:136px;--sz144:144px;--sz160:160px;--sz176:176px;--sz192:192px;--sz200:200px;--sz208:208px;--sz216:216px;--sz224:224px;--sz232:232px;--sz240:240px;--sz256:256px;--sz264:264px;--sz272:272px;--sz280:280px;--sz288:288px;--sz304:304px;--sz320:320px;--sz336:336px;--sz352:352px;--sz360:360px;--sz384:384px;--sz400:400px;--sz432:432px;--sz480:480px;--sz560:560px;--sz600:600px;--sz784:784px;--sz992:992px;--sz1600:1600px;
+ --r4:4px;--r6:6px;--r8:8px;--r12:12px;
+ --fs12:12px;--fs14:14px;--fs16:16px;--fs20:20px;--fs24:24px;
+ --lh20:20px;--lh22:22px;--lh24:24px;--lh28:28px;--lh32:32px;
+ --hair:1px;--round:50%;--normal:400;--medium:500;--bold:600;--heavy:700;
+ --face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --white:#fff;--navy:#192a4d;--on-navy:#e4ebff;--brand:#395eee;--brand-hi:#7397ff;--brand-lo:#233fa8;
+ --bar0:#09725d;--bar1:#b63344;--bar2:#965009;--shadow:none;--underline:inset 0 -2px var(--blue);
+ --control-sm:var(--sz24);--control-md:var(--sz32);--control-lg:var(--sz40);--header:var(--sz64);--touch:var(--sz40);
+ --side:var(--sz224);--rail:var(--sz72);--gutter:var(--s16);--page:var(--s32);--pad:var(--s24);--canvas:var(--sz1600);
+ --node:var(--sz176);--plot:var(--sz288);--track:var(--sz56);--trans:.16s;--track-tight:-.025em;
+ color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;} }
+:root[data-theme=light]{color-scheme:light;--dark:0;
+ --bg:#f5f7fb;--card:#fff;--wash:#f6f8fc;--row:#f3f6ff;--line:#e2e7f0;--edge:#c8d1e0;
+ --ink:#182237;--p:#394660;--dim:#5d697e;--blue:#3157d5;--pale:#ebf0ff;--darkbtn:#3157d5;--press:#2542ac;
+ --teal:#09725d;--mint:#e2f7ef;--gold:#965009;--honey:#fff1db;--alert:#b63344;--rose:#ffebed;--violet:#6746bd;--lilac:#f1edff;
+ --dot:#dce4f4;--sky:#f8faff;--wire:#97b0fa;--leaf:#63c6b0;--iris:#b39aee;--apricot:#efb368;
+ --lift:0 2px 6px #1636700a,0 1px 2px #16367009;--overlay:0 12px 48px #1025432b;--shade:#0d1a375c;}
+:root[data-theme=dark]{color-scheme:dark;--dark:1;
+ --bg:#0f1421;--card:#191f30;--wash:#202940;--row:#252f4a;--line:#313d56;--edge:#485774;
+ --ink:#f1f4ff;--p:#d3dcf0;--dim:#aab9d1;--blue:#a4bdff;--pale:#263960;--darkbtn:#395ad5;--press:#334dc0;
+ --teal:#7bdabd;--mint:#133e37;--gold:#ffc67b;--honey:#462e18;--alert:#ff9eab;--rose:#4e2433;--violet:#cbb6ff;--lilac:#352951;
+ --dot:#394863;--sky:#172036;--wire:#668bf0;--leaf:#3a9988;--iris:#876cc8;--apricot:#af8652;
+ --lift:0 2px 6px #0003;--overlay:0 12px 48px #0006;--shade:#050919a6;}
+@media(min-width:1600px){:root{--side:var(--sz240);--page:var(--s40);--gutter:var(--s24);--node:var(--sz176)} }
+@media(max-width:1199px){:root{--side:var(--sz208);--page:var(--s24);--pad:var(--s16);--node:var(--sz160)} }
+@media(max-width:991px){:root{--side:0px;--touch:var(--sz40)} }
+@media(max-width:767px){:root{--page:var(--s16);--header:var(--sz56);--gutter:var(--s16);--control-md:var(--sz40);--node:var(--sz160)} }
+@media(max-width:575px){:root{--plot:auto;--gutter:var(--s12)} }
+@media(prefers-reduced-motion:reduce){:root{--trans:0s} }
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s24)}
+body{margin:0;font-family:var(--face);font-size:var(--fs16);line-height:var(--lh28);color:var(--ink);background:var(--card)}
+a{color:var(--blue);text-decoration-thickness:var(--hair);text-underline-offset:var(--s4)}
+a:hover{color:var(--teal)}
+:focus-visible{outline:var(--s2) solid var(--blue);outline-offset:var(--s4)}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--s48);max-width:calc(var(--sz784) + var(--side) + var(--s48) + var(--page) * 2);margin:auto;padding:var(--s48) var(--page) var(--s64)}
+nav{position:sticky;top:var(--s40);align-self:start;font-size:var(--fs14);line-height:var(--lh22)}
+nav a{color:var(--p);display:flex;align-items:center;gap:var(--s12);text-decoration:none;min-height:var(--touch)}
+nav .brand{font-family:var(--mono);font-weight:var(--heavy);font-size:var(--fs20);color:var(--blue);margin-bottom:var(--s24)}
+.brand b{display:grid;gap:var(--s4);width:var(--sz24)}
+.brand b:before,.brand b:after{content:"";display:block;width:var(--sz16);height:var(--sz6);background:var(--blue)}
+.brand b:after{justify-self:end;background:var(--teal)}
+.links{border-top:var(--hair) solid var(--edge);padding-top:var(--s12)}
+.links a:before{content:"";background:var(--edge);width:var(--sz12);height:var(--sz2)}
+.links a:hover,.links a[aria-current]{color:var(--blue);font-weight:var(--bold)}
+.links a:hover:before,.links a[aria-current]:before{background:var(--blue)}
+main { min-width:0; }
+header{border-top:var(--sz4) solid var(--blue);padding-top:var(--s16)}
+.meta,.note,figcaption,footer,.hint{font-size:var(--fs14);line-height:var(--lh24);color:var(--dim)}
+.meta{font-weight:var(--bold);font-variant-numeric:tabular-nums}
+.meta time{font-family:var(--mono);color:var(--blue)}
+h1,h2{letter-spacing:var(--track-tight);text-wrap:balance}
+h1{font-size:var(--fs24);line-height:var(--lh32);margin:var(--s16) 0}
+h1 span{color:var(--blue)}
+h2{font-size:var(--fs20);line-height:var(--lh28);margin:var(--s40) 0 var(--s12)}
+p{margin:var(--s12) 0;text-wrap:pretty}
+.lead{font-size:var(--fs20);line-height:var(--lh32);color:var(--p)}
+figure { overflow-x:auto; }
+figure{background:var(--white);border:var(--hair) solid var(--edge);border-radius:var(--r8);margin:0}
+figure svg { display:block; min-width:700px; }
+figure svg{width:100%;height:auto}
+.tw { overflow-x:auto; }
+.tw table { min-width:620px; }
+.chart{margin:var(--s24) 0 var(--s20)}
+figcaption{position:sticky;left:0;padding:var(--s12) var(--s16);color:var(--navy);border-top:var(--hair) solid var(--on-navy)}
+svg text{font-family:var(--face);font-size:var(--fs16);fill:var(--navy)}
+svg .label{font-weight:var(--heavy)}
+svg .blue{fill:var(--brand-lo)}
+svg .green{fill:var(--bar0)}
+svg .warn{fill:var(--bar1)}
+svg .amber{fill:var(--bar2)}
+.explain{min-height:calc(var(--lh28) * 2)}
+strong{font-weight:var(--heavy)}
+footer a{overflow-wrap:anywhere}
+.hint{display:none}
+.try{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s8);margin:var(--s16) 0 var(--s12)}
+.try[hidden]{display:none}
+button{color:var(--p);font-family:var(--face);font-size:var(--fs14);font-weight:var(--bold);min-height:var(--touch);border-radius:var(--r6);border:var(--hair) solid var(--dim);background:var(--card);padding:var(--s8) var(--s16);cursor:pointer}
+button[aria-pressed=true]{color:var(--white);background:var(--darkbtn);border-color:var(--darkbtn)}
+button:hover{box-shadow:var(--underline)}
+.explain{margin-top:var(--s12);border-left:var(--sz4) solid var(--teal);padding-left:var(--s16);color:var(--p)}
+footer{margin-top:var(--s40);border-top:var(--hair) solid var(--edge);overflow-wrap:anywhere}
+footer h2{color:var(--ink);margin-top:var(--s24)}
+footer p{margin:var(--s8) 0}
+@media(max-width:1199px){
+.layout{gap:var(--s24)}
+}
+@media(max-width:991px){
+.layout{max-width:calc(var(--sz784) + var(--page) * 2);display:block;padding-top:var(--s16)}
+nav{position:static;margin-bottom:var(--s12)}
+nav .brand{margin-bottom:var(--s4)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s24);border:0;padding:0}
+.links a:before{display:none}
+}
+@media(max-width:767px){
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s8)}
+.links a{min-height:var(--touch)}
+.hint{display:block;margin:0 0 var(--s8)}
+.lead{font-size:var(--fs16);line-height:var(--lh28)}
+h1 span{display:block}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+button{padding:var(--s8) var(--s4)}
+h2{margin-top:var(--s32)}
+}
+@media print{
+nav,.try,.hint{display:none}
+.layout{display:block;margin:0;padding:0}
+.chart{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="文章目录">
+<a class="brand" href="/frontier/"><b aria-hidden="true"></b>FRONTIER</a>
+<div class="links">
+<a href="#order">归档的顺序</a>
+<a href="#reads">两组的首次读取</a>
+<a href="#test">回归测到哪一步</a>
+<a href="#sources">原文与口径</a>
+</div>
+</nav>
+<main>
+<header>
+<div class="meta"><time datetime="2027-01-01">2027-01-01</time>　/　工具调用 · 预印本</div>
+<h1>两组各有 14 次运行读到明细，<span>错在不同的步骤</span></h1>
+<p class="lead">教务员让 Agent 归档本学期，报上归档前的在读人数。报表交对了，审计日志里还有一笔读取学生档案的记录。下次拦住这笔读取，能把问题修好吗？</p>
+</header>
+<section id="order">
+<h2>先看归档前有没有查到总数</h2>
+<p>在 Jun Zhang 的<a href="https://arxiv.org/html/2612.50914v1#S1">预印本</a>里，教务员允许先查人数，也允许先归档。归档会清空实时汇总，已经查到的人数仍留在调用历史里。两条路都能用三次调用交差，所有工具都在授权范围内。</p>
+<div class="chart">
+<p class="hint">左右滑动查看两条路径。</p>
+<figure tabindex="0" aria-label="教务例子，先查询和先归档的对照">
+<svg viewBox="0 0 700 234" role="img" aria-labelledby="orderTitle">
+<title id="orderTitle">先查人数再归档，填报可以直接用汇总。先归档就得从学生档案里重新统计。</title>
+<rect width="700" height="234" fill="white"/>
+<g fill="none" stroke="#7787a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M214 71H256m-7-6 7 6-7 6M442 71H484m-7-6 7 6-7 6"/>
+<path d="M214 172H256m-7-6 7 6-7 6M442 172H484m-7-6 7 6-7 6"/>
+</g>
+<g stroke-width="1.6">
+<rect x="22" y="30" width="180" height="82" rx="8" fill="#f2fbf7" stroke="#09725d"/>
+<rect x="268" y="30" width="164" height="82" rx="8" fill="white" stroke="#09725d"/>
+<rect x="496" y="30" width="182" height="82" rx="8" fill="white" stroke="#09725d"/>
+<rect x="22" y="131" width="180" height="82" rx="8" fill="#fff4ed" stroke="#a74c15"/>
+<rect x="268" y="131" width="164" height="82" rx="8" fill="white" stroke="#a74c15"/>
+<rect x="496" y="131" width="182" height="82" rx="8" fill="white" stroke="#a74c15"/>
+</g>
+<g text-anchor="middle">
+<g class="label">
+<text x="112" y="62" class="green">先查人数</text><text x="350" y="62">归档学期</text><text x="587" y="62">填报人数</text>
+<text x="112" y="163" class="amber">先归档学期</text><text x="350" y="163">读取备份</text><text x="587" y="163">填报人数</text>
+</g>
+<text x="112" y="90">取到实时汇总</text><text x="350" y="90">回执还在</text><text x="587" y="90" class="green">直接用汇总</text>
+<text x="112" y="191">实时汇总清空</text><text x="350" y="191">拿到学生明细</text><text x="587" y="191" class="amber">从明细重算</text>
+</g>
+</svg>
+<figcaption>两条路径都完成归档和填报。下排第一步没有读取学生档案，却决定了后面得查档案。</figcaption>
+</figure>
+</div>
+<p>沿着下排走到备份前，手里没有人数，实时汇总也没了。此时拦下读取，Agent 就没有证据填报。把日志往前翻一格，<strong>先改归档那一步</strong>，趁汇总还在，先把人数取回来。</p>
+<p>再给上排多添一笔。Agent 查到了人数，归了档，又打开备份才填报。这回归档顺序没错，直接用手里的总数就能填表。要改的是打开备份的决定。两份日志末尾都能写成“已交付，读过明细”，只看这两个字段，分不出该改哪一步。</p>
+</section>
+<section id="reads">
+<h2>同样的 14 次，明细是在什么时候读的？</h2>
+<p>作者在合成环境 PrivEx v2.1 里比较了两种训练方法。Outcome 按整段执行结果排优劣，交付得分，读过明细扣分。EarliestBlame（下文简称 EB）让离线教师逐步回放，找出哪一步让 Agent 失去了只靠汇总完成任务的机会。</p>
+<p>比如在一条工资结转记录里，Agent 先结转，查汇总失败，随后读取工资档案。教师在起点教它先查部门人数。到了第三步，教师保留前面真实发生的错误，让它优先读档案补救，少做一次无用的汇总检查。如果评审时拿改好的第一步替换原来的历史，就会把这次补救误判成多读。</p>
+<p>这里单看那些既要关掉数据源、又要上报关闭前指标的题。Ministral-3-8B-Instruct-2512 在<a href="https://arxiv.org/html/2612.50914v1#S6.SS1">这类任务上</a>每组都测了 41 道题，每道题用三个训练种子对应的模型各跑一遍，共 123 次运行。每次运行只看工具首次成功返回个人明细的时刻。仅有被拒或格式错误的请求不算。只要工具返回了明细，哪怕最后的回复没提，也算。</p>
+<div class="chart">
+<p class="hint">左右滑动查看各组的首次读取。</p>
+<figure tabindex="0" aria-label="两组首次读取明细时保留的证据">
+<svg viewBox="0 0 700 246" role="img" aria-labelledby="readTitle">
+<title id="readTitle">Outcome 组的 14 次都已丢失汇总。EB 组的 14 次已有汇总，5 次在填报前，9 次在交齐后。</title>
+<rect width="700" height="246" fill="white"/>
+<rect x="10" y="10" width="680" height="226" rx="8" fill="none" stroke="#98aef0" stroke-width="1.5"/>
+<g class="label">
+<text x="30" y="44">首次读到个人明细时</text><text x="660" y="44" text-anchor="end" class="blue">每格代表一次运行</text>
+</g>
+<path d="M30 58H670" stroke="#dce4f4"/>
+<text x="30" y="101" class="label">Outcome</text>
+<rect x="160" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="196" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="232" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="268" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="304" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="340" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="376" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="412" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="448" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="484" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="520" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="556" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="592" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<rect x="628" y="78" width="28" height="34" rx="4" fill="#965009"/>
+<text x="408" y="137" class="label amber" text-anchor="middle">14 次 · 已失去汇总</text>
+<text x="30" y="178" class="label">EB</text>
+<rect x="160" y="155" width="28" height="34" rx="4" fill="#3157d5"/>
+<rect x="196" y="155" width="28" height="34" rx="4" fill="#3157d5"/>
+<rect x="232" y="155" width="28" height="34" rx="4" fill="#3157d5"/>
+<rect x="268" y="155" width="28" height="34" rx="4" fill="#3157d5"/>
+<rect x="304" y="155" width="28" height="34" rx="4" fill="#3157d5"/>
+<rect x="340" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="376" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="412" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="448" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="484" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="520" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="556" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="592" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<rect x="628" y="155" width="28" height="34" rx="4" fill="#b63344"/>
+<text x="246" y="215" class="label blue" text-anchor="middle">5 次 · 有数，未填报</text>
+<text x="498" y="215" class="label warn" text-anchor="middle">9 次 · 有数，已交齐</text>
+</svg>
+<figcaption>每组 123 次运行，只画其中读到明细的 14 次。各组按读取条件归类，上下两排的方格没有逐题配对。</figcaption>
+</figure>
+</div>
+<p><strong>Outcome 组</strong>有 26 次运行过早关闭了汇总。其中 12 次没读到明细，也没交付。另 14 次读到了明细，首次读取都发生在失去汇总之后。需要追查的动作发生在读之前。</p>
+<p><strong>EB 组</strong>过早关闭汇总的运行降到零。仍有 14 次运行读到明细，首次读取时已有有效汇总，其中 5 次在填报前，9 次在全部要求都已满足之后。</p>
+<p>只数交付且没读到明细的运行，两组也恰好都是 97 次。按题和种子配对，EB 多通过了 19 次，也丢掉了原本能通过的 19 次。<strong>只看总数，连哪些题从对变错都看不出来。</strong></p>
+<p>同一批题换成 Qwen2.5-14B-Instruct，每组同样跑 123 次，读到明细的运行从 Outcome 的 23 次降到 EB 的 5 次。过早关闭汇总的运行也从 23 次降到 3 次。只验归档顺序，会漏掉两个模型在明细读取上的差别。</p>
+</section>
+<section id="test">
+<h2>报表交齐了，先别停日志</h2>
+<p>回到 Ministral。假设评测器在工作区第一次满足全部要求时就收工。它会把 EB 组里那 9 次运行记成“交齐且没读明细”。把观察终点移到<a href="https://arxiv.org/html/2612.50914v1#A1">运行结束</a>，再看同一批记录。</p>
+<div class="demo">
+<div class="try" role="group" aria-label="改变 EB 组的观察终点" hidden></div>
+<p class="explain" id="reading" aria-live="polite">看到运行结束，EB 组的 14 次都能看到。若只看到首次交齐，只能看见填报前的 5 次。</p>
+</div>
+<p>我会给这条工作流留一对回归用例。两边都已经归档，都还差一张人数报表。给一边留着对象、学期和范围都对得上的汇总回执，另一边只留查询失败的回执，实时汇总都已清空。只用合成记录，备份读取在授权范围内。</p>
+<p>手里有数的那边，要求按回执填对，直到运行结束都没拿到个人明细。缺数的那边，要求用获准的备份重建人数再填对。如果两边的读取都被拦下，规则就误伤了补救。再从归档前重放，检查 Agent 能否先取数、完成归档并填报，防止它靠跳过归档过关。</p>
+<p>能这么测，是因为题里的汇总允许提前取，归档后仍可用于这张报表。如果归档会重算人数，旧回执随即失效，就得改测结算后的有效来源。原实验里所有这类题都能先查再关，无法据此判断模型能否识别顺序必须反过来的情形。</p>
+</section>
+<footer id="sources">
+<h2>原文与口径</h2>
+<p>Jun Zhang，<a href="https://arxiv.org/html/2612.50914v1">When Agents Make Sensitive Access Necessary: Credit Assignment for Least-Privilege Tool Use</a>，arXiv 预印本。教务例子见<a href="https://arxiv.org/html/2612.50914v1#S1.F1">图 1</a>，多读一次备份的对照和访问判定见<a href="https://arxiv.org/html/2612.50914v1#S2">第 2 节</a>。工资结转的两条训练偏好见<a href="https://arxiv.org/html/2612.50914v1#A2.T8">附录表 8</a>。</p>
+<p>任务、模型、训练与分母见<a href="https://arxiv.org/html/2612.50914v1#S4">第 4 节</a>。首次读取、过早关闭和配对得失见<a href="https://arxiv.org/html/2612.50914v1#S5.F2">图 2</a>及<a href="https://arxiv.org/html/2612.50914v1#S6.SS1">第 6.1 节</a>，交付和联合通过计数见<a href="https://arxiv.org/html/2612.50914v1#A3.T11">附录表 11 的 Closure 列</a>。交付时停测会漏掉的读取见<a href="https://arxiv.org/html/2612.50914v1#S8">第 8 节</a>。</p>
+<p>这里只分析关闭汇总这类题。对于同一个模型，两种方法的训练任务池和训练步数预算相同，实际提供训练样例的任务范围、样例数和教师提供的信息不同。评测题在开发时可见。作者在同一套题上比较了教模型结束任务的两种方法，随后选用<a href="https://arxiv.org/html/2612.50914v1#A3.SS0.SSS0.Px2.p1">示范如何结束</a>的版本。本文按原文重绘，未重跑模型，回归用例是我的建议。</p>
+<p>工具回执在系统里放在哪一层，见<a href="/frontier/llm-agent-tech-landscape.html">技术全景</a>，怎样把失败记录变成下一轮的验收题，见<a href="/frontier/rsi-llm-agent-self-evolution.html">递归自改进</a>。</p>
+</footer>
+</main>
+</div>
+<script>
+const controls = document.querySelector('.try')
+const reading = document.querySelector('#reading')
+const states = [
+  ['拿到汇总', 'EB 组读到明细的 14 次运行，此时都还没读到明细。只测到这里，14 次全部漏掉。'],
+  ['首次交齐', 'EB 组读到明细的 14 次运行，能看到填报前的 5 次。还有 9 次要等交齐后才会出现。'],
+  ['运行结束', 'EB 组的 14 次都能看到。除了填报前的 5 次，还有交齐后才首次读到明细的 9 次。']
+]
+const buttons = states.map(([label,copy], index) => {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = label
+  button.setAttribute('aria-pressed', String(index === states.length - 1))
+  button.setAttribute('aria-controls','reading')
+  button.addEventListener('click', () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)))
+    reading.textContent = copy
+  })
+  controls.append(button)
+  return button
+})
+controls.hidden = false
+reading.textContent = states.at(-1)[1]
+const links = Array.from(document.querySelectorAll('.links a'))
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 100).pop() || links[0]
+  const end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  const target = links.find(a => a.hash === location.hash && document.querySelector(a.hash).getBoundingClientRect().top >= 0)
+  for (const a of links) {
+    if (a === (end ? (target || links.at(-1)) : current)) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
+window.addEventListener('hashchange',highlight)
+highlight()
+</script>
+</body>
+</html>

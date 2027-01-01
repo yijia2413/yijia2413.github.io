@@ -1,5 +1,9 @@
 ﻿# 前沿技术栏目：独立 HTML 洞察索引。
 # 新增一篇：把 HTML 放到 /frontier/<slug>.html，再在这里加一条。
+- title: "两组各有 14 次运行读到明细，错在不同的步骤"
+  date: "2027-01-01"
+  url: /frontier/2027-01-01-same-count-different-errors.html
+  summary: "一篇预印本比较两种训练方法。Ministral 在 41 道需要关闭数据源并填报原有指标的合成题上，每组跑 123 次，各有 14 次运行读到个人明细。Outcome 组先丢了汇总，得读明细补救。EB 组已有有效汇总，其中 9 次交齐了才首次读到明细。"
 - title: "撤销旧编辑，后续改法不唯一也能修对表"
   date: "2026-12-31"
   url: /frontier/2026-12-31-undo-with-ambiguous-edits.html
